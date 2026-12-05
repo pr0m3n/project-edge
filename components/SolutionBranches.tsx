@@ -33,7 +33,7 @@ export function SolutionBranches({ branches }: { branches: Branch[] }) {
 
   return (
     <div className="branch-block">
-      <div className="branch-switch" role="tablist" aria-label="Hol tartasz most?">
+      <div className="branch-switch" role="tablist" aria-label="Hol tart most?">
         {branches.map((branch) => (
           <button
             aria-controls={`branch-panel-${branch.id}`}

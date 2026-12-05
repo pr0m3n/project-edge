@@ -6,7 +6,8 @@ import { ShaderBackdrop } from "@/components/ShaderBackdrop";
 import { BriefQuickLane } from "@/components/BriefQuickLane";
 import { MockupRequestForm } from "@/components/MockupRequestForm";
 import { PUBLIC_BRIEF_DRAFT_KEY, type BriefFormValues } from "@/lib/brief-draft";
-import { type CommercialModel, SUBSCRIPTION_PLANS } from "@/lib/subscriptions";
+import { type CommercialModel } from "@/lib/subscriptions";
+import { TIER_PRESELECT_EVENT, TIER_PRESELECT_KEY, offerTierByKey, type OfferTierKey } from "@/lib/offer";
 import { trackEvent } from "@/lib/analytics";
 
 /**
@@ -24,7 +25,7 @@ import { trackEvent } from "@/lib/analytics";
  * mutatnak.
  */
 
-const GATE_TEXTS = ["Kérd az ingyenes látványtervet.", "Ingyen megrajzolom az új oldaladat."];
+const GATE_TEXTS = ["Kérjen ingyenes látványtervet és árajánlatot.", "Megrajzolom, milyen lehetne az új oldala."];
 
 /* A szakadás-sávok helye és vastagsága. Dekoráció, `aria-hidden`. */
 const TEARS = [
@@ -45,8 +46,10 @@ export function BriefStage() {
   const [live, setLive] = useState(false);
   const [resumeForm, setResumeForm] = useState<Partial<BriefFormValues> | null>(null);
   const [resumeStep, setResumeStep] = useState(0);
-  const [preselectedModel, setPreselectedModel] = useState<CommercialModel>("subscription");
-  const [preselectedPlan, setPreselectedPlan] = useState<string | null>(null);
+  /* A régi, linkből visszatöltött briefek még ismerhetik a havidíjas modellt;
+     az új kérések már mind vásárlások. */
+  const [preselectedModel] = useState<CommercialModel>("purchase");
+  const [preselectedTier, setPreselectedTier] = useState<OfferTierKey | null>(null);
   const stageRef = useRef<HTMLElement>(null);
   const cardRect = useRef<DOMRect | null>(null);
   const morphed = useRef(false);
@@ -140,28 +143,23 @@ export function BriefStage() {
     };
   }, []);
 
-  /* Az árkártyáról érkező látogató csomagját az űrlap egy címkében mutatja,
-     és a kéréssel együtt elküldi — de nem nyit külön adatlapot. */
+  /* Az árkártyáról érkező látogató választása a levél terjedelem-mondatát
+     tölti ki. */
   useEffect(() => {
     function pickUp(event?: Event) {
-      const detail = (event as CustomEvent<{ plan: string; model: CommercialModel }> | undefined)?.detail;
-      let stored = detail?.plan ?? null;
-      let model: string | null = detail?.model ?? null;
+      let stored: string | null = (event as CustomEvent<{ tier: string }> | undefined)?.detail?.tier ?? null;
       try {
-        stored ??= window.sessionStorage.getItem("pe-preselect-plan");
-        model ??= window.sessionStorage.getItem("pe-preselect-model");
-        window.sessionStorage.removeItem("pe-preselect-plan");
-        window.sessionStorage.removeItem("pe-preselect-model");
+        stored ??= window.sessionStorage.getItem(TIER_PRESELECT_KEY);
+        window.sessionStorage.removeItem(TIER_PRESELECT_KEY);
       } catch {
         /* Az eseményben érkező választás privát módban is működik. */
       }
-      if (!SUBSCRIPTION_PLANS.some((plan) => plan.key === stored)) return;
-      setPreselectedModel(model === "purchase" ? "purchase" : "subscription");
-      setPreselectedPlan(stored);
+      const tier = offerTierByKey(stored);
+      if (tier) setPreselectedTier(tier.key);
     }
     pickUp();
-    window.addEventListener("projectedge:plan-preselected", pickUp);
-    return () => window.removeEventListener("projectedge:plan-preselected", pickUp);
+    window.addEventListener(TIER_PRESELECT_EVENT, pickUp);
+    return () => window.removeEventListener(TIER_PRESELECT_EVENT, pickUp);
   }, []);
 
   /* ── Vissza a kapuhoz ────────────────────────────────────────────
@@ -340,12 +338,8 @@ export function BriefStage() {
                 {GATE_TEXTS[textIndex]}
               </span>
             </h2>
-            <p className="brief-gate-sub">Írj pár sort, és megrajzolom, hogyan nézne ki az új oldalad. Regisztráció és kötelezettség nélkül.</p>
-            <MockupRequestForm
-              model={preselectedModel}
-              onClearPlan={() => setPreselectedPlan(null)}
-              plan={preselectedPlan}
-            />
+            <p className="brief-gate-sub">Írjon pár sort, és 24 órán belül elküldöm, hogyan nézne ki az új oldala, és mennyibe kerülne. Regisztráció és kötelezettség nélkül.</p>
+            <MockupRequestForm tier={preselectedTier} />
             {/* A gyors sáv csak a kapu mellett él: ha a látogató már elindította
                 a briefet, ott a befejezés a dolga, nem egy második kijárat. */}
             <BriefQuickLane />
@@ -354,13 +348,12 @@ export function BriefStage() {
           <>
             <button className="brief-back" disabled={leaving} onClick={goBack} type="button">
               <span aria-hidden="true">←</span>
-              Vissza a választáshoz
+              Vissza
             </button>
             <PublicBriefWizard
             bare
             initialModel={preselectedModel}
             initialForm={resumeForm ?? undefined}
-            initialPlan={preselectedPlan ?? undefined}
             initialStep={resumeForm ? resumeStep : 0}
             initialWebsiteStatus={choice}
             />

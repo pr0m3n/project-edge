@@ -81,7 +81,7 @@ export default async function BlogPostPage({ params }: Params) {
       {related.length ? (
         <section className="article-related">
           <div className="section-head">
-            <p className="micro-label dark">Olvasd el ezt is</p>
+            <p className="micro-label dark">Ezt is érdemes elolvasni</p>
             <h2>Kapcsolódó írások</h2>
           </div>
           <div className="blog-grid">
@@ -102,7 +102,7 @@ export default async function BlogPostPage({ params }: Params) {
       ) : null}
 
       <section className="cta-band">
-        <h2>Nézzük meg együtt, mit érdemes a te oldaladon változtatni.</h2>
+        <h2>Nézzük meg együtt, mit érdemes az Ön oldalán változtatni.</h2>
         <TransitionLink className="button primary" href="/ingyenes-weboldal-audit">
           Ingyenes 3 pontos elemzés
         </TransitionLink>

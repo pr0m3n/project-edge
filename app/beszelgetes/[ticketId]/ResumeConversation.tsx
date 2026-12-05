@@ -101,7 +101,7 @@ export function ResumeConversation({ ticketId }: { ticketId: string }) {
       <p className="micro-label dark">Support</p>
       {state === "checking" || state === "ready" ? (
         <>
-          <h1>Megnyitom a beszélgetésed…</h1>
+          <h1>Megnyitom a beszélgetését…</h1>
           <p>Egy pillanat, betöltöm az előzményeket ezen az eszközön is.</p>
         </>
       ) : null}
@@ -110,7 +110,7 @@ export function ResumeConversation({ ticketId }: { ticketId: string }) {
           <h1>Ez a link már nem érvényes.</h1>
           <p>
             Elképzelhető, hogy a beszélgetés lezárult, vagy a link egy régebbi értesítőből
-            származik. Nyiss új beszélgetést a chatben, vagy írj közvetlenül:{" "}
+            származik. Nyisson új beszélgetést a chatben, vagy írjon közvetlenül:{" "}
             <a href="mailto:info@projectedge.hu">info@projectedge.hu</a>.
           </p>
         </>
@@ -119,8 +119,8 @@ export function ResumeConversation({ ticketId }: { ticketId: string }) {
         <>
           <h1>Hiányzik a link azonosítója.</h1>
           <p>
-            Nyisd meg a linket közvetlenül az emailből, másolás nélkül — a cím végén lévő rész is
-            hozzátartozik. Ha nem megy, írj bátran:{" "}
+            Nyissa meg a linket közvetlenül az emailből, másolás nélkül — a cím végén lévő rész is
+            hozzátartozik. Ha így sem sikerül, írjon nyugodtan:{" "}
             <a href="mailto:info@projectedge.hu">info@projectedge.hu</a>.
           </p>
         </>
@@ -129,8 +129,8 @@ export function ResumeConversation({ ticketId }: { ticketId: string }) {
         <>
           <h1>Most nem sikerült megnyitni.</h1>
           <p>
-            Átmeneti hiba történt a beszélgetés betöltésekor. Töltsd újra az oldalt néhány
-            másodperc múlva, vagy írj közvetlenül:{" "}
+            Átmeneti hiba történt a beszélgetés betöltésekor. Töltse újra az oldalt néhány
+            másodperc múlva, vagy írjon közvetlenül:{" "}
             <a href="mailto:info@projectedge.hu">info@projectedge.hu</a>.
           </p>
         </>

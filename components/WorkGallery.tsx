@@ -42,7 +42,7 @@ export function WorkHero() {
         <p>
           Hívásszerzés, időpontfoglalás, kosár, ingatlankereső és dashboard. Nem
           sablonok különböző színekben — külön feladatra tervezett felületek, és mindegyiket meg
-          tudod nyitni.
+          is nyithatja.
         </p>
       </div>
 
@@ -67,7 +67,7 @@ export function WorkGallery() {
           <p className="micro-label dark">Referenciák</p>
           <h2 id="work-carousel-title">Néhány munka <em>közelebbről.</em></h2>
         </div>
-        <p>Ez csak egy válogatás. Mindegyik más feladatra készült — nézd meg azt, amelyik érdekel.</p>
+        <p>Ez csak egy válogatás. Mindegyik más feladatra készült — nézze meg azt, amelyik érdekli.</p>
       </header>
 
       <WorkCarousel works={WORKS} />

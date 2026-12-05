@@ -8,7 +8,7 @@ import { BLOG_POSTS } from "@/lib/blog";
 export const metadata: Metadata = {
   title: "Blog — weboldal, konverzió és technikai alapok | ProjectEdge",
   description:
-    "Érthető, gyakorlati írások vállalkozóknak: miért nem hoz ügyfelet a weboldalad, mennyibe kerül egy oldal, mit jelent a domain és a tárhely, és hogyan találjon meg a Google helyben.",
+    "Érthető, gyakorlati írások vállalkozóknak: miért nem hoz ügyfelet a weboldala, mennyibe kerül egy oldal, mit jelent a domain és a tárhely, és hogyan találjon meg a Google helyben.",
   alternates: { canonical: "/blog" }
 };
 
@@ -35,11 +35,11 @@ export default function BlogIndexPage() {
 
       <section className="page-hero compact">
         <p className="micro-label dark">Blog</p>
-        <h1>Amit tudni érdemes, mielőtt weboldalt csináltatsz.</h1>
+        <h1>Amit érdemes tudni, mielőtt weboldalt csináltat.</h1>
         <p>
           Nem szakmai szócséplés, hanem az a néhány dolog, ami tényleg számít: miért nem hoz
           megkeresést egy szép oldal, mennyibe kerül mindez valójában, és mit jelentenek azok a
-          technikai szavak, amiket minden ajánlatban látsz.
+          technikai szavak, amelyekkel minden ajánlatban találkozik.
         </p>
       </section>
 
@@ -48,7 +48,7 @@ export default function BlogIndexPage() {
       </section>
 
       <section className="cta-band">
-        <h2>Inkább megnézetnéd valakivel a saját oldaladat?</h2>
+        <h2>Inkább megnézetné valakivel a saját oldalát?</h2>
         <TransitionLink className="button primary" href="/ingyenes-weboldal-audit">
           Kérek egy ingyenes elemzést
         </TransitionLink>

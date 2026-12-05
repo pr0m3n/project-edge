@@ -80,7 +80,7 @@ const stack: StackItem[] = [
   {
     name: "Stripe",
     role: "Fizetés",
-    note: "A havidíj bankkártyás terhelését a Stripe kezeli, kártyaadat nem kerül hozzám. Egyszeri vásárlásnál banki átutalással fizetsz, és számlát kapsz róla.",
+    note: "Ha az oldalon bankkártyás fizetés is kell, azt a Stripe kezeli, így a kártyaadatok sem hozzám, sem az oldalra nem kerülnek.",
     scale: 0.92,
     Mark: MarkStripe
   }
@@ -93,7 +93,7 @@ export function StackRow() {
         <p className="micro-label dark">Amire épül</p>
         <h2 id="stack-band-title">Nem sablon, és nem bővítmények halmaza.</h2>
         <p>
-          Ugyanaz a négy réteg dolgozik a te oldalad alatt, amin nagy forgalmú termékek futnak.
+          Az Ön oldala alatt ugyanaz a négy réteg dolgozik, amelyen nagy forgalmú termékek futnak.
           Ezért nincs havi bővítményfrissítés, feltört admin és fokozatos lassulás.
         </p>
       </div>

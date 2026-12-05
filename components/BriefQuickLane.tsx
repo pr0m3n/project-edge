@@ -28,15 +28,15 @@ import { STUDIO_PHONE_LABEL } from "@/lib/contact";
 const CHIPS = [
   {
     label: "Új oldal kell, nem tudom hol kezdjem",
-    text: "Új weboldalt szeretnék, de nem tudom, hol kezdjem. Mit javasolsz?"
+    text: "Új weboldalt szeretnék, de nem tudom, hol kezdjem. Mit javasol?"
   },
   {
     label: "Van oldalam, de nem hoz megkeresést",
-    text: "Van már weboldalam, de alig hoz megkeresést. Meg tudnád nézni, mi lehet a baj?"
+    text: "Van már weboldalam, de alig hoz megkeresést. Meg tudná nézni, mi lehet a baj?"
   },
   {
     label: "Sürgős, hamarosan kellene",
-    text: "Viszonylag sürgősen kellene egy weboldal. Mennyi idő alatt tudsz elindulni?"
+    text: "Viszonylag sürgősen kellene egy weboldal. Milyen hamar tudna nekikezdeni?"
   }
 ];
 
@@ -154,9 +154,9 @@ export function BriefQuickLane() {
         <span>vagy</span>
       </div>
 
-      <p className="quick-lane-title">Inkább csak kérdeznél?</p>
+      <p className="quick-lane-title">Inkább csak kérdezne?</p>
       <p className="quick-lane-sub">
-        Írd le egy mondatban, mire lenne szükséged — egy munkanapon belül válaszolok.
+        Írja le egy mondatban, mire lenne szüksége — egy munkanapon belül válaszolok.
       </p>
 
       <div className="quick-lane-chips">
@@ -178,7 +178,7 @@ export function BriefQuickLane() {
           ›
         </span>
         <label className="sr-only" htmlFor="quick-lane-input">
-          Mire lenne szükséged?
+          Mire lenne szüksége?
         </label>
         <textarea
           autoComplete="off"
@@ -189,7 +189,7 @@ export function BriefQuickLane() {
           onChange={(event) => setValue(event.target.value)}
           onFocus={() => setFocused(true)}
           onKeyDown={handleKeyDown}
-          placeholder="Írd le egy mondatban…"
+          placeholder="Írja le egy mondatban…"
           ref={inputRef}
           rows={1}
           value={value}
@@ -204,7 +204,7 @@ export function BriefQuickLane() {
       </form>
 
       <p className="quick-lane-foot">
-        Vagy hívj: <PhoneLink>{STUDIO_PHONE_LABEL}</PhoneLink>
+        Telefon: <PhoneLink>{STUDIO_PHONE_LABEL}</PhoneLink>
       </p>
     </div>
   );

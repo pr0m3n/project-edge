@@ -66,8 +66,8 @@ export function CookieBanner() {
       <div className="cookie-copy">
         <strong>Sütik a méréshez</strong>
         <p>
-          A működéshez szükségesek mindig aktívak. A statisztikai és hirdetési sütikhez a te
-          engedélyed kell. <Link href="/adatkezeles">Részletek</Link>
+          A működéshez szükségesek mindig aktívak. A statisztikai és hirdetési sütikhez az Ön
+          engedélye szükséges. <Link href="/adatkezeles">Részletek</Link>
         </p>
       </div>
       <div className="cookie-actions">

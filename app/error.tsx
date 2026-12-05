@@ -26,8 +26,8 @@ export default function GlobalError({
             <span className="not-found-badge error">500 // RENDSZERHIBA</span>
             <h1>Valami váratlan történt.</h1>
             <p className="not-found-lead">
-              A kért művelet során technikai hiba lépett fel. A hibát naplóztuk, kérlek próbáld meg
-              újratölteni a nézetet, vagy térj vissza a kezdőlapra.
+              A kért művelet során technikai hiba lépett fel, és a hiba bekerült a naplóba. Próbálja
+              meg újratölteni az oldalt, vagy térjen vissza a kezdőlapra.
             </p>
           </div>
 

@@ -47,11 +47,11 @@ const posts: BlogPost[] = [
     slug: "miert-nem-hoz-ugyfelet-a-szep-weboldal",
     title: "Miért nem hoz ügyfelet a szép weboldal?",
     excerpt:
-      "A legtöbb oldal nem azért nem működik, mert csúnya. Azért nem működik, mert a látogató öt másodperc alatt nem érti meg, mit csinálsz és mit kellene tennie.",
+      "A legtöbb oldal nem azért nem működik, mert csúnya. Azért nem működik, mert a látogató öt másodperc alatt nem érti meg, mivel foglalkozik a vállalkozás, és mit kellene tennie.",
     category: "Konverzió",
     publishedAt: "2026-08-14",
     readingMinutes: 7,
-    audience: "Neked szól, ha van weboldalad, tetszik is — de alig érkezik róla megkeresés.",
+    audience: "Önnek szól, ha van weboldala, tetszik is — de alig érkezik róla megkeresés.",
     blocks: [
       {
         type: "p",
@@ -59,17 +59,17 @@ const posts: BlogPost[] = [
       },
       {
         type: "p",
-        text: "Az emberek nem olvassák a weboldalakat, hanem **pásztázzák**. Néhány másodpercet kapsz arra, hogy három kérdésre válaszolj: hol vagyok, mit kapok itt, és mi a következő lépés. Ha ebből bármelyik hiányzik, a látogató visszalép — nem azért, mert nem tetszett neki, hanem mert nem érte meg neki gondolkodni rajta."
+        text: "Az emberek nem olvassák a weboldalakat, hanem **pásztázzák**. Néhány másodperce van arra, hogy három kérdésre válaszoljon: hol vagyok, mit kapok itt, és mi a következő lépés. Ha ebből bármelyik hiányzik, a látogató visszalép — nem azért, mert nem tetszett neki, hanem mert nem érte meg neki gondolkodni rajta."
       },
       {
         type: "quote",
         text: "A szépség és az eredmény két külön dolog. Az egyik arról szól, milyen érzést kelt az oldal — a másik arról, hogy a látogató érti-e, mit nyer vele."
       },
       { type: "h2", text: "A négy leggyakoribb ok" },
-      { type: "h3", text: "1. Az első képernyő magadról szól, nem a látogatóról" },
+      { type: "h3", text: "1. Az első képernyő a cégről szól, nem a látogatóról" },
       {
         type: "p",
-        text: "„Üdvözöljük honlapunkon! Cégünk 2011 óta van jelen a piacon.” Ez a mondat a látogató egyetlen kérdésére sem válaszol. Cseréld le arra, amit **ő** nyer: mit csinálsz, kinek, és mi a látható eredmény."
+        text: "„Üdvözöljük honlapunkon! Cégünk 2011 óta van jelen a piacon.” Ez a mondat a látogató egyetlen kérdésére sem válaszol. Cserélje le arra, amit **ő** nyer: mit csinál, kinek, és mi a látható eredmény."
       },
       {
         type: "compare",
@@ -83,29 +83,29 @@ const posts: BlogPost[] = [
           {
             label: "Könyvelő",
             bad: "Megbízható partner a pénzügyekben, több évtizedes tapasztalattal.",
-            good: "Kisvállalkozásoknak könyvelés havi fix díjért. Te küldöd a számlákat, a NAV-ügyintézést én intézem."
+            good: "Kisvállalkozásoknak könyvelés havi fix díjért. Ön küldi a számlákat, a NAV-ügyintézést én intézem."
           },
           {
             label: "Fodrász",
             bad: "Modern szalonunk várja kedves vendégeinket.",
-            good: "Hajvágás és festés a belvárosban. Foglalj időpontot online, 30 másodperc alatt."
+            good: "Hajvágás és festés a belvárosban. Foglaljon időpontot online, 30 másodperc alatt."
           }
         ]
       },
       { type: "h3", text: "2. Nincs egyetlen egyértelmű következő lépés" },
       {
         type: "p",
-        text: "Ha az oldalon egyszerre van „Kérj ajánlatot”, „Iratkozz fel”, „Kövess minket”, „Töltsd le a katalógust” és „Hívj minket”, akkor a látogató valójában **egyetlen** lépést sem lát. Válassz egy elsődleges műveletet, és azt ismételd meg következetesen, oldalanként két-három helyen."
+        text: "Ha az oldalon egyszerre van „Kérjen ajánlatot”, „Iratkozzon fel”, „Kövessen minket”, „Töltse le a katalógust” és „Hívjon minket”, akkor a látogató valójában **egyetlen** lépést sem lát. Válasszon egy elsődleges műveletet, és azt ismételje meg következetesen, oldalanként két-három helyen."
       },
       { type: "h3", text: "3. A telefonszám nem kattintható, az űrlap túl hosszú" },
       {
         type: "p",
-        text: "Mobilon a látogatók többsége telefonálni akar, nem gépelni. Ha a szám nem `tel:` linkként van kitéve, kézzel kell átmásolnia — ott elveszíted. Az űrlapnál minden extra mező mérhető kiesés: a név, az email és egy szabad szöveges mező a legtöbb szolgáltatásnál bőven elég, a többit úgyis megkérdezed a válaszban."
+        text: "Mobilon a látogatók többsége telefonálni akar, nem gépelni. Ha a szám nem `tel:` linkként van kitéve, a látogatónak kézzel kell átmásolnia, és ezen a ponton sokan feladják. Az űrlapnál minden extra mező mérhető kiesés: a név, az email és egy szabad szöveges mező a legtöbb szolgáltatásnál bőven elég, a többit úgyis megkérdezheti a válaszában."
       },
-      { type: "h3", text: "4. Semmi nem bizonyítja, hogy jó vagy" },
+      { type: "h3", text: "4. Semmi nem bizonyítja, hogy ért a dolgához" },
       {
         type: "p",
-        text: "A „megbízható”, „profi” és „minőségi” szavak nem bizonyítanak semmit, mert bárki leírhatja őket. Ami bizonyít: konkrét szám, konkrét eset, valódi fotó a saját munkádról, név szerinti vélemény. Egyetlen valódi ügyfélmondat többet ér, mint három bekezdés önjellemzés."
+        text: "A „megbízható”, „profi” és „minőségi” szavak nem bizonyítanak semmit, mert bárki leírhatja őket. Ami bizonyít: konkrét szám, konkrét eset, valódi fotó a saját munkájáról, név szerinti vélemény. Egyetlen valódi ügyfélmondat többet ér, mint három bekezdés önjellemzés."
       },
       {
         type: "callout",
@@ -114,12 +114,12 @@ const posts: BlogPost[] = [
       },
       {
         type: "checklist",
-        title: "Nézd végig a saját oldaladat",
+        title: "Nézze végig a saját oldalát",
         intro:
-          "Nyisd meg az oldalad mobilon, és menj végig ezen a nyolc ponton. Pipáld ki, ami igaz — amit nem tudsz kipipálni, azon érdemes változtatni.",
+          "Nyissa meg az oldalát mobilon, és menjen végig ezen a nyolc ponton. Pipálja ki, ami igaz — amit nem tud kipipálni, azon érdemes változtatni.",
         items: [
-          "Az első képernyőn látszik, mit csinálsz és kinek",
-          "Az első képernyőn látszik, hol dolgozol (város, körzet, országos)",
+          "Az első képernyőn látszik, mivel foglalkozik a vállalkozás, és kinek",
+          "Az első képernyőn látszik, hol dolgozik (város, körzet, országos)",
           "Van egy darab, egyértelmű gomb a legfontosabb művelettel",
           "A telefonszám kattintható, és mobilon egy koppintásra hív",
           "Az űrlap legfeljebb négy mezőt kér",
@@ -128,14 +128,14 @@ const posts: BlogPost[] = [
           "Az oldal mobilon 3 másodpercen belül használható"
         ]
       },
-      { type: "h2", text: "Mit csinálj holnap reggel?" },
+      { type: "h2", text: "Mit tegyen holnap reggel?" },
       {
         type: "p",
-        text: "Ne az egész oldalt kezdd el újratervezni. Írd át az első képernyő szövegét arra, amit a fenti táblázat jobb oszlopa mutat, tedd kattinthatóvá a telefonszámot, és dobj ki minden mezőt az űrlapból, ami nélkül is tudsz válaszolni. Ez a három lépés egy délután alatt megvan, és jellemzően többet hoz, mint egy teljes redesign."
+        text: "Ne az egész oldalt kezdje el újratervezni. Írja át az első képernyő szövegét arra, amit a fenti táblázat jobb oszlopa mutat, tegye kattinthatóvá a telefonszámot, és vegyen ki az űrlapból minden mezőt, ami nélkül is tud válaszolni. Ez a három lépés egy délután alatt megvan, és jellemzően többet hoz, mint egy teljes redesign."
       },
       {
         type: "p",
-        text: "Ha kíváncsi vagy, nálad konkrétan mi akadályozza a megkereséseket, [kérj egy ingyenes 3 pontos elemzést](/ingyenes-weboldal-audit) — 24 órán belül küldöm, kötelezettség nélkül."
+        text: "Ha kíváncsi rá, az Ön oldalán konkrétan mi akadályozza a megkereséseket, [kérjen egy ingyenes 3 pontos elemzést](/ingyenes-weboldal-audit) — 24 órán belül küldöm, kötelezettség nélkül."
       }
     ]
   },
@@ -143,23 +143,23 @@ const posts: BlogPost[] = [
     slug: "mennyibe-kerul-egy-weboldal",
     title: "Mennyibe kerül egy weboldal? Őszinte árazás, kertelés nélkül",
     excerpt:
-      "50 ezertől több millióig minden ár létezik a piacon — és mindegyik mögött más tartalom van. Végigveszem, mit fizetsz ki valójában, és mikor éri meg bérelni a saját tulajdon helyett.",
+      "50 ezertől több millióig minden ár létezik a piacon — és mindegyik mögött más tartalom van. Végigveszem, mit fizet ki valójában, mi szokott kimaradni az ajánlatokból, és miért számít, kié lesz az oldal.",
     category: "Árak és döntés",
     publishedAt: "2026-08-12",
     readingMinutes: 8,
-    audience: "Neked szól, ha most kérsz ajánlatokat, és nem érted, miért ilyen nagy a szórás.",
+    audience: "Önnek szól, ha most kér ajánlatokat, és nem érti, miért ilyen nagy köztük a különbség.",
     blocks: [
       {
         type: "p",
         text: "A weboldal ára azért mozog ekkora sávban, mert a „weboldal” szó legalább öt különböző terméket jelöl. Egy sablonra ültetett egyoldalas bemutatkozó és egy egyedi, foglalási rendszerrel működő oldal ugyanúgy „weboldal”, csak épp tízszeres a különbség a mögötte lévő munkában."
       },
-      { type: "h2", text: "Mit fizetsz ki valójában?" },
+      { type: "h2", text: "Mit fizet ki valójában?" },
       {
         type: "ul",
         items: [
           "**Gondolkodás:** milyen oldalak kellenek, mi hova kerül, mi a látogató útja. Ez a legkevésbé látható és a leginkább meghatározó rész.",
-          "**Szöveg:** aki érthetően megfogalmazza, mit csinálsz. Sokszor ez a legdrágább hiányzó elem.",
-          "**Design:** sablon átszínezése vagy a márkádra épített egyedi rendszer.",
+          "**Szöveg:** valaki, aki érthetően megfogalmazza, mivel foglalkozik a vállalkozása. Sokszor ez a legdrágább hiányzó elem.",
+          "**Design:** sablon átszínezése vagy a márkájára épített egyedi rendszer.",
           "**Fejlesztés:** hogy gyors legyen, mobilon is működjön, és az űrlap tényleg megérkezzen.",
           "**Üzemeltetés:** domain, tárhely, SSL, frissítés, mentés, felügyelet — ez sosem egyszeri tétel."
         ]
@@ -175,46 +175,46 @@ const posts: BlogPost[] = [
         label: "ennyiből áll össze egy weboldal ára",
         note: "Gondolkodás, szöveg, design, fejlesztés, üzemeltetés. Az ajánlatok jellemzően abban térnek el, hogy ebből mennyi hiányzik."
       },
-      { type: "h2", text: "Egyszeri vásárlás vagy havidíj?" },
+      { type: "h2", text: "Megvásárolja, vagy havidíjért használja?" },
       {
         type: "p",
-        text: "Ez a döntés nem arról szól, melyik „olcsóbb”, hanem arról, hogy **kinél legyen a technikai teher**. Egyszeri vásárlásnál a tiéd lesz minden, de tiéd lesz a domain megújítása, a tárhelyszámla, a frissítés és a hibakeresés is. Havidíjnál nincs nagy induló kiadás és nincs technikai feladatod, cserébe amíg fizetsz, addig a szolgáltatónál marad a rendszer."
+        text: "Sok szolgáltató havidíjas csomagot is kínál, ezért érdemes tisztán látni, mi a különbség. A döntés nem arról szól, melyik „olcsóbb”, hanem arról, hogy **kié lesz az oldal**. Havidíjnál kisebb az induló kiadás, cserébe amíg fizet, a rendszer és gyakran a domain is a szolgáltatónál marad. Vásárlásnál az oldal az Öné lesz a forráskóddal, a domainnel és a fiókokkal együtt — és vele együtt az is, hogy később ki gondozza."
       },
       {
         type: "compare",
-        title: "A két konstrukció őszintén",
+        title: "Amire érdemes figyelni a konstrukciónál",
         rows: [
           {
-            label: "Induló kiadás",
-            bad: "Egyszeri: több százezer forint egy összegben, jellemzően foglalóval",
-            good: "Havidíj: nincs belépési díj és előleg, az első díj a kész oldal jóváhagyása után esedékes"
-          },
-          {
-            label: "Technikai teendő",
-            bad: "Egyszeri: a domain, a tárhely, a frissítés és a mentés a tiéd",
-            good: "Havidíj: nincs teendőd, a szolgáltató kezel mindent"
-          },
-          {
             label: "Tulajdon",
-            bad: "Havidíj: a forráskód a szolgáltatónál marad, amíg elő nem fizetsz ki",
-            good: "Egyszeri: a forráskód és minden hozzáférés a tiéd"
+            bad: "A forráskód és sokszor a domain is a szolgáltató fiókjában marad",
+            good: "A forráskód, a domain és minden hozzáférés az Ön nevére, az Ön fiókjaiba kerül"
           },
           {
-            label: "Hosszú táv",
-            bad: "Havidíj: néhány év után összeadva több lehet, mint az egyszeri ár",
-            good: "Egyszeri: a díj után csak az üzemeltetés költsége marad"
+            label: "Fizetés",
+            bad: "A teljes összeg előre, mielőtt bármit látna a kész oldalból",
+            good: "Két részlet: a fele aláíráskor, a másik fele csak a kész oldal jóváhagyása után"
+          },
+          {
+            label: "Kilépés",
+            bad: "Hűségidő, és kilépéskor az oldal megszűnik vagy újra kell építeni",
+            good: "Ha az oldal az Öné, bármikor másik szakemberre bízhatja"
+          },
+          {
+            label: "Átadás után",
+            bad: "Senki nem mondja meg, mi a teendő a tárhellyel és a domainnel",
+            good: "Írásban rögzítve, meddig jár ingyenes javítás, és mi kerül utána külön díjba"
           }
         ]
       },
       {
         type: "p",
-        text: "Nincs univerzálisan jó válasz. Ha most indulsz, vagy nem akarsz technikai fiókokat kezelni, a havidíj kockázatmentesebb. Ha stabil a vállalkozásod, van kitől üzemeltetni, és zavar, hogy nem a tiéd — akkor a tulajdon a jobb. A [vételi opció](/#veteli-opcio) pont azért létezik, hogy ne kelljen ezt már az elején eldöntened."
+        text: "Én csak vásárlással dolgozom, mert úgy gondolom, egy vállalkozás weboldala a vállalkozásé legyen. Az árat két részletben kérem: a felét a szerződés aláírásakor, a másik felét akkor, amikor a kész oldalt egy privát előnézeti linken jóváhagyta, még az élesítés előtt. Átadás után 30 napig ingyen javítok minden technikai hibát. Utána a tárhely, a domain és a frissítések az Ön feladatai és költségei, a gondozást pedig külön díjért vállalom."
       },
-      { type: "h2", text: "Mire figyelj az ajánlatokban?" },
+      { type: "h2", text: "Mire figyeljen az ajánlatokban?" },
       {
         type: "checklist",
-        title: "Kérdések, amiket tegyél fel minden ajánlatnál",
-        intro: "Ha ezekre nem kapsz írásban választ, az ár nem összehasonlítható.",
+        title: "Kérdések, amelyeket minden ajánlatnál érdemes feltenni",
+        intro: "Ha ezekre nem kap írásban választ, az árak nem összehasonlíthatók.",
         items: [
           "Benne van a domain és a tárhely? Meddig, és utána mennyi?",
           "Ki írja a szövegeket, és az benne van az árban?",
@@ -227,7 +227,7 @@ const posts: BlogPost[] = [
       },
       {
         type: "p",
-        text: "A [csomagok és árak](/#arak) nálam nyilvánosak, és mindegyiknél ki van írva, mi tartozik bele, meg az is, mi nem. Ha bizonytalan vagy, melyik méret a te helyzeted, a részletes összehasonlító táblázat pont ezt a döntést segíti."
+        text: "Nálam az induló árak nyilvánosak: bemutatkozó oldal 179 000 Ft-tól, céges weboldal 500 000 Ft-tól, katalógus, termékoldalak és egyedi funkciók 800 000 Ft-tól. Ezek alanyi adómentes végösszegek. A pontos ár mindig egyedi ajánlatban szerepel, és abban az is benne van, mi tartozik bele és mi nem. Ha kíváncsi rá, mennyibe kerülne az Ön oldala, [kérjen ingyenes látványtervet és árajánlatot](/#projektbrief) — 24 órán belül megkapja."
       }
     ]
   },
@@ -235,11 +235,11 @@ const posts: BlogPost[] = [
     slug: "domain-tarhely-ssl-mi-micsoda",
     title: "Domain, tárhely, SSL: mi micsoda, és kinél legyen?",
     excerpt:
-      "Három szó, ami minden ajánlatban ott van, és amitől a legtöbb vállalkozó ideges lesz. Elmagyarázom érthetően, és megmutatom, mikor kerülsz bajba miattuk.",
+      "Három szó, ami minden ajánlatban ott van, és amitől a legtöbb vállalkozó ideges lesz. Elmagyarázom érthetően, és megmutatom, mikor kerülhet bajba miattuk.",
     category: "Technikai alapok",
     publishedAt: "2026-08-08",
     readingMinutes: 6,
-    audience: "Neked szól, ha most készül az oldalad, és nem akarsz később kiszolgáltatott helyzetbe kerülni.",
+    audience: "Önnek szól, ha most készül az oldala, és nem szeretne később kiszolgáltatott helyzetbe kerülni.",
     blocks: [
       {
         type: "p",
@@ -253,7 +253,7 @@ const posts: BlogPost[] = [
       {
         type: "callout",
         title: "A legfontosabb mondat ebben a cikkben",
-        text: "Kérdezd meg írásban, hogy kinek a nevén és kinek a fiókjában lesz a domain, és mi történik vele, ha megszűnik az együttműködés. Ha erre a kérdésre kitérő választ kapsz, az önmagában válasz."
+        text: "Kérdezze meg írásban, hogy kinek a nevén és kinek a fiókjában lesz a domain, és mi történik vele, ha megszűnik az együttműködés. Ha erre a kérdésre kitérő választ kap, az önmagában is válasz."
       },
       { type: "h2", text: "Tárhely — az épület" },
       {
@@ -277,11 +277,11 @@ const posts: BlogPost[] = [
       { type: "h2", text: "Céges email — a negyedik, amiről kevesen beszélnek" },
       {
         type: "p",
-        text: "Ha van saját domained, akkor lehet `info@cegnev.hu` címed is. Ez apróságnak tűnik, de a bizalomra mérhető hatása van: egy ajánlatkérés `kovacsjanos78@freemail.hu` címről más benyomást kelt, mint `info@kovacsklima.hu` címről. A legegyszerűbb megoldás az **átirányítás**: a céges címre érkező levél automatikusan a meglévő postafiókodba fut be, nem kell külön fiókot kezelned."
+        text: "Ha van saját domainje, akkor lehet `info@cegnev.hu` címe is. Ez apróságnak tűnik, de a bizalomra mérhető hatása van: egy ajánlatkérés `kovacsjanos78@freemail.hu` címről más benyomást kelt, mint `info@kovacsklima.hu` címről. A legegyszerűbb megoldás az **átirányítás**: a céges címre érkező levél automatikusan a meglévő postafiókjába fut be, nem kell külön fiókot kezelnie."
       },
       {
         type: "checklist",
-        title: "Mielőtt aláírsz, tisztázd ezeket",
+        title: "Mielőtt aláír, tisztázza ezeket",
         items: [
           "Kinek a nevén lesz a domain, és ki fizeti a megújítást?",
           "Mi történik a domainnel, ha vége az együttműködésnek?",
@@ -293,62 +293,62 @@ const posts: BlogPost[] = [
       },
       {
         type: "p",
-        text: "Nálam mindezt a havidíj tartalmazza, és nincs vele dolgod: a domaint én veszem meg és újítom meg, a tárhelyet, az SSL-t és a mentést is én kezelem. Ha később a saját tulajdonodba vennéd az egészet, [a vételi opcióval](/#veteli-opcio) átveszed a fiókokat is — vezetett, írásos átadással."
+        text: "Nálam a domain az Ön nevére és az Ön fiókjába kerül, ahogy a tárhely és a forráskód is: átadáskor minden hozzáférést Ön kap meg. Az első 30 napban ingyen javítok minden technikai hibát. Utána a domain megújítása, a tárhely és a frissítések az Ön feladatai és költségei — ha nem szeretne ezekkel foglalkozni, a gondozást külön díjért vállalom."
       }
     ]
   },
   {
     slug: "helyi-vallalkozas-google-kereses",
-    title: "Hogyan találjon meg a Google, ha helyben dolgozol?",
+    title: "Hogyan találja meg Önt a Google, ha helyben dolgozik?",
     excerpt:
-      "A helyi keresés nem ugyanaz, mint az országos SEO. Sokkal kevesebb munkával lehet az első találatok közé kerülni — ha a megfelelő négy dolgot csinálod.",
+      "A helyi keresés nem ugyanaz, mint az országos SEO. Sokkal kevesebb munkával lehet az első találatok közé kerülni — ha a megfelelő négy dologra figyel.",
     category: "SEO",
     publishedAt: "2026-08-04",
     readingMinutes: 6,
-    audience: "Neked szól, ha egy városban vagy körzetben dolgozol, és onnan várod az ügyfeleket.",
+    audience: "Önnek szól, ha egy városban vagy körzetben dolgozik, és onnan várja az ügyfeleket.",
     blocks: [
       {
         type: "p",
-        text: "Ha „villanyszerelő Veszprém” vagy „fodrász Budapest 13. kerület” típusú keresésekből várod az ügyfeleket, akkor nem az országos SEO-val kell versenyezned. A helyi találatok jóval kisebb mezőnyben dőlnek el, és a Google itt egészen konkrét jeleket keres."
+        text: "Ha „villanyszerelő Veszprém” vagy „fodrász Budapest 13. kerület” típusú keresésekből várja az ügyfeleket, akkor nem az országos SEO-val kell versenyeznie. A helyi találatok jóval kisebb mezőnyben dőlnek el, és a Google itt egészen konkrét jeleket keres."
       },
       { type: "h2", text: "1. Google Cégprofil — ez a legfontosabb" },
       {
         type: "p",
-        text: "A térképes találati doboz, ami a keresés tetején megjelenik, nem a weboldaladból jön, hanem a **Google Cégprofilból** (korábban Google Cégem). Ingyenes, és sokkal nagyobb hatása van a helyi megtalálhatóságra, mint bárminek, amit az oldaladon csinálsz."
+        text: "A térképes találati doboz, ami a keresés tetején megjelenik, nem a weboldalából jön, hanem a **Google Cégprofilból** (korábban Google Cégem). Ingyenes, és sokkal nagyobb hatása van a helyi megtalálhatóságra, mint bárminek, amit az oldalán csinál."
       },
       {
         type: "ul",
         items: [
-          "Töltsd ki hiánytalanul: kategória, nyitvatartás, szolgáltatási körzet, telefonszám.",
-          "Tölts fel **saját** fotókat, ne stockot — a valódi munkádról készült képek jobban teljesítenek.",
-          "Kérj értékeléseket. Ez a legerősebb helyi rangsoroló jel, és a legkevesebben kérik.",
-          "Válaszolj az értékelésekre, a rosszakra is — udvariasan, tényszerűen."
+          "Töltse ki hiánytalanul: kategória, nyitvatartás, szolgáltatási körzet, telefonszám.",
+          "Töltsön fel **saját** fotókat, ne stockot — a valódi munkájáról készült képek jobban teljesítenek.",
+          "Kérjen értékeléseket. Ez a legerősebb helyi rangsoroló jel, és a legkevesebben kérik.",
+          "Válaszoljon az értékelésekre, a rosszakra is — udvariasan, tényszerűen."
         ]
       },
-      { type: "h2", text: "2. Legyen kiírva, hol dolgozol" },
+      { type: "h2", text: "2. Legyen kiírva, hol dolgozik" },
       {
         type: "p",
-        text: "Meglepően sok oldalról hiányzik a város neve. Ha a szöveged csak annyi, hogy „gyors és megbízható szolgáltatás”, a Google-nek nincs mihez kötnie a helyet. Írd le természetesen a szövegben, hol dolgozol, és sorold fel a településeket vagy kerületeket, ahova kimész."
+        text: "Meglepően sok oldalról hiányzik a város neve. Ha a szövege csak annyi, hogy „gyors és megbízható szolgáltatás”, a Google-nek nincs mihez kötnie a helyet. Írja le természetesen a szövegben, hol dolgozik, és sorolja fel a településeket vagy kerületeket, ahová kijár."
       },
       {
         type: "callout",
-        title: "Ne told túl",
-        text: "A településnevek gépies felsorolása („villanyszerelő Veszprém, villanyszerelő Balatonfüred, villanyszerelő Ajka…”) ma már inkább árt. Írd bele mondatokba, ahogy egy embernek magyaráznád."
+        title: "Ne vigye túlzásba",
+        text: "A településnevek gépies felsorolása („villanyszerelő Veszprém, villanyszerelő Balatonfüred, villanyszerelő Ajka…”) ma már inkább árt. Írja bele mondatokba, ahogy egy embernek magyarázná."
       },
       { type: "h2", text: "3. Sebesség és mobilnézet" },
       {
         type: "p",
-        text: "A helyi keresések többsége telefonról indul, gyakran mozgás közben. Ha az oldalad lassan tölt be vagy nehezen használható mobilon, azt a Google is méri és a látogató is megérzi. Ez az a pont, ahol a technikai minőség közvetlenül pénzben mérhető."
+        text: "A helyi keresések többsége telefonról indul, gyakran mozgás közben. Ha az oldala lassan tölt be vagy nehezen használható mobilon, azt a Google is méri és a látogató is megérzi. Ez az a pont, ahol a technikai minőség közvetlenül pénzben mérhető."
       },
       { type: "h2", text: "4. Egy oldal minden fő szolgáltatásnak" },
       {
         type: "p",
-        text: "Ha háromféle dolgot csinálsz, ne egy összevont „Szolgáltatásaink” oldalt tegyél ki. Külön oldal mindegyiknek, saját címmel és saját szöveggel — a Google így tudja külön-külön rangsorolni őket, a látogató pedig azt találja meg, amit keresett."
+        text: "Ha háromféle dologgal foglalkozik, ne egy összevont „Szolgáltatásaink” oldalt tegyen ki. Külön oldal mindegyiknek, saját címmel és saját szöveggel — a Google így tudja külön-külön rangsorolni őket, a látogató pedig azt találja meg, amit keresett."
       },
       {
         type: "checklist",
         title: "Helyi láthatóság ellenőrzőlista",
-        intro: "Ezek nagy részét egyetlen délután alatt meg tudod csinálni, ingyen.",
+        intro: "Ezek nagy részét egyetlen délután alatt, ingyen elvégezheti.",
         items: [
           "Van kitöltött Google Cégprofilom, saját fotókkal",
           "Legalább 5 valódi értékelésem van, és válaszoltam rájuk",
@@ -361,7 +361,7 @@ const posts: BlogPost[] = [
       },
       {
         type: "p",
-        text: "Ha a technikai része az, ami elakadt, [nézd meg a csomagokat](/#arak) — az alap keresőoptimalizálás és a mérés mindegyikben benne van, a mobilos sebességre pedig külön figyelek."
+        text: "Ha a technikai részén akadt el, [kérjen ingyenes látványtervet és árajánlatot](/#projektbrief) — az alap keresőoptimalizálás minden oldalamban benne van, a mobilos sebességre pedig külön figyelek."
       }
     ]
   }

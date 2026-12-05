@@ -3,15 +3,15 @@ import { TransitionLink } from "@/components/TransitionLink";
 
 const quickRoutes = [
   {
-    href: "/#arak",
+    href: "/szolgaltatasok",
     eyebrow: "01 / Árak",
-    title: "Csomagok & Konstrukciók",
-    copy: "Havidíjas bérlés vagy egyszeri vásárlás, fix csomagárakon."
+    title: "Szolgáltatások és árak",
+    copy: "Egyszeri ár, és az oldal az Öné. Bemutatkozó oldal 179 000 Ft-tól."
   },
   {
     href: "/munkak",
     eyebrow: "02 / Portfólió",
-    title: "Referenciák és 5 élő demó",
+    title: "Referenciák és élő demók",
     copy: "Élesben futó ügyfélmunkák és végigkattintható mintaprojektek."
   },
   {
@@ -40,8 +40,8 @@ export default function NotFound() {
             <span className="not-found-badge">404 // HIBAKÓD · ROUTE NOT FOUND</span>
             <h1>Ez az oldal nincs a térképen.</h1>
             <p className="not-found-lead">
-              Lehet, hogy elgépelted az URL-t, vagy a keresett aloldal már egy új, modernebb
-              struktúrába költözött. De semmi gond, innen könnyen tovább tudsz navigálni:
+              Lehet, hogy elgépelte a címet, vagy a keresett aloldal már egy új, modernebb
+              struktúrába költözött. Semmi gond, innen könnyen továbbléphet:
             </p>
           </div>
 
@@ -53,7 +53,7 @@ export default function NotFound() {
             <div className="not-found-terminal-body">
               <p><span>$</span> router.resolve(request.path)</p>
               <p className="terminal-res"><span>→</span> status: <strong>404 NOT_FOUND</strong></p>
-              <p className="terminal-suggest"><span>ℹ</span> Javaslat: Válassz az alábbi fő útvonalak közül ↓</p>
+              <p className="terminal-suggest"><span>ℹ</span> Javaslat: Válasszon az alábbi fő útvonalak közül ↓</p>
             </div>
           </div>
 
@@ -73,7 +73,7 @@ export default function NotFound() {
               Vissza a kezdőlapra
             </TransitionLink>
             <TransitionLink className="button spectral" href="/#projektbrief">
-              Projektbrief indítása
+              Ingyenes látványtervet kérek
             </TransitionLink>
           </div>
         </div>

@@ -26,19 +26,19 @@ export default async function UnsubscribePage(props: PageProps<"/leiratkozas">) 
 
   const copy = state === "ok"
     ? {
-        title: "Leiratkoztál a hírlevélről",
-        body: "Több hírlevelet nem küldök. Ha ügyfél vagy, a szolgáltatásodhoz tartozó leveleket — számla, fizetési emlékeztető, havi jelentés — továbbra is megkapod, mert azok a szolgáltatás részei.",
+        title: "Leiratkozott a hírlevélről",
+        body: "Több hírlevelet nem küldök. Ha az ügyfelem, a szolgáltatáshoz tartozó leveleket — számla, fizetési emlékeztető, jelentés — továbbra is megkapja, mert azok a szolgáltatás részei.",
         tone: "ok"
       }
     : state === "ismeretlen"
       ? {
           title: "Ez a leiratkozó link már nem érvényes",
-          body: "Elképzelhető, hogy korábban már leiratkoztál, vagy a link régi levélből származik. Ha továbbra is kapsz hírlevelet, írj az info@projectedge.hu címre, és kézzel intézem.",
+          body: "Elképzelhető, hogy korábban már leiratkozott, vagy a link régi levélből származik. Ha továbbra is kap hírlevelet, írjon az info@projectedge.hu címre, és kézzel intézem.",
           tone: "warn"
         }
       : {
           title: "Most nem sikerült a leiratkozás",
-          body: "Átmeneti hiba történt. Próbáld újra néhány perc múlva, vagy írj az info@projectedge.hu címre — kézzel is el tudom intézni.",
+          body: "Átmeneti hiba történt. Próbálja újra néhány perc múlva, vagy írjon az info@projectedge.hu címre — kézzel is el tudom intézni.",
           tone: "warn"
         };
 
@@ -51,7 +51,7 @@ export default async function UnsubscribePage(props: PageProps<"/leiratkozas">) 
         <p>{copy.body}</p>
         <div className="unsubscribe-actions">
           <Link className="button primary" href="/">Vissza a főoldalra</Link>
-          <a className="button secondary" href="mailto:info@projectedge.hu">Írok inkább</a>
+          <a className="button secondary" href="mailto:info@projectedge.hu">Inkább írok</a>
         </div>
       </section>
     </main>

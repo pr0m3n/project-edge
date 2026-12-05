@@ -7,7 +7,7 @@ import { TransitionLink } from "@/components/TransitionLink";
 export const metadata: Metadata = {
   title: "Ingyenes weboldal-audit és gyorselemzés | ProjectEdge",
   description:
-    "Küldd el a weboldalad címét, és 24 órán belül megkapod a 3 pontos, személyre szabott elemzést: sebesség, konverzió és mobilélmény. Teljesen ingyenes.",
+    "Küldje el a weboldala címét, és 24 órán belül megkapja a 3 pontos, személyre szabott elemzést: sebesség, konverzió és mobilélmény. Teljesen ingyenes.",
   alternates: { canonical: "/ingyenes-weboldal-audit" }
 };
 
@@ -30,10 +30,10 @@ export default function AuditPage() {
 
       <section className="page-hero compact">
         <p className="micro-label dark">Weboldal elemzés · Lead mágnes</p>
-        <h1>Miért nem hoz elég ajánlatot az oldalad?</h1>
+        <h1>Miért nem hoz elég ajánlatot az oldala?</h1>
         <p>
           Sok weboldal szép, mégsem hoz vevőket: lassú a betöltés, zavaros a navigáció, vagy
-          nem világos a látogatónak, mit kellene tennie. Kérj egy 3 pontos, azonnal alkalmazható
+          nem világos a látogatónak, mit kellene tennie. Kérjen egy 3 pontos, azonnal alkalmazható
           elemzést — ingyen, 24 órán belül.
         </p>
       </section>
@@ -50,30 +50,31 @@ export default function AuditPage() {
             <summary>Tényleg teljesen ingyenes?</summary>
             <p>
               Igen, 100%-ban díjmentes és semmilyen vásárlási kötelezettséggel nem jár. Célom, hogy
-              valós értéket és konkrét, azonnal érthető visszajelzést adjak a jelenlegi webes jelenlétedről.
+              valós értéket és konkrét, azonnal érthető visszajelzést adjak a jelenlegi webes jelenlétéről.
             </p>
           </details>
           <details className="faq-item">
             <summary>Milyen formában kapom meg a visszajelzést?</summary>
             <p>
               Közvetlen, lényegretörő emailben (vagy szükség esetén 2-3 perces képernyővideóban) mutatom meg
-              a 3 legfontosabb pontot, amin érdemes javítanod a jobb ügyfélszerzés érdekében.
+              a 3 legfontosabb pontot, amelyen érdemes javítania a jobb ügyfélszerzés érdekében.
             </p>
           </details>
           <details className="faq-item">
             <summary>Mi történik az elemzés után?</summary>
             <p>
-              A javaslatokat megcsinálhatod a jelenlegi fejlesztőddel, magad is — vagy ha szeretnéd,
-              hogy én építsek egy modern, gyors és konvertáló új oldalt, megbeszélhetjük a lehetőségeket.
+              A javaslatokat megvalósíthatja a jelenlegi fejlesztőjével vagy saját maga is. Ha pedig
+              szeretné, hogy én építsek Önnek egy modern, gyors új oldalt, kérhet tőlem ingyenes
+              látványtervet és árajánlatot.
             </p>
           </details>
         </div>
       </section>
 
       <section className="cta-band">
-        <h2>Inkább teljesen új oldalt szeretnél a nulláról?</h2>
-        <TransitionLink className="button primary" href="/#arak">
-          Csomagok és árak megnézése
+        <h2>Inkább teljesen új oldalt szeretne a nulláról?</h2>
+        <TransitionLink className="button primary" href="/#projektbrief">
+          Ingyenes látványterv és árajánlat
         </TransitionLink>
       </section>
     </main>

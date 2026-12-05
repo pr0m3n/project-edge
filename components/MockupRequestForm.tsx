@@ -4,7 +4,13 @@ import { useEffect, useRef, useState } from "react";
 import { ContactButton } from "@/components/ContactButton";
 import { trackEvent, trackLeadConversion } from "@/lib/analytics";
 import { MOCKUP_DIRECT_EVENT, MOCKUP_DIRECT_REQUEST_KEY } from "@/lib/pricing-model-request";
-import { type CommercialModel, SUBSCRIPTION_PLANS } from "@/lib/subscriptions";
+import {
+  REQUEST_BUDGET_OPTIONS,
+  REQUEST_SIZE_OPTIONS,
+  REQUEST_TIMING_OPTIONS,
+  offerTierByKey,
+  type OfferTierKey
+} from "@/lib/offer";
 
 /**
  * Az ingyenes látványterv-kérés: a főoldal fő ajánlata.
@@ -19,15 +25,16 @@ import { type CommercialModel, SUBSCRIPTION_PLANS } from "@/lib/subscriptions";
  * kampányban is működik — egy ember ír egy embernek —, a vázlat pedig
  * megmutatja, mit kér, magyarázat nélkül.
  *
- * Aki egy árkártyáról jön, már döntött: neki a levél egy mondata felajánlja,
- * hogy a látványtervet kihagyva egyből ajánlatot kérjen (`skipMockup`).
+ * 2026-12-05: a levél egyben ÁRAJÁNLAT-kérés is (a nyilvános oldal egyetlen
+ * ajánlata az egyszeri vásárlás). Három választható mondatrész került bele —
+ * terjedelem, határidő, keret —, hogy az ajánlathoz ne kelljen visszakérdezni.
+ * Mind elhagyható; az árkártyáról érkezőnél a terjedelem előre ki van töltve.
+ * Aki nem kér látványtervet, egyből árajánlatot kérhet (`skipMockup`).
  */
 
 type Props = {
-  /** Az árkártyáról érkező csomagválasztás; a beküldésben tájékoztató adat. */
-  plan: string | null;
-  model: CommercialModel;
-  onClearPlan: () => void;
+  /** Az árkártyáról érkező terjedelem-választás. */
+  tier: OfferTierKey | null;
 };
 
 /* ── Ceruzavonalak ───────────────────────────────────────────────────────
@@ -129,6 +136,35 @@ function domainOf(url: string) {
 }
 
 /** Egy beíró mező a mondat közepén, ami a tartalmához nő. */
+/** Választható mondatrész: natív <select>, a levél sorába illesztve. */
+function Pick(props: {
+  label: string;
+  value: string;
+  onChange: (value: string) => void;
+  options: ReadonlyArray<{ value: string; label: string }>;
+  disabled?: boolean;
+}) {
+  const current = props.options.find((option) => option.value === props.value) ?? props.options[0];
+  return (
+    <span className="letter-pick">
+      <select
+        aria-label={props.label}
+        className="letter-blank letter-pick-select"
+        disabled={props.disabled}
+        onChange={(event) => props.onChange(event.target.value)}
+        style={{ width: `${current.label.length + 3}ch` }}
+        value={props.value}
+      >
+        {props.options.map((option) => (
+          <option key={option.value || "none"} value={option.value}>
+            {option.label}
+          </option>
+        ))}
+      </select>
+    </span>
+  );
+}
+
 function Blank(props: {
   label: string;
   value: string;
@@ -157,7 +193,7 @@ function Blank(props: {
   );
 }
 
-export function MockupRequestForm({ plan, model, onClearPlan }: Props) {
+export function MockupRequestForm({ tier }: Props) {
   const [hasSite, setHasSite] = useState(true);
   const [skipMockup, setSkipMockup] = useState(false);
   const [name, setName] = useState("");
@@ -165,6 +201,9 @@ export function MockupRequestForm({ plan, model, onClearPlan }: Props) {
   const [website, setWebsite] = useState("");
   const [business, setBusiness] = useState("");
   const [note, setNote] = useState("");
+  const [size, setSize] = useState<string>(tier ?? "");
+  const [timing, setTiming] = useState("");
+  const [budget, setBudget] = useState("");
   const [honeypot, setHoneypot] = useState("");
   /* A kitöltés kezdete: a szerver a túl gyors (robot) beküldést eldobja. */
   const startedAt = useRef(0);
@@ -177,6 +216,11 @@ export function MockupRequestForm({ plan, model, onClearPlan }: Props) {
   useEffect(() => {
     startedAt.current = Date.now();
   }, []);
+
+  /* Az árkártyáról érkező választás a terjedelem-mondatot tölti ki. */
+  useEffect(() => {
+    if (tier) setSize(tier);
+  }, [tier]);
 
   /* A chat „Egyből ajánlatot kérek” gombja: helyben eseménnyel, másik
      oldalról a sessionStorage-on át kapcsolja át a levelet. */
@@ -220,10 +264,10 @@ export function MockupRequestForm({ plan, model, onClearPlan }: Props) {
     return () => observer.disconnect();
   }, []);
 
-  const planName = SUBSCRIPTION_PLANS.find((item) => item.key === plan)?.name ?? null;
-  /* Látványterv nélkül, egyből ajánlat — csomagválasztással vagy anélkül. */
+  const tierName = offerTierByKey(size)?.name ?? null;
+  /* Látványterv nélkül, egyből árajánlat. */
   const direct = skipMockup;
-  const title = (hasSite ? domainOf(website) : business.trim()) || "A te vállalkozásod";
+  const title = (hasSite ? domainOf(website) : business.trim()) || "Az Ön cége";
   const titleSize = Math.max(15, Math.min(30, (30 * 15) / Math.max(15, title.length)));
   const firstName = name.trim().split(/\s+/).slice(-1)[0] || "";
 
@@ -231,27 +275,27 @@ export function MockupRequestForm({ plan, model, onClearPlan }: Props) {
     event.preventDefault();
     setError("");
     if (!name.trim() || !email.trim() || (hasSite ? !website.trim() : !business.trim())) {
-      setError(hasSite ? "Még hiányzik a neved, a weboldalad címe vagy az e-mail-címed." : "Még hiányzik a neved, hogy mivel foglalkozol, vagy az e-mail-címed.");
+      setError(hasSite ? "Még hiányzik a neve, a weboldala címe vagy az e-mail-címe." : "Még hiányzik a neve, hogy mivel foglalkoznak, vagy az e-mail-címe.");
       return;
     }
     setLoading(true);
-    trackEvent("mockup_request_started", { has_site: hasSite, plan: plan ?? "none", direct });
+    trackEvent("mockup_request_started", { has_site: hasSite, plan: size || "none", direct });
     try {
       const response = await fetch("/api/latvanyterv", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          name, email, hasSite, website, business, note, plan, model,
+          name, email, hasSite, website, business, note, size, timing, budget,
           skipMockup: direct, startedAt: startedAt.current, honeypot
         })
       });
       const data = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(data.error || "Hiba történt a küldés közben.");
       setSent(true);
-      trackEvent("mockup_request_completed", { has_site: hasSite, plan: plan ?? "none", direct });
+      trackEvent("mockup_request_completed", { has_site: hasSite, plan: size || "none", direct, budget: budget || "none" });
       trackLeadConversion("brief");
     } catch (err: unknown) {
-      setError(err instanceof Error ? err.message : "Váratlan hiba történt. Kérlek, próbáld újra.");
+      setError(err instanceof Error ? err.message : "Váratlan hiba történt. Kérem, próbálja újra.");
     } finally {
       setLoading(false);
     }
@@ -268,78 +312,66 @@ export function MockupRequestForm({ plan, model, onClearPlan }: Props) {
         <div className="letter-col">
           {sent ? (
             <div className="letter-reply" role="status">
-              <p className="letter-hello">Szia{firstName ? ` ${firstName}` : ""}!</p>
+              <p className="letter-hello">Kedves {firstName || "Érdeklődő"}!</p>
               <p className="letter-body">
                 {direct
-                  ? <>Megkaptam. 24 órán belül küldöm az ajánlatot{planName ? <> a(z) {planName} csomagra</> : null}, ide: <strong>{email}</strong>.</>
-                  : <>Megkaptam. 24 órán belül küldöm a kész látványtervet PDF-ben, ide: <strong>{email}</strong>.</>}
+                  ? <>Köszönöm, megkaptam. 24 órán belül küldöm az árajánlatot{tierName ? <> ({tierName.toLowerCase()})</> : null}, ide: <strong>{email}</strong>.</>
+                  : <>Köszönöm, megkaptam. 24 órán belül küldöm a látványtervet és az árajánlatot PDF-ben, ide: <strong>{email}</strong>.</>}
               </p>
-              <p className="letter-body small">Ha közben eszedbe jut valami — egy fotó, egy oldal, ami tetszik —, a visszaigazoló levélre válaszolva elküldheted.</p>
+              <p className="letter-body small">Ha közben eszébe jut valami — egy fotó, egy oldal, amely tetszik —, a visszaigazoló levélre válaszolva elküldheti.</p>
               <p className="letter-sign">Patrik</p>
               <ContactButton className="letter-ghost">Addig is kérdeznék valamit</ContactButton>
             </div>
           ) : (
             <form noValidate onSubmit={submit}>
-              <p className="letter-hello">Szia Patrik!</p>
+              <p className="letter-hello">Kedves Patrik!</p>
 
               <p className="letter-body">
                 A nevem{" "}
-                <Blank autoComplete="name" disabled={loading} label="Neved" min={10} onChange={setName} placeholder="Kovács Anna" value={name} />
+                <Blank autoComplete="name" disabled={loading} label="Az Ön neve" min={10} onChange={setName} placeholder="Kovács Anna" value={name} />
                 {hasSite ? (
                   <>
                     , és a(z){" "}
-                    <Blank autoComplete="url" disabled={loading} inputMode="url" label="A weboldalad címe" min={12} onChange={setWebsite} placeholder="vallalkozasom.hu" value={website} />{" "}
-                    oldalamhoz kérnék {direct ? "egy árajánlatot, és indulnék" : "egy ingyenes látványtervet"}.{" "}
-                    <button className="letter-switch" onClick={() => setHasSite(false)} type="button">Még nincs weboldalam</button>
+                    <Blank autoComplete="url" disabled={loading} inputMode="url" label="A mostani weboldal címe" min={12} onChange={setWebsite} placeholder="cegunk.hu" value={website} />{" "}
+                    oldalunkhoz kérnék {direct ? "egy árajánlatot" : "egy ingyenes látványtervet és árajánlatot"}.{" "}
+                    <button className="letter-switch" onClick={() => setHasSite(false)} type="button">Még nincs weboldalunk</button>
                   </>
                 ) : (
                   <>
-                    , ezzel foglalkozom:{" "}
-                    <Blank disabled={loading} label="Mivel foglalkozol, és hol?" min={14} onChange={setBusiness} placeholder="fodrászat Győrben" value={business} />
-                    , és kérnék {direct ? "egy árajánlatot, és indulnék" : "egy ingyenes látványtervet"}.{" "}
-                    <button className="letter-switch" onClick={() => setHasSite(true)} type="button">Van már weboldalam</button>
+                    , ezzel foglalkozunk:{" "}
+                    <Blank disabled={loading} label="Mivel foglalkoznak, és hol?" min={14} onChange={setBusiness} placeholder="laboreszköz-kereskedés Budapesten" value={business} />
+                    , és kérnék {direct ? "egy árajánlatot" : "egy ingyenes látványtervet és árajánlatot"}.{" "}
+                    <button className="letter-switch" onClick={() => setHasSite(true)} type="button">Van már weboldalunk</button>
                   </>
                 )}
               </p>
 
-              {/* Aki már tudja, mit akar, annak nem kell előbb az árakhoz görgetnie:
-                  innen is átválthat egyből ajánlatkérésre. Csomag esetén a lenti
-                  mondat kapcsolója ugyanezt az állapotot váltja. */}
-              {!planName ? (
-                <p className="letter-mode">
-                  <button aria-pressed={skipMockup} className="letter-mode-btn" onClick={() => setSkipMockup((value) => !value)} type="button">
-                    {skipMockup ? "← Mégis kérek ingyenes látványtervet" : "Látványterv nélkül, egyből indulnék →"}
-                  </button>
-                </p>
-              ) : null}
-
-              {planName ? (
-                <p className="letter-body">
-                  A(z) <strong>{planName}</strong> csomag érdekel ({model === "purchase" ? "egyszeri vásárlással" : "havidíjjal"}),{" "}
-                  {/* Szövegközi kapcsoló: <span>, nem <button>, mert a gomb dobozként
-                      tördel, és telefonon a mondat közepén középre ugrott. */}
-                  <span
-                    aria-pressed={skipMockup}
-                    className="letter-toggle"
-                    onClick={() => setSkipMockup((value) => !value)}
-                    onKeyDown={(event) => {
-                      if (event.key === "Enter" || event.key === " ") {
-                        event.preventDefault();
-                        setSkipMockup((value) => !value);
-                      }
-                    }}
-                    role="button"
-                    tabIndex={0}
-                  >
-                    {skipMockup ? "de nem kell látványterv, egyből ajánlatot kérek." : "és előbb látni szeretném, milyen lenne."}
-                  </span>{" "}
-                  <button className="letter-switch" onClick={() => { setSkipMockup(false); onClearPlan(); }} type="button">Mégsem ez a csomag</button>
-                </p>
-              ) : null}
+              {/* A három választható mondatrész: ebből lesz pontos ajánlat
+                  visszakérdezés nélkül. Egyik sem kötelező. */}
+              <p className="letter-body">
+                Ilyen oldal kellene:{" "}
+                <Pick disabled={loading} label="Mekkora oldal kellene?" onChange={setSize} options={REQUEST_SIZE_OPTIONS} value={size} />
+              </p>
 
               <p className="letter-body">
-                {direct ? "Az ajánlatot" : "A tervet"} ide küldd:{" "}
-                <Blank autoComplete="email" disabled={loading} inputMode="email" label="E-mail-címed" min={18} onChange={setEmail} placeholder="anna@vallalkozasom.hu" type="email" value={email} />
+                Mikorra:{" "}
+                <Pick disabled={loading} label="Mikorra kellene?" onChange={setTiming} options={REQUEST_TIMING_OPTIONS} value={timing} />
+              </p>
+
+              <p className="letter-body soft">
+                Ennyit szánnánk rá:{" "}
+                <Pick disabled={loading} label="Tervezett keret (nem kötelező)" onChange={setBudget} options={REQUEST_BUDGET_OPTIONS} value={budget} />
+              </p>
+
+              <p className="letter-mode">
+                <button aria-pressed={skipMockup} className="letter-mode-btn" onClick={() => setSkipMockup((value) => !value)} type="button">
+                  {skipMockup ? "← Mégis kérek látványtervet is" : "Látványterv nélkül, csak árajánlatot kérek →"}
+                </button>
+              </p>
+
+              <p className="letter-body">
+                {direct ? "Az ajánlatot" : "A tervet és az ajánlatot"} ide küldje:{" "}
+                <Blank autoComplete="email" disabled={loading} inputMode="email" label="Az Ön e-mail-címe" min={18} onChange={setEmail} placeholder="anna@cegunk.hu" type="email" value={email} />
               </p>
 
               <p className="letter-body soft">
@@ -360,7 +392,7 @@ export function MockupRequestForm({ plan, model, onClearPlan }: Props) {
                   </svg>
                 </button>
                 <p className="letter-fine">
-                  {direct ? "24 órán belül válaszolok." : "24 órán belül, PDF-ben. Ingyenes, és nem kötelez semmire."}
+                  {direct ? "24 órán belül válaszolok, kötelezettség nélkül." : "24 órán belül, PDF-ben. Ingyenes, és nem kötelez semmire."}
                 </p>
               </div>
             </form>
@@ -392,11 +424,11 @@ export function MockupRequestForm({ plan, model, onClearPlan }: Props) {
             <text className="sk-title" fontSize={titleSize} x="30" y="112">{title}</text>
             <text className="sk-btn" x="86" y="184">Ajánlatkérés</text>
             <text className="sk-title small" x="404" y="232">{title.length > 12 ? `${title.slice(0, 11)}…` : title}</text>
-            <text className="sk-note" x="250" y="72">a neved, nagyban</text>
+            <text className="sk-note" x="250" y="72">a cég neve, nagyban</text>
             <text className="sk-note" x="96" y="222">egy gomb, mindig kéznél</text>
             <text className="sk-note" x="250" y="380">és telefonon is</text>
           </svg>
-          <p className="letter-sketch-cap">{sent ? "Ezt rajzolom meg rendesen." : "Így kezdődik a terved."}</p>
+          <p className="letter-sketch-cap">{sent ? "Ezt rajzolom meg rendesen." : "Így kezdődik a terve."}</p>
         </div>
       </div>
     </div>

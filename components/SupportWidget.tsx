@@ -71,9 +71,9 @@ const BOT_MESSAGE_LIMIT = 2000;
 /** Egykoppintásos kezdőkérdések az üres AI-chatben. */
 const STARTER_QUESTIONS = [
   "Mennyibe kerül egy weboldal?",
-  "Milyen munkáid vannak?",
+  "Milyen munkái vannak?",
   "Mennyi idő alatt készül el?",
-  "Bérlés vagy vásárlás — mi a különbség?"
+  "Hogyan kell fizetni?"
 ];
 
 /** Ennyi ideig marad a telefonos „Folytatjuk?" buborék, ha nem nyúlnak hozzá. */
@@ -751,7 +751,7 @@ export function SupportWidget() {
 
       if (!response.ok) {
         setStatus("error");
-        setNotice("Nem sikerült elküldeni. Nézd meg az email címet, vagy próbáld újra.");
+        setNotice("Nem sikerült elküldeni. Kérem, ellenőrizze az e-mail-címet, vagy próbálja újra.");
         return;
       }
 
@@ -783,7 +783,7 @@ export function SupportWidget() {
       trackLeadConversion("chat");
     } catch {
       setStatus("error");
-      setNotice("Hálózati hiba. Kérlek próbáld újra.");
+      setNotice("Hálózati hiba. Kérem, próbálja újra.");
     }
   }
 
@@ -916,7 +916,7 @@ export function SupportWidget() {
         botBusyRef.current = false;
         resetConversation();
         setReply(messageText);
-        setNotice("A korábbi beszélgetés már nem elérhető — küldd el újra a kérdésed.");
+        setNotice("A korábbi beszélgetés már nem elérhető. Kérem, küldje el újra a kérdését.");
         return;
       }
 
@@ -924,8 +924,8 @@ export function SupportWidget() {
         setMessages((current) => current.map((m) => (m.id === optimisticId ? { ...m, status: "error" } : m)));
         setNotice(
           response.status === 429
-            ? "Most túl sok üzenet érkezett. Várj egy kicsit, vagy írj Patriknak."
-            : "Nem sikerült elküldeni. Próbáld újra."
+            ? "Most túl sok üzenet érkezett. Várjon egy kicsit, vagy írjon Patriknak."
+            : "Nem sikerült elküldeni. Kérem, próbálja újra."
         );
         return;
       }
@@ -970,7 +970,7 @@ export function SupportWidget() {
       }
     } catch {
       setMessages((current) => current.map((m) => (m.id === optimisticId ? { ...m, status: "error" } : m)));
-      setNotice("Hálózati hiba. Kérlek próbáld újra.");
+      setNotice("Hálózati hiba. Kérem, próbálja újra.");
     } finally {
       botBusyRef.current = false;
       setBotThinking(false);
@@ -1011,7 +1011,7 @@ export function SupportWidget() {
 
       if (!response.ok) {
         setStatus("error");
-        setNotice("Nem sikerült továbbítani. Nézd meg az email címet, vagy próbáld újra.");
+        setNotice("Nem sikerült továbbítani. Kérem, ellenőrizze az e-mail-címet, vagy próbálja újra.");
         return;
       }
 
@@ -1039,7 +1039,7 @@ export function SupportWidget() {
       trackLeadConversion("chat");
     } catch {
       setStatus("error");
-      setNotice("Hálózati hiba. Kérlek próbáld újra.");
+      setNotice("Hálózati hiba. Kérem, próbálja újra.");
     }
   }
 
@@ -1068,7 +1068,7 @@ export function SupportWidget() {
   async function submitRating(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!ticket || !rating) {
-      setNotice("Válassz egy értékelést 1 és 5 között.");
+      setNotice("Kérem, válasszon egy értékelést 1 és 5 között.");
       setStatus("error");
       return;
     }
@@ -1215,8 +1215,8 @@ export function SupportWidget() {
     <form className="chat-identify chat-handoff" onSubmit={submitHandoff}>
       <p className="chat-handoff-lead">
         {handoffInitiator === "visitor"
-          ? "Patrik személyesen válaszol. Hogy szólíthat, és hova írjon, ha épp nem vagy az oldalon?"
-          : "Ezt Patrik veszi át. Hogy szólíthat, és hova írjon, ha épp nem vagy az oldalon?"}
+          ? "Patrik személyesen válaszol. Hogyan szólíthatja, és hova írjon, ha épp nincs az oldalon?"
+          : "Ezt Patrik veszi át. Hogyan szólíthatja, és hova írjon, ha épp nincs az oldalon?"}
       </p>
       <div className="chat-identify-fields">
         <input
@@ -1224,7 +1224,7 @@ export function SupportWidget() {
           autoFocus
           maxLength={120}
           onChange={(e) => updateField("name", e.target.value)}
-          placeholder="Neved"
+          placeholder="Az Ön neve"
           required
           value={form.name}
         />
@@ -1233,7 +1233,7 @@ export function SupportWidget() {
           inputMode="email"
           maxLength={160}
           onChange={(e) => updateField("email", e.target.value)}
-          placeholder="Email címed"
+          placeholder="Az Ön e-mail-címe"
           required
           type="email"
           value={form.email}
@@ -1304,8 +1304,8 @@ export function SupportWidget() {
         {greeting && !open ? (
           <div className="support-greeting" role="status">
             <p>
-              <strong>Szia, Patrik vagyok.</strong>
-              Kérdésed van? Az asszisztensem azonnal válaszol, és ha kell, átadja nekem.
+              <strong>Üdvözlöm, Patrik vagyok.</strong>
+              Kérdése van? Az asszisztensem azonnal válaszol, és ha kell, átadja nekem.
             </p>
             <button
               aria-label="Köszöntés bezárása"
@@ -1429,7 +1429,7 @@ export function SupportWidget() {
                 {botThinking ? <TypingBubble /> : null}
                 {handoffDone && !botMode ? (
                   <p className="chat-system-note">
-                    Átadva Patriknak. A válaszát itt látod, és emailben is megkapod{ticket.email ? ` (${ticket.email})` : ""}.
+                    Átadva Patriknak. A válaszát itt látja, és e-mailben is megkapja{ticket.email ? ` (${ticket.email})` : ""}.
                   </p>
                 ) : null}
               </div>
@@ -1447,8 +1447,8 @@ export function SupportWidget() {
                       ticketStatus === "closed"
                         ? "Ez a beszélgetés lezárult."
                         : botMode
-                          ? "Kérdezz bármit… (Enter a küldéshez)"
-                          : "Írj üzenetet… (Enter a küldéshez)"
+                          ? "Kérdezzen bármit… (Enter a küldéshez)"
+                          : "Írjon üzenetet… (Enter a küldéshez)"
                     }
                     ref={replyTextareaRef}
                     rows={1}
@@ -1487,7 +1487,7 @@ export function SupportWidget() {
                       <textarea
                         maxLength={1000}
                         onChange={(e) => setRatingComment(e.target.value)}
-                        placeholder="Röviden leírhatod a véleményed…"
+                        placeholder="Röviden leírhatja a véleményét…"
                         rows={2}
                         value={ratingComment}
                       />
@@ -1506,8 +1506,8 @@ export function SupportWidget() {
               <div aria-live="polite" className="chat-messages" ref={messagesRef}>
                 <div className="chat-bubble admin bot">
                   <p>
-                    Szia! A ProjectEdge AI-asszisztense vagyok. Kérdezz bármit az árakról, a csomagokról vagy a
-                    folyamatról — azonnal válaszolok, és ha kell, átadlak Patriknak.
+                    Üdvözlöm! A ProjectEdge AI-asszisztense vagyok. Kérdezzen bármit az árakról, a fizetésről vagy a
+                    folyamatról: azonnal válaszolok, és ha kell, átadom Patriknak.
                   </p>
                   <div className="chat-bubble-time">
                     <span className="chat-bot-tag">AI</span>
@@ -1546,7 +1546,7 @@ export function SupportWidget() {
                   maxLength={BOT_MESSAGE_LIMIT}
                   onChange={(e) => handleReplyInput(e.target.value)}
                   onKeyDown={handleComposerKeyDown}
-                  placeholder="Kérdezz bármit… (Enter a küldéshez)"
+                  placeholder="Kérdezzen bármit… (Enter a küldéshez)"
                   ref={replyTextareaRef}
                   rows={1}
                   value={reply}
@@ -1561,7 +1561,7 @@ export function SupportWidget() {
                 </button>
               </form>
               <p className="chat-bot-footnote">
-                AI válaszol, Patrik is látja a beszélgetést. Érzékeny adatot ne írj ide.{" "}
+                AI válaszol, Patrik is látja a beszélgetést. Kérem, érzékeny adatot ne írjon ide.{" "}
                 <button onClick={requestHuman} type="button">
                   Inkább Patriknak írok
                 </button>
@@ -1578,8 +1578,8 @@ export function SupportWidget() {
                 <div className="chat-bubble admin">
                   <p>
                     {entryIntent === "review"
-                      ? "Szia! Küldd el a weboldalad címét, és leírom, min változtatnék rajta."
-                      : "Szia, Patrik vagyok. Írd meg, miben segíthetek — nem kell telefonálnod."}
+                      ? "Üdvözlöm! Küldje el a weboldala címét, és leírom, min változtatnék rajta."
+                      : "Üdvözlöm, Patrik vagyok. Írja meg, miben segíthetek, nem kell telefonálnia."}
                   </p>
                 </div>
 
@@ -1594,7 +1594,7 @@ export function SupportWidget() {
                       </div>
                     </div>
                     <div className="chat-bubble admin">
-                      <p>Megvan. Már csak azt áruld el, hogy szólíthatlak, és hova írjak, ha épp nem vagy az oldalon.</p>
+                      <p>Megvan. Már csak azt árulja el, hogyan szólíthatom, és hova írjak, ha épp nincs az oldalon.</p>
                     </div>
                   </>
                 ) : null}
@@ -1609,8 +1609,8 @@ export function SupportWidget() {
                     onKeyDown={handleDraftKeyDown}
                     placeholder={
                       entryIntent === "review"
-                        ? "A weboldalad címe, és miben kérsz véleményt…"
-                        : "Írj üzenetet… (Enter a küldéshez)"
+                        ? "A weboldala címe, és miben kér véleményt…"
+                        : "Írjon üzenetet… (Enter a küldéshez)"
                     }
                     rows={1}
                     value={form.message}
@@ -1642,7 +1642,7 @@ export function SupportWidget() {
                       autoFocus
                       maxLength={120}
                       onChange={(e) => updateField("name", e.target.value)}
-                      placeholder="Neved"
+                      placeholder="Az Ön neve"
                       required
                       value={form.name}
                     />
@@ -1651,7 +1651,7 @@ export function SupportWidget() {
                       inputMode="email"
                       maxLength={160}
                       onChange={(e) => updateField("email", e.target.value)}
-                      placeholder="Email címed"
+                      placeholder="Az Ön e-mail-címe"
                       required
                       type="email"
                       value={form.email}
@@ -1660,7 +1660,7 @@ export function SupportWidget() {
                   <button className="button primary" disabled={status === "loading"} type="submit">
                     {status === "loading" ? "Küldés…" : "Üzenet küldése"}
                   </button>
-                  <small>Az emailre csak azért van szükség, hogy a válaszom elérjen, ha közben becsuktad az oldalt.</small>
+                  <small>Az e-mail-címre csak azért van szükség, hogy a válaszom elérje, ha közben bezárta az oldalt.</small>
                 </form>
               )}
               {/* Aki az AI-tól váltott át, egy koppintással visszamehet. A

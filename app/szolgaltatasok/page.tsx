@@ -1,7 +1,7 @@
 import type { ReactElement } from "react";
 import type { Metadata } from "next";
 import { SiteNav } from "@/components/SiteNav";
-import { PriceEstimator } from "@/components/PriceEstimator";
+import { OfferPricing } from "@/components/OfferPricing";
 import { BriefStage } from "@/components/BriefStage";
 import { BuildTower } from "@/components/BuildTower";
 import { SolutionBranches, type Branch } from "@/components/SolutionBranches";
@@ -21,17 +21,17 @@ import {
 } from "@/components/icons";
 
 export const metadata: Metadata = {
-  title: "Weboldal készítés és egyedi rendszerek | ProjectEdge",
-  description: "Landing oldalak, céges weboldalak, redesign, ügyfélkapu és admin rendszer egy kézben, átlátható folyamattal.",
+  title: "Szolgáltatások és árak: céges weboldal, katalógus, egyedi rendszer | ProjectEdge",
+  description: "Bemutatkozó oldal, céges weboldal, termékkatalógus és egyedi rendszer egyszeri áron, két részletben fizetve. A forráskód és a hozzáférések az Önéi.",
   alternates: { canonical: "/szolgaltatasok" }
 };
 
 const services = [
-  ["Új, menedzselt weboldal", "Bérlésnél mindig új oldal épül, a választott csomag keretei szerint. Domain, tárhely, email továbbítás és felügyelet egyben."],
-  ["Kivásárlás bármikor", "A bérelt oldalt egyszeri díjért megveheted: a forráskód, a domain és a hozzáférések a tieddé válnak, az előfizetés pedig lezárul."],
-  ["Folyamatos gondozás", "A bérelt oldalt figyelem, frissítem, és a csomag szerinti módosításokat elvégzem. Neked nincs technikai feladatod."],
-  ["Díjmentes email továbbítás", "A domainhez tartozó email címekről (pl. info@cegnev.hu) automatikusan továbbítom a leveleket a saját postafiókodba."],
-  ["Meglévő oldal felújítása", "A régi oldal nem akadály, hanem kiindulás: a tartalmat áthozom, és havidíjjal vagy egyszeri vásárlással épül újra."]
+  ["Új céges weboldal", "Egyedi, mobilra tervezett oldal a cége ajánlatára építve, nem sablonból. Szövegírással, ajánlatkérő űrlappal és keresőbarát alapokkal."],
+  ["Meglévő oldal újratervezése", "A régi oldal nem akadály, hanem kiindulás: a tartalmat és a régi címeket áthozom, hogy a Google-helyezés se vesszen el. A domain marad."],
+  ["Katalógus és termékoldalak", "Termékkörök, típustáblák, szűrhető katalógus és kereső, a meglévő webshophoz vagy rendszerhez kötve, ha van ilyen."],
+  ["Egyedi rendszer", "Belépés, ügyfélkapu, adatbázis, foglalás vagy automatizált folyamat, egyedi fejlesztésként, saját ajánlattal."],
+  ["Gondozás az átadás után", "Az első 30 napban díjmentesen javítok minden technikai hibát. Utána, ha kéri, külön díjért figyelem, frissítem és mentem az oldalt."]
 ];
 
 // Ügyféltípus → megoldás → mire használjuk (az ár a lenti csúszkás becslőben van,
@@ -42,24 +42,24 @@ const solutions: Array<{
   stack: string;
 }> = [
   {
-    type: "Most indulsz / kell egy szép bemutatkozó",
-    who: "Egyéni vállalkozó, szabadúszó, helyi szolgáltató, aki egy gyors, meggyőző oldalt szeretne.",
-    stack: "Egyoldalas vagy néhány aloldalas landing — Next.js + Vercel tárhely. Nincs felesleges rendszer mögötte."
+    type: "Most indulnak, vagy egy szép bemutatkozó kell",
+    who: "Egyéni vállalkozó, helyi szolgáltató, aki egy gyors, meggyőző oldalt szeretne.",
+    stack: "Egyoldalas vagy néhány aloldalas bemutatkozó oldal, felesleges rendszer nélkül. A bemutatkozó szint 179 000 Ft-tól."
   },
   {
     type: "Komoly céges weboldal több aloldallal",
-    who: "Működő vállalkozás, aki bizalmat épít, ajánlatot kér és kitűnik a versenytársak közül.",
-    stack: "Egyedi prémium oldal — Next.js + Vercel, igény szerint ügyfélkapuval és ajánlatkérő folyamattal."
+    who: "Működő cég, amely bizalmat épít, ajánlatkérést vár, és ki akar tűnni a versenytársak közül.",
+    stack: "Egyedi céges oldal szolgáltatásonkénti aloldalakkal, igény szerint szerkesztőfelülettel (pl. WordPress), hogy az árakat maga frissíthesse. 500 000 Ft-tól."
   },
   {
-    type: "Már van oldalad, de nem hoz ügyfelet",
-    who: "Van működő oldalad, de lassú, elavult vagy nem érkezik rajta megkeresés.",
-    stack: "Új oldal épül a helyére, a tartalmat áthozom — havidíjjal vagy egyszeri vásárlással, ahogy bármelyik új oldal. A domainedet megtartod."
+    type: "Már van oldala, de nem hoz ügyfelet",
+    who: "Van működő oldala, de lassú, elavult, vagy nem érkezik rajta megkeresés.",
+    stack: "Új oldal épül a helyére, a tartalmat és a régi címeket áthozom. A domain marad, az ár a terjedelemtől függ, ugyanúgy, mint egy új oldalnál."
   },
   {
     type: "Egyedi rendszer, ügyfélkapu, admin",
-    who: "Belépés, adatkezelés, dashboard, foglalás, automatizált folyamatok kellenek.",
-    stack: "Egyedi webapp — Next.js + Supabase (adatbázis, belépés, jogosultság) + Vercel. Pont ilyen a ProjectEdge ügyfélkapu is."
+    who: "Belépés, adatkezelés, kezelőfelület, foglalás vagy automatizált folyamatok kellenek.",
+    stack: "Egyedi webalkalmazás adatbázissal, belépéssel és jogosultságkezeléssel. Pont ilyen a ProjectEdge saját ügyfélkapuja is."
   }
 ];
 
@@ -69,55 +69,52 @@ const solutions: Array<{
 const branches: Branch[] = [
   {
     id: "uj",
-    label: "Még nincs oldalam",
-    hint: "Most indulok, vagy nincs online jelenlétem",
+    label: "Még nincs oldalunk",
+    hint: "Most indulunk, vagy nincs online jelenlétünk",
     cards: [solutions[0], solutions[1]],
     extras: []
   },
   {
     id: "van",
     label: "Van, de nem hoz ügyfelet",
-    hint: "Havidíj vagy egyszeri vásárlás — a régi oldal a kiindulás",
+    hint: "A régi oldal a kiindulás, a domain marad",
     cards: [solutions[2]],
     extras: [
       {
-        title: "Meglévő oldal gondozása (nem tőlem származó oldalra)",
-        copy: "Már van egy működő oldalad mástól, és kell valaki, aki figyel rá: frissítés, mentés, mérés, apró javítások, havi riport. Ez NEM a weboldal-bérlés — ott a gondozás már benne van a havidíjban.",
-        price: "15 000 – 35 000 Ft / hó"
+        title: "Meglévő oldal gondozása",
+        copy: "Már van egy működő oldala, és kell valaki, aki figyel rá: frissítés, mentés, mérés, apró javítások, rendszeres jelentés.",
+        price: "külön ajánlat szerint"
       }
     ]
   },
   {
     id: "rendszer",
     label: "Egyedi rendszer kell",
-    hint: "Belépés, adatbázis, ügyfélkapu — ez az egyetlen, amit nem lehet bérelni",
+    hint: "Belépés, adatbázis, ügyfélkapu, egyedi fejlesztésként",
     cards: [solutions[3]],
     extras: [],
     // Egy webapp nem termék, hanem megbízás: nem űrlapon rendelik meg, hanem
-    // beszélgetés után. Ezért itt nincs ár és nincs önkiszolgáló brief —
-    // csak egy kapcsolatfelvételi kiút, hogy ne versenyezzen a bérléssel.
+    // beszélgetés után. Ezért itt nincs ár és nincs önkiszolgáló brief,
+    // csak egy kapcsolatfelvételi kiút.
     talk: {
-      title: "Ilyet nem lehet bérelni.",
-      copy: "Egy belépéssel, adatbázissal és jogosultságkezeléssel működő rendszer több száz órás munka — ez egyszeri, egyedi fejlesztés, saját ajánlattal. Írd le, mire van szükséged, és átbeszéljük.",
+      title: "Ehhez saját ajánlat kell.",
+      copy: "Egy belépéssel, adatbázissal és jogosultságkezeléssel működő rendszer nagy munka, ezért mindig egyedi ajánlattal és ütemtervvel indul. Írja le, mire van szüksége, és átbeszéljük.",
       cta: "Írok róla"
     }
   }
 ];
 
 const bring: Array<{ Icon: (props: { size?: number }) => ReactElement; title: string; copy: string }> = [
-  { Icon: IconGlobe, title: "Vágyott domain", copy: "Írj három névötletet prioritási sorrendben. Előfizetésnél a regisztrációt és a megújítást én intézem." },
-  { Icon: IconKey, title: "Technikai teendők", copy: "Előfizetésnél nincs Vercel-, Supabase- vagy tárhelyfiók: minden infrastruktúrát a ProjectEdge kezel." },
-  // A logótervezés MINDEN konstrukcióban kérhető — bérlésnél is, mindhárom
-  // csomagban. A brief és az ügyfélkapu is így működik; korábban ez az oldal
-  // egyedül állította, hogy csak egyszeri projektnél elérhető.
-  { Icon: IconShapes, title: "Logó", copy: `Lehetőleg vektoros (ai/svg/pdf). Ha nincs: letisztult szöveges logót készítek a márkanévből, felár nélkül. Teljes logótervezést bármelyik havidíjas csomagnál kérhetsz ${formatHuf(LOGO_DESIGN_PRICE)} egyszeri felárért — a projekt indításakor kapsz rá fizetési adatokat.` },
-  { Icon: IconDroplet, title: "Színek, betűtípus", copy: "Ha van márkaszíned vagy betűtípusod, jelezd. Ha nincs, rám bízhatod." },
-  { Icon: IconPen, title: "Szövegek", copy: "A szövegeket az ár tartalmazza — vázlatból megírom. Ha te írod, azt is szívesen átveszem." },
-  { Icon: IconCamera, title: "Képek", copy: "Saját fotók sokat dobnak az oldalon. Ha nincs, stock képpel és segítséggel megoldom." },
-  { Icon: IconLink, title: "Közösségi linkek", copy: "Facebook, Instagram, LinkedIn, Google Cégprofil — amit ki szeretnél tenni." },
-  { Icon: IconPhone, title: "Kapcsolat", copy: "A megjelenő email és telefonszám, ahol az ügyfeleid elérnek." },
+  { Icon: IconGlobe, title: "Domain", copy: "Ha már van, marad. Ha nincs, írjon két-három névötletet, és segítek a regisztrációban. A domain az Ön nevére és az Ön fiókjába kerül." },
+  { Icon: IconKey, title: "Tárhely és hozzáférések", copy: "A tárhely is a saját fiókjába kerül, a díját közvetlenül a szolgáltatónak fizeti. A beállítást elvégzem, az átadáskor minden belépési adatot megkap." },
+  { Icon: IconShapes, title: "Logó", copy: `Lehetőleg vektoros (ai/svg/pdf). Ha nincs, letisztult szöveges logót készítek a cégnévből, felár nélkül. Teljes logótervezést ${formatHuf(LOGO_DESIGN_PRICE)} egyszeri felárért kérhet.` },
+  { Icon: IconDroplet, title: "Színek, betűtípus", copy: "Ha van arculati kézikönyve, márkaszíne vagy betűtípusa, jelezze. Ha nincs, rám bízhatja." },
+  { Icon: IconPen, title: "Szövegek", copy: "A szövegírást az ár tartalmazza, az Ön vázlatából vagy a régi oldalból dolgozom. Ha Ön írja, azt is szívesen átveszem." },
+  { Icon: IconCamera, title: "Képek", copy: "A saját fotók sokat dobnak az oldalon. Ha nincs, válogatott fotókkal és termékképekkel oldom meg." },
+  { Icon: IconLink, title: "Közösségi linkek", copy: "Facebook, Instagram, LinkedIn, Google Cégprofil — amit ki szeretne tenni." },
+  { Icon: IconPhone, title: "Kapcsolat", copy: "A megjelenő e-mail-cím és telefonszám, ahol az ügyfelei elérik." },
   { Icon: IconBarChart, title: "Analytics", copy: "Ha van Google Analytics a régi oldalon, a hozzáférés segít megérteni a számokat. Ha nincs, beállítom." },
-  { Icon: IconReceipt, title: "Számlázási adatok", copy: "A szerződéshez és a számlához: cégnév, adószám, székhely — vagy magánszemély adatai." }
+  { Icon: IconReceipt, title: "Számlázási adatok", copy: "A szerződéshez és a számlához: cégnév, adószám, székhely." }
 ];
 
 export default function ServicesPage() {
@@ -131,8 +128,8 @@ export default function ServicesPage() {
           <p className="micro-label dark">Szolgáltatások</p>
           <h1>Annyit építek, amennyi kell.</h1>
           <p>
-            Havidíjjal kéred, és én építem és üzemeltetem — induló díj nélkül. Vagy egyszeri
-            díjért megvásárolod, és a kész oldalt a forráskóddal együtt átadom neked.
+            Egyszeri díjért, két részletben fizetve. A kész oldalt a forráskóddal és minden
+            hozzáféréssel együtt átadom, onnantól az Öné.
           </p>
         </div>
         <BuildTower level={3} />
@@ -154,10 +151,10 @@ export default function ServicesPage() {
       <section className="solutions-section">
         <div className="solutions-head">
           <p className="micro-label dark">Megoldás minden helyzetre</p>
-          <h2>Megnézem, hol tartasz — és pontosan azt ajánlom, ami kell.</h2>
+          <h2>Megnézem, hol tart, és pontosan azt ajánlom, ami kell.</h2>
           <p>
-            Nem akarlak rábeszélni egy összetett rendszerre, ha egy jól felépített landing is elég.
-            Válaszd ki, hol tartasz most — és csak a rád tartozó részt olvasd el.
+            Nem beszélem rá egy összetett rendszerre, ha egy jól felépített bemutatkozó oldal is elég.
+            Válassza ki, hol tart most, és csak az Önre vonatkozó részt olvassa el.
           </p>
         </div>
 
@@ -168,21 +165,16 @@ export default function ServicesPage() {
             lenne egy számra, amit a látogató addigra elkönyvelt. */}
         <StackRow />
 
-        <PriceEstimator />
-
-        <p className="solutions-note">
-          Havidíjnál az első díj a kész oldal jóváhagyása után esedékes, és nincs hűségidő.
-          Egyszeri vásárlásnál a vételár 50%-a előlegként indítja a munkát; az átadás a teljes díj rendezése után történik.
-        </p>
+        <OfferPricing />
       </section>
 
       <section className="bring-section">
         <div className="bring-head">
-          <p className="micro-label dark">Mit hozz magaddal</p>
+          <p className="micro-label dark">Mire lesz szükség</p>
           <h2>Ezeket kérdezem meg induláskor.</h2>
           <p>
-            A projektindító adatlap kitöltésekor ezekre kérdezek rá — de nyugodtan kezdj neki akkor is, ha még nincs
-            meg minden. Amit nem tudsz, később pótolható, és sok mindenben segítek.
+            A szerződés után ezekre kérdezek rá, de nyugodtan kérjen ajánlatot akkor is, ha még nincs
+            meg minden. Ami hiányzik, később pótolható, és sok mindenben segítek.
           </p>
         </div>
         {/* Nyíló lista, nem kártyarács. Tíz tétel van, és a Logó szövege

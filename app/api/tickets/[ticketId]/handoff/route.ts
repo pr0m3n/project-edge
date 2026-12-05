@@ -58,7 +58,7 @@ export async function POST(request: Request, { params }: Params) {
     return NextResponse.json({ error: "Ticket not found." }, { status: 404 });
   }
   if (!name || name.length > 120) {
-    return NextResponse.json({ error: "Add meg a neved." }, { status: 400 });
+    return NextResponse.json({ error: "Kérem, adja meg a nevét." }, { status: 400 });
   }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 160) {
     return NextResponse.json({ error: "Invalid email address." }, { status: 400 });
@@ -127,8 +127,8 @@ export async function POST(request: Request, { params }: Params) {
     to: email,
     subject: "Megkaptam az üzeneted — ProjectEdge",
     eyebrow: "PROJECTEDGE · ÜZENET RÖGZÍTVE",
-    preheader: `Szia ${name}! Átvettem a beszélgetést, hamarosan válaszolok.`,
-    message: `Szia ${name}!\n\nÁtvettem a beszélgetést az AI-asszisztenstől — általában pár percen belül válaszolok, legkésőbb a következő munkanapon.\n\nA lenti gombbal bármelyik eszközön megnyithatod és folytathatod a beszélgetést — a válaszomról is emailt küldök.`,
+    preheader: `Kedves ${name}! Átvettem a beszélgetést, hamarosan válaszolok.`,
+    message: `Kedves ${name}!\n\nÁtvettem a beszélgetést az AI-asszisztenstől. Általában pár percen belül válaszolok, legkésőbb a következő munkanapon.\n\nA lenti gombbal bármelyik eszközön megnyithatja és folytathatja a beszélgetést. A válaszomról e-mailt is küldök.`,
     link: supportResumePath(ticket.id, ticket.visitor_token),
     linkLabel: "Beszélgetés megnyitása",
     details: [{ label: "Ticket", value: ticket.id.slice(0, 8).toUpperCase() }]

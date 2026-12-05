@@ -123,10 +123,10 @@ export async function POST(request: Request) {
   // az aktuális eszközön mindenképp működik.
   const receiptResult = await sendProjectEdgeEmail({
     to: ticket.email,
-    subject: "Megkaptam az üzeneted — ProjectEdge",
+    subject: "Megkaptam az üzenetét — ProjectEdge",
     eyebrow: "PROJECTEDGE · ÜZENET RÖGZÍTVE",
-    preheader: `Szia ${ticket.name}! Megkaptam az üzeneted, hamarosan válaszolok.`,
-    message: `Szia ${ticket.name}!\n\nMegkaptam az üzeneted — általában pár percen belül válaszolok, legkésőbb a következő munkanapon.\n\nAmit írtál:\n\n${message}\n\nA lenti gombbal bármelyik eszközön megnyithatod és folytathatod a beszélgetést — a válaszomról is emailt küldök.`,
+    preheader: `Kedves ${ticket.name}! Megkaptam az üzenetét, hamarosan válaszolok.`,
+    message: `Kedves ${ticket.name}!\n\nKöszönöm, megkaptam az üzenetét. Általában pár percen belül válaszolok, legkésőbb a következő munkanapon.\n\nAmit írt:\n\n${message}\n\nA lenti gombbal bármelyik eszközön megnyithatja és folytathatja a beszélgetést. A válaszomról e-mailt is küldök.`,
     link: supportResumePath(ticket.id, ticket.visitor_token),
     linkLabel: "Beszélgetés megnyitása",
     details: [{ label: "Ticket", value: ticket.id.slice(0, 8).toUpperCase() }]

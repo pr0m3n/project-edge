@@ -1,0 +1,324 @@
+.wrap {
+  margin-top: clamp(28px, 4vw, 48px);
+  scroll-margin-top: 110px;
+}
+
+/* ── A fizetés menete: három oszlop egy vonalon, mint egy számla sorai ── */
+.steps {
+  border-bottom: 1px solid var(--line);
+  border-top: 1px solid var(--ink);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  list-style: none;
+  margin: 0 0 clamp(36px, 5vw, 64px);
+  padding: 0;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 26px clamp(18px, 2.4vw, 34px) 28px;
+  position: relative;
+}
+
+.step + .step {
+  border-left: 1px solid var(--line);
+}
+
+.stepWhen {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.stepWhen b {
+  color: var(--aqua);
+  font-weight: 700;
+  margin-right: 6px;
+}
+
+.stepAmount {
+  color: var(--ink);
+  font-size: clamp(44px, 5.4vw, 76px);
+  letter-spacing: -0.06em;
+  line-height: 0.9;
+  margin: 6px 0 4px;
+}
+
+.step:first-child .stepAmount {
+  color: var(--aqua);
+}
+
+.step h3 {
+  font-size: 19px;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.step p {
+  color: #5d666d;
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.stepSample {
+  border-top: 1px dashed var(--line);
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: auto;
+  padding-top: 14px;
+}
+
+.stepSample b {
+  color: var(--ink);
+  font-weight: 800;
+  margin-left: 4px;
+}
+
+/* ── A három szint ── */
+.tiers {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.tier {
+  background: #fff;
+  border: 1px solid rgba(48, 56, 65, 0.12);
+  border-radius: 26px;
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  padding: clamp(22px, 2.4vw, 30px);
+  position: relative;
+  transition: border-color 0.25s, box-shadow 0.25s, transform 0.25s;
+}
+
+.tier:hover {
+  border-color: var(--aqua);
+  box-shadow: 0 24px 50px rgba(48, 56, 65, 0.1);
+  transform: translateY(-4px);
+}
+
+.featured {
+  background: var(--ink);
+  border-color: var(--ink);
+  box-shadow: 0 24px 60px rgba(48, 56, 65, 0.2);
+  color: #fff;
+}
+
+.tierScope {
+  color: var(--aqua);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.tier h3 {
+  font-size: clamp(24px, 2.2vw, 30px);
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  margin: 14px 0 10px;
+}
+
+.tierFits {
+  color: #5d666d;
+  font-size: 14px;
+  line-height: 1.55;
+  margin: 0;
+  min-height: 66px;
+}
+
+.featured .tierFits {
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.tierPrice {
+  border-bottom: 1px solid rgba(48, 56, 65, 0.12);
+  display: grid;
+  gap: 4px;
+  margin: 22px 0 20px;
+  padding-bottom: 20px;
+}
+
+.featured .tierPrice {
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.tierPrice strong {
+  font-size: clamp(28px, 2.6vw, 34px);
+  letter-spacing: -0.05em;
+}
+
+.tierPrice span {
+  font-size: 12px;
+  opacity: 0.62;
+}
+
+.tier ul {
+  display: grid;
+  gap: 11px;
+  list-style: none;
+  margin: 0 0 20px;
+  padding: 0;
+}
+
+.tier li {
+  font-size: 14px;
+  line-height: 1.45;
+  padding-left: 22px;
+  position: relative;
+}
+
+.tier li::before {
+  color: var(--aqua);
+  content: "✓";
+  font-weight: 900;
+  left: 0;
+  position: absolute;
+}
+
+.tierTime {
+  font-size: 13px;
+  margin: auto 0 16px;
+  opacity: 0.75;
+}
+
+.tierTime b {
+  opacity: 1;
+}
+
+.example {
+  align-items: center;
+  border: 1px solid rgba(48, 56, 65, 0.12);
+  border-radius: 16px;
+  color: inherit;
+  display: grid;
+  gap: 12px;
+  grid-template-columns: 72px 1fr;
+  margin-bottom: 18px;
+  padding: 8px;
+  text-decoration: none;
+  transition: border-color 0.2s;
+}
+
+.example:hover {
+  border-color: var(--aqua);
+}
+
+.featured .example {
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.exampleThumb {
+  aspect-ratio: 16 / 11;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.exampleThumb img {
+  display: block;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  width: 100%;
+}
+
+.exampleText {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.exampleText small {
+  font-size: 10px;
+  opacity: 0.55;
+}
+
+.exampleText strong {
+  font-size: 13px;
+}
+
+.exampleText em {
+  color: var(--aqua);
+  font-size: 11px;
+  font-style: normal;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tierCta {
+  justify-content: center;
+  width: 100%;
+}
+
+.featured .tierCta {
+  background: var(--ember);
+  border-color: var(--ember);
+}
+
+/* ── Tulajdon és utána ── */
+.owned {
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: clamp(20px, 4vw, 60px);
+  grid-template-columns: 1fr 1fr;
+  margin-top: clamp(36px, 5vw, 60px);
+  padding-top: clamp(24px, 3vw, 36px);
+}
+
+.owned h3 {
+  font-size: 20px;
+  letter-spacing: -0.02em;
+  margin: 0 0 8px;
+}
+
+.owned p {
+  color: #5d666d;
+  font-size: 14px;
+  line-height: 1.65;
+  margin: 0;
+}
+
+.note {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+  margin: 24px 0 0;
+}
+
+@media (max-width: 960px) {
+  .tiers {
+    grid-template-columns: 1fr;
+  }
+
+  .tierFits {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .steps {
+    grid-template-columns: 1fr;
+  }
+
+  .step + .step {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .stepAmount {
+    font-size: 48px;
+  }
+
+  .owned {
+    grid-template-columns: 1fr;
+  }
+}

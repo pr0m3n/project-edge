@@ -75,13 +75,14 @@ test("a modell az AI Gateway-en fut, tanítás nélkül, a tájékoztatóban sze
   assert.match(privacy, /Anthropic/);
 });
 
-test("a tudásanyagban nincs kézzel beírt csomagár — minden a lib/subscriptions-ből jön", () => {
+test("a tudásanyagban nincs kézzel beírt ár — minden a lib/offer-ből és a lib/subscriptions-ből jön", () => {
   const knowledge = read("lib/support-bot/knowledge.ts");
   // (A 10 000 Ft-os foglalónak nincs konstansa — az az oldalon is szövegként él.)
-  for (const price of ["14 900", "24 900", "39 900", "179 000", "329 000", "599 000", "29 000", "2 900"]) {
+  for (const price of ["14 900", "24 900", "39 900", "179 000", "329 000", "500 000", "599 000", "800 000", "29 000", "2 900"]) {
     assert.ok(!knowledge.includes(price), `${price} ne legyen beégetve a tudásanyagba`);
   }
-  assert.match(knowledge, /SUBSCRIPTION_PLANS\.map/);
+  // 2026-12 óta a nyilvános ajánlat a lib/offer „-tól” szintjei (egyszeri vásárlás).
+  assert.match(knowledge, /OFFER_TIERS\.map/);
   assert.match(knowledge, /HOME_FAQS/);
 });
 

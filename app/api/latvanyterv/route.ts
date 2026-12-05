@@ -3,10 +3,10 @@ import { createServerSupabaseAdminClient } from "@/lib/supabase/server";
 import { checkDurableRateLimit, rateLimitResponse, readJsonBody } from "@/lib/api-guard";
 import { sendProjectEdgeEmail } from "@/lib/projectedge-email";
 import { supportResumePath } from "@/lib/support-link";
-import { SUBSCRIPTION_PLANS } from "@/lib/subscriptions";
+import { REQUEST_BUDGET_OPTIONS, REQUEST_SIZE_OPTIONS, REQUEST_TIMING_OPTIONS, optionLabel } from "@/lib/offer";
 
 /**
- * Ingyenes látványterv-kérés a főoldalról.
+ * Ingyenes látványterv- és árajánlat-kérés a főoldalról.
  *
  * Ugyanabba a ticket-postaládába fut, mint a chat és a gyorselemzés: az
  * adminban `latvanyterv` forrással jelenik meg, a látogató pedig a
@@ -22,9 +22,11 @@ type MockupPayload = {
   website?: string;
   business?: string;
   note?: string;
-  plan?: string;
-  model?: string;
-  /** Csomagról érkező, aki látványterv nélkül, egyből ajánlatot kér. */
+  /** Terjedelem, határidő, keret — a `lib/offer` listáiból, mind elhagyható. */
+  size?: string;
+  timing?: string;
+  budget?: string;
+  /** Aki látványterv nélkül, egyből árajánlatot kér. */
   skipMockup?: boolean;
   startedAt?: number;
   honeypot?: string;
@@ -54,12 +56,12 @@ export async function POST(request: Request) {
   const business = clean(payload.business);
   const note = clean(payload.note);
   const startedAt = Number(payload.startedAt);
-  // A csomagot csak a valódi listából fogadjuk el — szabad szöveg ne kerüljön a levélbe.
-  const plan = SUBSCRIPTION_PLANS.find((item) => item.key === clean(payload.plan)) ?? null;
-  const model = clean(payload.model) === "purchase" ? "egyszeri vásárlás" : "havidíj";
-  // Látványterv nélkül, egyből ajánlat — csomaggal vagy anélkül.
+  // Csak a valódi listákból fogadunk el értéket — szabad szöveg ne kerüljön a levélbe.
+  const size = optionLabel(REQUEST_SIZE_OPTIONS, payload.size);
+  const timing = optionLabel(REQUEST_TIMING_OPTIONS, payload.timing);
+  const budget = optionLabel(REQUEST_BUDGET_OPTIONS, payload.budget);
   const direct = payload.skipMockup === true;
-  const kind = direct ? (plan ? "Ajánlatkérés csomagra" : "Ajánlatkérés, látványterv nélkül") : "Ingyenes látványterv-kérés";
+  const kind = direct ? "Árajánlat-kérés, látványterv nélkül" : "Ingyenes látványterv- és árajánlat-kérés";
 
   if (
     clean(payload.honeypot) ||
@@ -71,13 +73,13 @@ export async function POST(request: Request) {
   }
 
   if (!name || !email) {
-    return NextResponse.json({ error: "Kérlek, add meg a neved és az e-mail-címed." }, { status: 400 });
+    return NextResponse.json({ error: "Kérem, adja meg a nevét és az e-mail-címét." }, { status: 400 });
   }
   if (hasSite && !website) {
-    return NextResponse.json({ error: "Írd be a mostani weboldalad címét." }, { status: 400 });
+    return NextResponse.json({ error: "Kérem, írja be a mostani weboldaluk címét." }, { status: 400 });
   }
   if (!hasSite && !business) {
-    return NextResponse.json({ error: "Írd le pár szóban, mivel foglalkozol." }, { status: 400 });
+    return NextResponse.json({ error: "Kérem, írja le pár szóban, mivel foglalkoznak." }, { status: 400 });
   }
   if (name.length > 120 || website.length > 300 || business.length > 300 || note.length > 2_000) {
     return NextResponse.json({ error: "Túl hosszú mezőérték." }, { status: 400 });
@@ -93,8 +95,10 @@ export async function POST(request: Request) {
     kind,
     "",
     hasSite ? `Mostani weboldal: ${website}` : `Még nincs weboldala. Vállalkozás: ${business}`,
-    plan ? `Csomag: ${plan.name} (${model})` : null,
-    direct ? "Látványterv nélkül, egyből ajánlatot kér." : null,
+    size ? `Terjedelem: ${size}` : null,
+    timing ? `Határidő: ${timing}` : null,
+    budget ? `Keret: ${budget}` : null,
+    direct ? "Látványterv nélkül, egyből árajánlatot kér." : null,
     note ? `Megjegyzés: ${note}` : null
   ].filter((line): line is string => line !== null);
   const ticketMessage = lines.join("\n");
@@ -115,7 +119,7 @@ export async function POST(request: Request) {
 
   if (ticketError || !ticket) {
     console.error("Mockup ticket insert failed", ticketError);
-    return NextResponse.json({ error: "Nem sikerült elmenteni a kérést. Kérlek, próbáld újra." }, { status: 500 });
+    return NextResponse.json({ error: "Nem sikerült elmenteni a kérést. Kérem, próbálja újra." }, { status: 500 });
   }
 
   await supabase.from("support_ticket_messages").insert({
@@ -128,7 +132,9 @@ export async function POST(request: Request) {
     { label: "Név", value: name },
     { label: "E-mail", value: email },
     hasSite ? { label: "Weboldal", value: website } : { label: "Vállalkozás", value: business },
-    ...(plan ? [{ label: "Csomag", value: `${plan.name} · ${model}` }] : []),
+    ...(size ? [{ label: "Terjedelem", value: size }] : []),
+    ...(timing ? [{ label: "Határidő", value: timing }] : []),
+    ...(budget ? [{ label: "Keret", value: budget }] : []),
     ...(note ? [{ label: "Megjegyzés", value: note }] : [])
   ];
 
@@ -137,49 +143,48 @@ export async function POST(request: Request) {
     to: adminEmail,
     // A „Válasz” gomb egyből az érdeklődőnek írjon, ne a saját címünkre.
     replyTo: email,
-    subject: `${direct ? "Új ajánlatkérés" : "Új látványterv-kérés"}: ${subject} (${name})`,
+    subject: `${direct ? "Új árajánlat-kérés" : "Új látványterv- és ajánlatkérés"}: ${subject} (${name})`,
     eyebrow: direct ? "PROJECTEDGE · AJÁNLATKÉRÉS" : "PROJECTEDGE · LÁTVÁNYTERV-KÉRÉS",
     preheader: `${name}: ${kind.toLowerCase()} — ${subject}`,
-    message: `${name} ${direct ? (plan ? `ajánlatot kért a(z) ${plan.name} csomagra, látványterv nélkül` : "látványterv nélkül, egyből ajánlatot kért") : "ingyenes látványtervet kért"}.\n\n${lines.slice(2).join("\n")}`,
+    message: `${name} ${direct ? "látványterv nélkül, egyből árajánlatot kért" : "ingyenes látványtervet és árajánlatot kért"}.\n\n${lines.slice(2).join("\n")}`,
     link: "/admin/dashboard",
     linkLabel: "Megnyitás az adminban",
     details,
     tags: [direct ? "Ajánlatkérés" : "Látványterv", "Lead"]
   });
 
+  const visitorDetails = [
+    hasSite ? { label: "Weboldal", value: website } : { label: "Vállalkozás", value: business },
+    ...(size ? [{ label: "Terjedelem", value: size }] : []),
+    { label: "Várható válasz", value: "24 órán belül" }
+  ];
+
   if (direct) {
     await sendProjectEdgeEmail({
       to: email,
-      subject: plan ? `Megkaptam az ajánlatkérésedet (${plan.name} csomag)` : "Megkaptam az ajánlatkérésedet",
-      eyebrow: "PROJECTEDGE · AJÁNLATKÉRÉS",
-      preheader: `Szia ${firstName}! 24 órán belül küldöm az ajánlatot.`,
-      message: `Szia ${firstName}!\n\nKöszönöm, megkaptam az ajánlatkérésedet${plan ? ` a(z) ${plan.name} csomagra (${model})` : ""}. 24 órán belül válaszolok a pontos ajánlattal és a következő lépéssel.\n\nHa van logód, fotód vagy szöveged, a lenti gombbal már most elküldheted.`,
+      subject: "Megkaptam az árajánlat-kérését",
+      eyebrow: "PROJECTEDGE · ÁRAJÁNLAT",
+      preheader: `Kedves ${firstName}! 24 órán belül küldöm az ajánlatot.`,
+      message: `Kedves ${firstName}!\n\nKöszönöm, megkaptam az árajánlat-kérését. 24 órán belül válaszolok a pontos ajánlattal és a következő lépéssel.\n\nAz ár egyszeri, és két részletben fizetendő: a felét a szerződéskor, a másik felét a kész oldal jóváhagyása után.\n\nHa van logója, fotója vagy szövege, a lenti gombbal már most elküldheti.`,
       link: supportResumePath(ticket.id, ticket.visitor_token),
       linkLabel: "Beszélgetés megnyitása",
-      details: [
-        hasSite ? { label: "Weboldal", value: website } : { label: "Vállalkozás", value: business },
-        ...(plan ? [{ label: "Csomag", value: `${plan.name} · ${model}` }] : []),
-        { label: "Várható válasz", value: "24 órán belül" }
-      ],
-      tags: ["Ajánlatkérés", "ProjectEdge"]
+      details: visitorDetails,
+      tags: ["Árajánlat", "ProjectEdge"]
     });
     return NextResponse.json({ ok: true });
   }
 
   await sendProjectEdgeEmail({
     to: email,
-    subject: "Megkaptam a látványterv-kérésedet",
+    subject: "Megkaptam a látványterv- és ajánlatkérését",
     eyebrow: "PROJECTEDGE · INGYENES LÁTVÁNYTERV",
-    preheader: `Szia ${firstName}! 24 órán belül küldöm a látványtervet.`,
+    preheader: `Kedves ${firstName}! 24 órán belül küldöm a látványtervet és az ajánlatot.`,
     message: hasSite
-      ? `Szia ${firstName}!\n\nKöszönöm, megkaptam a kérésedet. Átnézem a(z) ${website} oldalt, és 24 órán belül elküldöm erre a címre a látványtervet PDF-ben: hogyan nézne ki az új főoldalad telefonon és számítógépen.\n\nHa közben eszedbe jut valami, amit mindenképp látnál benne (fotók, egy oldal, ami tetszik), írd meg a lenti gombbal.`
-      : `Szia ${firstName}!\n\nKöszönöm, megkaptam a kérésedet. 24 órán belül elküldöm erre a címre a látványtervet PDF-ben: hogyan nézne ki a vállalkozásod főoldala telefonon és számítógépen.\n\nHa van logód, fotód vagy egy oldal, ami tetszik, a lenti gombbal elküldheted, és beleteszem a tervbe.`,
+      ? `Kedves ${firstName}!\n\nKöszönöm, megkaptam a kérését. Átnézem a(z) ${website} oldalt, és 24 órán belül elküldöm erre a címre PDF-ben a látványtervet, vagyis hogy hogyan nézne ki az új főoldaluk telefonon és számítógépen, mellé pedig az árajánlatot.\n\nHa közben eszébe jut valami, amit mindenképp látna benne (fotók, egy oldal, amely tetszik), a lenti gombbal megírhatja.`
+      : `Kedves ${firstName}!\n\nKöszönöm, megkaptam a kérését. 24 órán belül elküldöm erre a címre PDF-ben a látványtervet, vagyis hogy hogyan nézne ki a vállalkozásuk főoldala telefonon és számítógépen, mellé pedig az árajánlatot.\n\nHa van logója, fotója vagy egy oldal, amely tetszik, a lenti gombbal elküldheti, és beleteszem a tervbe.`,
     link: supportResumePath(ticket.id, ticket.visitor_token),
     linkLabel: "Beszélgetés megnyitása",
-    details: [
-      hasSite ? { label: "Weboldal", value: website } : { label: "Vállalkozás", value: business },
-      { label: "Várható válasz", value: "24 órán belül" }
-    ],
+    details: visitorDetails,
     tags: ["Látványterv", "ProjectEdge"]
   });
 

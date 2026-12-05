@@ -13,7 +13,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "ProjectEdge | Egyedi weboldalak és digitális rendszerek",
   description:
-    "Egyedi weboldalak, ügyfélkapuk és üzleti admin felületek egy kézben — a szövegtől az élesítésig.",
+    "Egyedi céges weboldalak egyszeri áron, két részletben fizetve: a felét csak a kész oldal jóváhagyása után. A forráskód és a hozzáférések az Önéi.",
   metadataBase: new URL("https://www.projectedge.hu"),
   // Google Search Console tulajdonjog-igazolás. A GA4-es igazolás nem működik,
   // mert a gtag kliensoldalon töltődik be, és a Google robotja csak a nyers
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "ProjectEdge | Weboldalak, amelyek üzletet építenek",
     description:
-      "Egyedi weboldal készítés, ügyfél dashboard, admin rendszerek és Supabase alapú üzleti automatizáció.",
+      "Egyedi céges weboldal, amely az Öné lesz. Egyszeri ár, két részletben; ingyenes látványterv és árajánlat 24 órán belül.",
     url: "https://www.projectedge.hu",
     siteName: "ProjectEdge",
     locale: "hu_HU",
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "ProjectEdge | Weboldalak, amelyek üzletet építenek",
     description:
-      "Egyedi weboldal készítés, ügyfél dashboard, admin rendszerek és Supabase alapú üzleti automatizáció."
+      "Egyedi céges weboldal, amely az Öné lesz. Egyszeri ár, két részletben; ingyenes látványterv és árajánlat 24 órán belül."
   }
 };
 
@@ -78,7 +78,7 @@ export default function RootLayout({
             addressCountry: "HU"
           },
           areaServed: { "@type": "Country", name: "Magyarország" },
-          priceRange: "14 900–599 000 Ft",
+          priceRange: "179 000 Ft-tól",
           founder: { "@type": "Person", name: PROVIDER.contactName }
         }} />
         <Analytics />

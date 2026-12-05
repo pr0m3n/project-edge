@@ -16,19 +16,19 @@ export const metadata: Metadata = {
 const pledges = [
   {
     quote:
-      "Nem sablonból dolgozom, és nem kell írogatnod, hogy hol tart. Belépsz, és látod, mi készült el és mi jön ezután.",
+      "Nem sablonból dolgozom, és nem kell írogatnia, hogy hol tartok. Belép, és látja, mi készült el, és mi jön ezután.",
     name: "Átlátható munka",
     role: "tervezéstől az indításig"
   },
   {
     quote:
-      "Aki rákeres a szolgáltatásodra, megtalálja az oldalad, és két koppintással ír neked. Telefonon is.",
+      "Aki rákeres a szolgáltatására, megtalálja az oldalát, és két koppintással írhat Önnek. Telefonon is.",
     name: "Eredményre tervezve",
     role: "sebesség + ügyfélszerzés"
   },
   {
     quote:
-      "Kényelmes folyamat: az ügyfélkapun indítod a projektet, követed a haladást és fizetsz. Felesleges körök és kötelező értekezletek nélkül.",
+      "Az ügyfélkapuban követi a haladást, a kész oldalt privát előnézeti linken nézi meg, és a második részletet csak a jóváhagyása után fizeti. Felesleges körök és kötelező értekezletek nélkül.",
     name: "Kényelmes folyamat",
     role: "minden egy helyen"
   }
@@ -59,10 +59,10 @@ export default function WorkPage() {
           szöveg pedig a következő lépésről szól. */}
       <section className="cta-band">
         <div className="cta-band-copy">
-          <h2>Van egy ötleted vagy egy meglévő oldalad? Abból el lehet indulni.</h2>
+          <h2>Van egy ötlete vagy egy meglévő oldala? Abból el lehet indulni.</h2>
           <p className="cta-band-sub">
-            Írd le pár mondatban, mire lenne szükséged. Általában pár percen belül válaszolok —
-            árral, határidővel és a következő lépéssel, kötelezettség nélkül.
+            Írja le pár mondatban, mire lenne szüksége, és 24 órán belül küldök Önnek egy ingyenes
+            látványtervet és árajánlatot, kötelezettség nélkül.
           </p>
           <span className="cta-signoff">
             <Image
@@ -85,7 +85,7 @@ export default function WorkPage() {
             nélkül. A többi oldal CTA-ja azért mutat az ügyfélkapura, mert ott a
             felirat is adatlapot ígér („Projekt indítása"). */}
         <TransitionLink className="button primary" href="/#projektbrief">
-          Beszéljünk róla
+          Ingyenes látványtervet kérek
         </TransitionLink>
       </section>
     </main>

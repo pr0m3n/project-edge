@@ -53,7 +53,7 @@ export async function POST(request: Request) {
   }
 
   if (!name || !email || !rawUrl) {
-    return NextResponse.json({ error: "Kérlek add meg a neved, az email címed és a weboldalad URL-jét." }, { status: 400 });
+    return NextResponse.json({ error: "Kérem, adja meg a nevét, az e-mail-címét és a weboldala címét." }, { status: 400 });
   }
 
   if (name.length > 120 || rawUrl.length > 300 || challenge.length > 2_000) {
@@ -116,10 +116,10 @@ export async function POST(request: Request) {
   // Visszaigazolás az érdeklődőnek
   await sendProjectEdgeEmail({
     to: email,
-    subject: `Megkaptam a weboldal-elemzési kérésedet: ${websiteUrl}`,
+    subject: `Megkaptam a weboldal-elemzési kérését: ${websiteUrl}`,
     eyebrow: "PROJECTEDGE · INGYENES GYORSELEMZÉS",
-    preheader: `Szia ${name}! Átnézem a(z) ${websiteUrl} oldalt és 24 órán belül küldöm az észrevételeimet.`,
-    message: `Szia ${name}!\n\nKöszönöm az igénylést! Megkaptam a weboldalad címét (${websiteUrl}).\n\n24 órán belül (munkanapokon) átnézem a felületet az alábbi 3 fő szempont szerint:\n\n1. Betöltési sebesség és technikai alapok (mobil és asztali nézetben)\n2. Konverziós struktúra (érthető-e az ajánlat, könnyű-e kapcsolatba lépni veled)\n3. Vizuális hierarchia és használhatóság (mi az, ami elriaszthatja a látogatókat)\n\nAz összefoglalót közvetlenül erre az email címre küldöm el neked. Ha közben kérdésed van, a lenti gombbal bármelyik eszközön írhatsz.`,
+    preheader: `Kedves ${name}! Átnézem a(z) ${websiteUrl} oldalt és 24 órán belül küldöm az észrevételeimet.`,
+    message: `Kedves ${name}!\n\nKöszönöm az igénylést, megkaptam a weboldala címét (${websiteUrl}).\n\n24 órán belül (munkanapokon) átnézem a felületet az alábbi 3 fő szempont szerint:\n\n1. Betöltési sebesség és technikai alapok (mobil és asztali nézetben)\n2. Konverziós struktúra (érthető-e az ajánlat, könnyű-e kapcsolatba lépni Önökkel)\n3. Vizuális hierarchia és használhatóság (mi az, ami elriaszthatja a látogatókat)\n\nAz összefoglalót közvetlenül erre az e-mail-címre küldöm el. Ha közben kérdése van, a lenti gombbal bármelyik eszközön írhat.`,
     link: supportResumePath(ticket.id, visitorToken),
     linkLabel: "Beszélgetés megnyitása",
     details: [

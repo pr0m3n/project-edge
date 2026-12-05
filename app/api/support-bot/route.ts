@@ -41,9 +41,9 @@ const MAX_BOT_REPLIES_PER_TICKET = 25;
 const TRANSCRIPT_WINDOW = 30;
 
 const FALLBACK_REPLY =
-  "Most technikai okból nem tudok válaszolni. Add meg lent a neved és az email címed, és Patrik személyesen válaszol — általában pár percen belül.";
+  "Most technikai okból nem tudok válaszolni. Kérem, adja meg lent a nevét és az e-mail-címét, és Patrik személyesen válaszol, általában pár percen belül.";
 const LIMIT_REPLY =
-  "Ez már egy hosszabb beszélgetés — innen Patrik viszi tovább, hogy biztosan pontos választ kapj. Add meg lent a neved és az email címed, és ő válaszol.";
+  "Ez már egy hosszabb beszélgetés, innen Patrik viszi tovább, hogy biztosan pontos választ kapjon. Kérem, adja meg lent a nevét és az e-mail-címét, és ő válaszol.";
 
 function clean(value: unknown) {
   return typeof value === "string" ? value.trim() : "";

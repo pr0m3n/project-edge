@@ -51,40 +51,16 @@ const PAGE_ACTIONS: BotAction[] = [
   },
   {
     id: "arak",
-    label: "Csomagok és árak",
+    label: "Árak és fizetés",
     href: "/#arak",
     anchor: "arak",
-    hint: "Az árazó, a csomagokkal. Ha általában az árakról kérdez, és nem derül ki, bérelne vagy venne."
-  },
-  {
-    id: "arak-vasarlas",
-    label: "Árak vásárlással",
-    href: "/#arak",
-    anchor: "arak",
-    pricingModel: "purchase",
-    hint: "Az árazó egyszeri vásárlásra állítva. Ha meg akarja venni az oldalt, saját tulajdont szeretne, vagy az egyszeri árakra kíváncsi."
-  },
-  {
-    id: "arak-havidij",
-    label: "Havidíjas csomagok",
-    href: "/#arak",
-    anchor: "arak",
-    pricingModel: "subscription",
-    hint: "Az árazó havidíjra állítva. Ha bérelne, havidíjat, előleg nélküli indulást keres."
-  },
-  {
-    id: "kivasarlas",
-    label: "Kivásárlás bérlésből",
-    href: "/#veteli-opcio",
-    anchor: "veteli-opcio",
-    pricingModel: "subscription",
-    hint: "A vételi opció: hogyan lesz a bérelt oldalból saját, mennyi a beszámítás. Ha a bérlés utáni megvételről kérdez."
+    hint: "Az árak (három „-tól” szint) és a két részletben fizetés menete. Ha az árakról, a fizetésről vagy a részletekről kérdez."
   },
   {
     id: "osszehasonlitas",
-    label: "Csomagok összehasonlítása",
+    label: "Szolgáltatások",
     href: "/szolgaltatasok",
-    hint: "A /szolgaltatasok oldal: részletes csomagösszehasonlítás, mi van benne melyikben."
+    hint: "A /szolgaltatasok oldal: mit készítek (új oldal, újratervezés, katalógus, egyedi rendszer), mi kell induláskor, és az árak."
   },
   {
     id: "folyamat",
@@ -94,14 +70,14 @@ const PAGE_ACTIONS: BotAction[] = [
   },
   {
     id: "projekt-inditas",
-    label: "Ingyenes látványterv kérése",
+    label: "Látványterv és ajánlat kérése",
     href: "/#projektbrief",
     anchor: "projektbrief",
-    hint: "Az ingyenes látványterv-kérő űrlap (név, e-mail, weboldal vagy a vállalkozás leírása). Ha el akar indulni, kíváncsi, milyen lenne az oldala, vagy azt kérdezi, hogyan kezdhet bele. Ha azt mondja, hogy NEM kér látványtervet, ne ezt, hanem az „egybol-ajanlat\"-ot add."
+    hint: "Az ingyenes látványterv- és árajánlat-kérő levél (név, e-mail, weboldal vagy a cég leírása, nem kötelezően terjedelem, határidő, keret). Ha el akar indulni, árat kér a saját oldalára, kíváncsi, milyen lenne az oldala, vagy azt kérdezi, hogyan kezdhet bele. Ha azt mondja, hogy NEM kér látványtervet, ne ezt, hanem az „egybol-ajanlat\"-ot add."
   },
   {
     id: "egybol-ajanlat",
-    label: "Egyből ajánlatot kérek",
+    label: "Csak árajánlatot kérek",
     href: "/#projektbrief",
     anchor: "projektbrief",
     mockupDirect: true,

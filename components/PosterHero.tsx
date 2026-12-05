@@ -2,7 +2,8 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { preload } from "react-dom";
-import { formatHuf, PURCHASE_OPTION_PRICES } from "@/lib/subscriptions";
+import { formatHuf } from "@/lib/subscriptions";
+import { OFFER_FROM_PRICE } from "@/lib/offer";
 import styles from "./poster-hero.module.css";
 
 /* A ceruzahegy helye a FORRÁSKÉP koordinátáiban (1774×887). Innen indul a
@@ -628,7 +629,7 @@ export function PosterHero() {
             eredmény-központú, nem kell kulcsszót beletuszkolni. */}
         <p className={styles.eyebrow}>Bemutatkozó és céges weboldal készítés</p>
         <h1 id="hero-title" className={styles.title}>
-          Van egy ötleted.
+          Van egy ötlete.
         </h1>
         <div className={`${styles.visual}${handReady ? ` ${styles.ready}` : ""}`}>
           <Hand onReady={setHandReady} />
@@ -645,31 +646,31 @@ export function PosterHero() {
             és kinek. Ez a sor mondja ki konkrétan — a H1 ettől maradhat
             eredmény-központú. */}
         <p className={styles.offer}>
-          <strong>Egyedi céges weboldal, már 2–4 munkanap alatt.</strong>
+          <strong>Egyedi céges weboldal, amely az Öné lesz.</strong>
           <br />
-          <span>Havidíjjal vagy egyszeri vásárlással — végig egy emberrel egyeztetsz.</span>
+          <span>Egyszeri ár, két részletben. Végig egy emberrel egyeztet.</span>
           <br />
           {/* A fő ajánlat (ingyenes látványterv) az első képernyőn is látsszon:
               korábban csak két görgetésnyire lent derült ki, hogy van ilyen. */}
           <Link href="#projektbrief" className={styles.free}>
-            Ingyenes látványterv, 24 órán belül <span aria-hidden="true">→</span>
+            Ingyenes látványterv és árajánlat, 24 órán belül <span aria-hidden="true">→</span>
           </Link>
         </p>
         {/* „Nézzük a lehetőségeket" nem mondta meg, hova visz — a cél viszont a
             csomagok és az árak. A hirdetésekből érkezők jelentős része
             konkrétan árat keres, tehát a gomb mondja is ki. */}
         <Link href="#arak" className={styles.cta}>
-          Csomagok és árak <span aria-hidden="true">↗</span>
+          Árak és fizetés <span aria-hidden="true">↗</span>
         </Link>
         {/* A legerősebb érv az ár MELLETT: egy ismeretlen szolgáltatónál a
             vevő fő félelme, hogy előre fizet és rosszat kap. Itt nem fizet
             előre — ennek a hajtás fölött kell látszania, nem az 5. képernyőn. */}
         <p className={styles.price}>
-          <strong>14 900 Ft</strong> / hó-tól
+          <strong>{formatHuf(OFFER_FROM_PRICE)}</strong>-tól
           <br />
-          <span>vagy {formatHuf(PURCHASE_OPTION_PRICES.presence)}-tól egyszeri díjjal</span>
+          <span>egyszeri díj, két részletben</span>
           <br />
-          <span className={styles.promise}>Havidíjnál csak akkor fizetsz, ha tetszik</span>
+          <span className={styles.promise}>A második felét csak a jóváhagyás után fizeti</span>
         </p>
       </footer>
     </div>

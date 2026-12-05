@@ -39,7 +39,7 @@ export function AuditRequestSection() {
     setError("");
 
     if (!form.name.trim() || !form.email.trim() || !form.websiteUrl.trim()) {
-      setError("Kérlek töltsd ki a neved, az email címed és a weboldalad URL-jét.");
+      setError("Kérem, adja meg a nevét, az email címét és a weboldala címét.");
       return;
     }
 
@@ -66,7 +66,7 @@ export function AuditRequestSection() {
       trackEvent("audit_request_completed", { website: form.websiteUrl });
       trackLeadConversion("audit");
     } catch (err: unknown) {
-      const message = err instanceof Error ? err.message : "Váratlan hiba történt. Kérlek próbáld újra.";
+      const message = err instanceof Error ? err.message : "Váratlan hiba történt. Kérem, próbálja újra.";
       setError(message);
     } finally {
       setLoading(false);
@@ -78,9 +78,9 @@ export function AuditRequestSection() {
       <div className="audit-container">
         <div className="audit-editorial">
           <p className="micro-label">Ingyenes gyorselemzés · 24 órán belül</p>
-          <h2>Nem hoz elég vevőt a jelenlegi oldalad?</h2>
+          <h2>Nem hoz elég vevőt a jelenlegi oldala?</h2>
           <p className="audit-lead">
-            Add meg a weboldalad címét, és <strong>24 órán belül</strong> küldök egy közvetlen,
+            Adja meg a weboldala címét, és <strong>24 órán belül</strong> küldök egy közvetlen,
             emberi 3 pontos elemzést: betöltési sebesség, mobilos használhatóság és konverziós felépítés szerint.
           </p>
           <ul className="audit-perks">
@@ -115,7 +115,7 @@ export function AuditRequestSection() {
               <h3>Köszönöm, megkaptam!</h3>
               <p>
                 Rögzítettem a(z) <strong>{form.websiteUrl}</strong> címet. 24 órán belül átnézem, és
-                részletes visszajelzést küldök a megadott email címedre (<strong>{form.email}</strong>).
+                részletes visszajelzést küldök a megadott email címére (<strong>{form.email}</strong>).
               </p>
               <button
                 className="button secondary"
@@ -132,12 +132,12 @@ export function AuditRequestSection() {
             <form className="audit-form" onSubmit={handleSubmit}>
               <div className="audit-form-head">
                 <span className="audit-pill">0 FT · NINCS ELKÖTELEZŐDÉS</span>
-                <h3>Kérd az ingyenes 3 pontos elemzést</h3>
+                <h3>Kérje az ingyenes 3 pontos elemzést</h3>
               </div>
 
               <div className="audit-fields">
                 <label className="audit-field">
-                  <span>Neved</span>
+                  <span>Az Ön neve</span>
                   <input
                     autoComplete="name"
                     disabled={loading}
@@ -150,7 +150,7 @@ export function AuditRequestSection() {
                 </label>
 
                 <label className="audit-field">
-                  <span>Email címed (ide küldöm az eredményt)</span>
+                  <span>Email címe (ide küldöm az eredményt)</span>
                   <input
                     autoComplete="email"
                     disabled={loading}
@@ -163,7 +163,7 @@ export function AuditRequestSection() {
                 </label>
 
                 <label className="audit-field">
-                  <span>Jelenlegi weboldalad címe</span>
+                  <span>Jelenlegi weboldalának címe</span>
                   <input
                     disabled={loading}
                     onChange={(e) => setForm((prev) => ({ ...prev, websiteUrl: e.target.value }))}
@@ -175,7 +175,7 @@ export function AuditRequestSection() {
                 </label>
 
                 <label className="audit-field">
-                  <span>Mi a legnagyobb gondod az oldallal?</span>
+                  <span>Mi a legnagyobb gond az oldallal?</span>
                   <select
                     disabled={loading}
                     onChange={(e) => setForm((prev) => ({ ...prev, challenge: e.target.value }))}
@@ -196,7 +196,7 @@ export function AuditRequestSection() {
                 {loading ? "Küldés folyamatban..." : "Kérem az ingyenes elemzést →"}
               </button>
               <small className="audit-privacy-note">
-                Nem küldök hírlevelet vagy kéretlen leveleket. Csak az elkészült elemzést kapod meg.
+                Nem küldök hírlevelet vagy kéretlen leveleket. Csak az elkészült elemzést kapja meg.
               </small>
             </form>
           )}

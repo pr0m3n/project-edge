@@ -6,44 +6,44 @@ import { InteractiveFlowStage } from "@/components/InteractiveFlowStage";
 
 export const metadata: Metadata = {
   title: "A közös munka folyamata | ProjectEdge",
-  description: "Az igényfelméréstől a designon és fejlesztésen át az élesítésig: követhető weboldal-készítési folyamat.",
+  description: "A díjmentes látványtervtől az átadásig: így készül a weboldal, és így fizeti két részletben, a második felét a kész oldal jóváhagyása után.",
   alternates: { canonical: "/folyamat" }
 };
 
 const steps: FlowStep[] = [
   {
     number: "01",
-    title: "Átbeszéljük",
-    copy: "Kitöltesz egy adatlapot: mid van most, mi nem működik, kiket szeretnél elérni. Írásban vagy gyors hívással is egyeztethetünk.",
-    tag: "rugalmas egyeztetés",
+    title: "Megismerem",
+    copy: "Ír pár sort: mivel foglalkoznak, mi nem működik most, kiket szeretnének elérni. 24 órán belül megkapja a látványtervet és az árajánlatot.",
+    tag: "ingyenes, 24 órán belül",
     scene: "brief"
   },
   {
     number: "02",
     title: "Rendet rakok",
-    copy: "Összerakom, milyen oldalak kellenek és mi hova kerül. Itt dől el, mire nincs szükséged — hogy ne fizess feleslegesen.",
+    copy: "A szerződés és az előleg után összerakom, milyen oldalak kellenek, és mi hova kerül. Itt dől el, mire nincs szükség, hogy ne fizessen feleslegesen.",
     tag: "az első 1–2 nap",
     scene: "terv"
   },
   {
     number: "03",
     title: "Felépítem",
-    copy: "Megépítem, mobilra is. A domaint és az élesítést is én intézem. Közben az ügyfélkapun végig látod, hol tartok.",
+    copy: "Megépítem, mobilra is, és megírom a szövegeket. Közben az ügyfélkapuban végig látja, hol tartok.",
     tag: "a projekt nagy része",
     scene: "epites"
   },
   {
     number: "04",
-    title: "Megnézed és jóváhagyod",
-    copy: "Privát előnézeti linken megkapod a kész oldalt. Itt kérsz módosítást, és csak a te jóváhagyásod után kerül élesbe.",
-    tag: "nálad a döntés",
+    title: "Megnézi és jóváhagyja",
+    copy: "Privát előnézeti linken megkapja a kész oldalt, itt kér módosítást. A második részletet csak a jóváhagyása után fizeti, és csak utána élesítem.",
+    tag: "Önnél a döntés",
     scene: "jovahagyas"
   },
   {
     number: "05",
-    title: "Finomítom",
-    copy: "Indulás után javítom, ami csak éles használatban derül ki. Nem tűnök el az átadás után.",
-    tag: "indulás után is",
+    title: "Átadom",
+    copy: "A forráskódot, a domaint és minden hozzáférést a saját fiókjaiba adom át. Az első 30 napban díjmentesen javítom, ami csak éles használatban derül ki.",
+    tag: "az átadás után is",
     scene: "finomitas"
   }
 ];
@@ -56,8 +56,8 @@ export default function ProcessPage() {
         <p className="micro-label">Folyamat</p>
         <h1>Így megy a közös munka, lépésről lépésre.</h1>
         <p className="process-intro">
-          Nem a látvánnyal kezdünk. Előbb átnézzük, mit csinálsz és kiknek — utána jön a design és
-          a kód.
+          Nem a látvánnyal kezdünk. Előbb megértem, mivel foglalkoznak és kiknek, utána jön a
+          design és a kód.
         </p>
       </section>
       <section className="proc-list">
@@ -67,13 +67,13 @@ export default function ProcessPage() {
       {/* Interaktív Két Útvonal Színpad Művészi WebGL Shaderrel és Élő Szimulációval */}
       <InteractiveFlowStage />
       <section className="delivery-times" aria-labelledby="delivery-times-title">
-        <div><p className="micro-label">Várható elkészítés</p><h2 id="delivery-times-title">Gyors, de nem kapkodós.</h2><p>Az idő a hiánytalan brief és a szükséges anyagok beérkezésétől számít. Havidíjnál csak a kész, jóváhagyott oldalért fizetsz; egyszeri vásárlásnál a vételár 50%-a előlegként indítja a munkát.</p></div>
-        <dl><div><dt>Jelenlét</dt><dd>2–4 munkanap</dd></div><div><dt>Üzleti</dt><dd>3–6 munkanap</dd></div><div><dt>Egyedi</dt><dd>5–14 munkanap</dd></div></dl>
+        <div><p className="micro-label">Várható elkészítés</p><h2 id="delivery-times-title">Gyors, de nem kapkodós.</h2><p>Az idő a szerződéstől és a szükséges anyagok beérkezésétől számít. Nagyobb munkánál az ajánlatban pontos ütemtervet adok.</p></div>
+        <dl><div><dt>Bemutatkozó oldal</dt><dd>2–4 munkanap</dd></div><div><dt>Céges weboldal</dt><dd>1–3 hét</dd></div><div><dt>Katalógus, egyedi</dt><dd>ütemterv szerint</dd></div></dl>
       </section>
       <section className="cta-band dark">
-        <h2>Töltsd ki az adatlapot. Tizenöt perc, és tudom, mire van szükséged.</h2>
-        <TransitionLink className="button primary" href="/ugyfelkapu">
-          Projekt indítása
+        <h2>Írjon pár sort, és 24 órán belül megkapja a látványtervet és az árajánlatot.</h2>
+        <TransitionLink className="button primary" href="/#projektbrief">
+          Ingyenes látványterv és ajánlat
         </TransitionLink>
       </section>
     </main>

@@ -11,7 +11,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/munkak", priority: 0.8 },
     { path: "/blog", priority: 0.75 },
     { path: "/weboldal-keszites", priority: 0.9 },
-    { path: "/havidijas-weboldal", priority: 0.9 },
     { path: "/weboldal-kisvallalkozasoknak", priority: 0.85 },
     { path: "/ingyenes-weboldal-audit", priority: 0.85 },
     { path: "/wordpress-weboldal-ujratervezes", priority: 0.8 },

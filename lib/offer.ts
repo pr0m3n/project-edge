@@ -1,0 +1,149 @@
+import { formatHuf } from "@/lib/subscriptions";
+
+/**
+ * A nyilvános oldal EGYETLEN ajánlata 2026-12-05 óta: egyszeri vásárlás,
+ * két részletben. A havidíjas bérlés kikerült a nyilvános oldalról (a meglévő
+ * bérlők szerződése, az ügyfélkapu és a Stripe-folyamat változatlan).
+ *
+ * Miért „-tól” árak, és miért nem a régi 179/329/599-es fix csomagok: a valódi
+ * eladások (laboreszköz-katalógus, esztétikai klinika, anyagvizsgáló cég)
+ * 500 ezer és 2 millió között zárultak, ajánlat alapján. A fix csomagár a
+ * kicsi felé horgonyzott, a „-tól” ár viszont kiszűri az 50 ezres igényt, és
+ * mellette nem ijeszt el egy 700 ezres ajánlat.
+ *
+ * FIGYELEM: a `PURCHASE_OPTION_PRICES` (lib/subscriptions) NEM ez. Az az
+ * ügyfélkapu és egy adatbázis-trigger beégetett értéke — azt ne írd át ennek
+ * a fájlnak a kedvéért (lásd a rent-to-own jegyzetet).
+ */
+
+export type OfferTierKey = "bemutatkozo" | "ceges" | "katalogus";
+
+export type OfferTier = {
+  key: OfferTierKey;
+  name: string;
+  from: number;
+  /** Rövid terjedelem a név alatt. */
+  scope: string;
+  /** Kinek való — egy mondat. */
+  fits: string;
+  includes: string[];
+  /** Várható átfutás a szükséges anyagok beérkezésétől. */
+  time: string;
+  /** Hasonló terjedelmű, megnyitható munka a `lib/works` listából. */
+  example: string;
+  featured?: boolean;
+};
+
+export const OFFER_TIERS: OfferTier[] = [
+  {
+    key: "bemutatkozo",
+    name: "Bemutatkozó oldal",
+    from: 179000,
+    scope: "1–3 aloldal",
+    fits: "Helyi szolgáltatónak, induló vállalkozásnak, akinek egy gyors, meggyőző oldal kell.",
+    includes: [
+      "Egyedi, mobilra tervezett megjelenés",
+      "Szövegírás az Ön vázlatából",
+      "Ajánlatkérő űrlap és hívás gomb",
+      "Keresőbarát alapbeállítás és látogatottságmérés"
+    ],
+    time: "2–4 munkanap",
+    example: "zsongorko"
+  },
+  {
+    key: "ceges",
+    name: "Céges weboldal",
+    from: 500000,
+    scope: "4–10 aloldal",
+    fits: "Működő cégnek, amely szolgáltatásait külön oldalakon mutatja be, és ajánlatkérést vár.",
+    includes: [
+      "Szolgáltatásonként saját aloldal",
+      "Referenciák, rólunk, gyakori kérdések",
+      "Szerkesztőfelület, hogy az árakat és híreket maga frissítse",
+      "A régi oldal tartalmának és címeinek átköltöztetése"
+    ],
+    time: "1–3 hét",
+    example: "fablemotion",
+    featured: true
+  },
+  {
+    key: "katalogus",
+    name: "Katalógus és egyedi funkciók",
+    from: 800000,
+    scope: "sok termék- vagy katalógusoldal",
+    fits: "Gyártónak, kereskedőnek, akinek termékkörök, típustáblák, kereső vagy kalkulátor kell.",
+    includes: [
+      "Termékkör- és termékoldalak, szűrhető katalógus",
+      "Kereső, kalkulátor, ajánlatkérő lista",
+      "Kapcsolat a webshoppal vagy más rendszerrel",
+      "Kétnyelvű változat, ha szükséges"
+    ],
+    time: "egyedi ütemterv szerint",
+    example: "leadscope"
+  }
+];
+
+export const OFFER_FROM_PRICE = OFFER_TIERS[0].from;
+
+/** Az előleg aránya. Ugyanez az arány fut az ügyfélkapuban (`purchaseAdvance`). */
+export const OFFER_ADVANCE_SHARE = 0.5;
+
+/** Példa a két részletre egy kerek összeggel — az oldalon ez teszi kézzelfoghatóvá. */
+export const OFFER_EXAMPLE_TOTAL = 600000;
+
+export function offerInstallments(total: number) {
+  const first = Math.round(total * OFFER_ADVANCE_SHARE);
+  return { first, second: total - first };
+}
+
+export function offerTierByKey(key: string | null | undefined) {
+  return OFFER_TIERS.find((tier) => tier.key === key) ?? null;
+}
+
+export function offerFromLabel(tier: OfferTier) {
+  return `${formatHuf(tier.from)}-tól`;
+}
+
+/* ── Az ajánlatkérő levél választható mondatrészei ──────────────────────
+   A szerver ugyanebből a listából fogad el értéket, így szabad szöveg nem
+   kerülhet a levélbe és a ticketbe. */
+
+export const REQUEST_SIZE_OPTIONS = [
+  { value: "", label: "még nem tudom pontosan" },
+  { value: "bemutatkozo", label: "egy bemutatkozó oldal (1–3 aloldal)" },
+  { value: "ceges", label: "egy céges oldal több aloldallal" },
+  { value: "katalogus", label: "egy katalógus, sok termékoldallal" }
+] as const;
+
+export const REQUEST_TIMING_OPTIONS = [
+  { value: "", label: "nem sürgős" },
+  { value: "honap", label: "egy hónapon belül" },
+  { value: "surgos", label: "minél előbb" }
+] as const;
+
+export const REQUEST_BUDGET_OPTIONS = [
+  { value: "", label: "még nem tudom" },
+  { value: "500-alatt", label: "500 ezer forint alatt" },
+  { value: "500-1000", label: "500 ezer és 1 millió között" },
+  { value: "1000-felett", label: "1 millió felett" }
+] as const;
+
+export function optionLabel(options: ReadonlyArray<{ value: string; label: string }>, value: unknown) {
+  if (typeof value !== "string" || !value) return null;
+  return options.find((option) => option.value === value)?.label ?? null;
+}
+
+/* Az árkártyáról az ajánlatkérő levélbe átadott választás. Session storage +
+   esemény, ugyanúgy, mint korábban a csomagválasztásnál: a látogató ugyanazon
+   az oldalon marad, a `#projektbrief` horgony csak odagörget. */
+export const TIER_PRESELECT_KEY = "pe-preselect-tier";
+export const TIER_PRESELECT_EVENT = "projectedge:tier-preselected";
+
+export function preselectTier(key: OfferTierKey) {
+  try {
+    window.sessionStorage.setItem(TIER_PRESELECT_KEY, key);
+  } catch {
+    /* privát módban az esemény is elég */
+  }
+  window.dispatchEvent(new CustomEvent(TIER_PRESELECT_EVENT, { detail: { tier: key } }));
+}

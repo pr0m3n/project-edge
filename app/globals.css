@@ -17869,6 +17869,13 @@ details.admin-collapse summary:hover {
 .letter-blank::placeholder{color:#a3abb1;font-style:italic}
 .letter-blank:hover{background:rgba(255,87,34,.06)}
 .letter-blank:focus{outline:none;border-bottom-color:var(--ember);background:rgba(255,87,34,.08)}
+/* Választható mondatrész az ajánlatkérő levélben (2026-12): natív select,
+   a beíró mezőkkel azonos aláhúzással, egy kis ceruzás nyíllal. */
+.letter-pick{position:relative;display:inline-block;max-width:100%}
+.letter-pick-select{appearance:none;-webkit-appearance:none;cursor:pointer;padding-right:1.3em;color:var(--ember);text-overflow:ellipsis}
+.letter-pick::after{content:"";position:absolute;right:.35em;top:50%;width:.38em;height:.38em;margin-top:-.32em;
+  border-right:2px solid var(--ember);border-bottom:2px solid var(--ember);transform:rotate(45deg);pointer-events:none}
+.letter-pick-select option{font-style:normal;color:var(--night)}
 
 .letter-switch{font:inherit;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;font-style:normal;font-size:13px;font-weight:600;letter-spacing:.01em;vertical-align:.2em;
   margin-left:.3em;padding:3px 9px;border-radius:99px;border:1px solid rgba(48,56,65,.25);background:transparent;color:#4a545c;cursor:pointer;white-space:nowrap}
