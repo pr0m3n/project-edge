@@ -157,6 +157,54 @@ export const WORKS: Work[] = [
     height: 900
   },
   {
+    id: "treffkert",
+    name: "Treffkert Könyvelőiroda",
+    goal: "Díjkalkulátor és adónaptár",
+    industry: "Könyvelőiroda",
+    copy: "Díjkalkulátor a vállalkozási forma, a bizonylatszám és a létszám alapján, mellette a mai naptól számolt adóhatáridők.",
+    href: "/demo/treffkert",
+    external: false,
+    src: "/work/demos/treffkert.webp",
+    width: 1440,
+    height: 900
+  },
+  {
+    id: "fokjel",
+    name: "Fokjel Mérnökiroda",
+    goal: "Ügyfélszerzés szolgáltatónak",
+    industry: "Mérnökiroda · értékbecslés",
+    copy: "Helyzetválasztó, amelyhez igazodik a mintaszakvélemény és az ajánlatkérő űrlap; ingatlantípusonként módszerválasztóval.",
+    href: "/demo/fokjel",
+    external: false,
+    src: "/work/demos/fokjel.webp",
+    width: 1440,
+    height: 900
+  },
+  {
+    id: "orsovas",
+    name: "Orsóvas",
+    goal: "Acélszerkezet-gyártó és CNC-üzem oldala",
+    industry: "Acélszerkezet-gyártás · CNC",
+    copy: "Méretellenőrző a nyitóképen, iparág szerint szűrhető gyártmánytáblázat és méretarányos géppark-oldal.",
+    href: "/demo/orsovas",
+    external: false,
+    src: "/work/demos/orsovas.webp",
+    width: 1440,
+    height: 900
+  },
+  {
+    id: "tervtabla",
+    name: "Tervtábla Építőiroda",
+    goal: "Építőipari és pályázatíró iroda oldala",
+    industry: "Építőipar · pályázatírás",
+    copy: "Kattintható építési tábla, szerepkör szerint szűrhető referenciatérkép, mikrocölöp- és mobilkerítés-számoló.",
+    href: "/demo/tervtabla",
+    external: false,
+    src: "/work/demos/tervtabla.webp",
+    width: 1440,
+    height: 900
+  },
+  {
     id: "opal-palack",
     name: "Opál Palack",
     goal: "Termékkatalógus ajánlatkéréssel",

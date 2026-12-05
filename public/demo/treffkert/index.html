@@ -1,0 +1,740 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Treffkert – könyvelőiroda | ProjectEdge demó</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Kitalált könyvelőiroda bemutató oldala a ProjectEdge-től: díjkalkulátor és adóhatáridő-naptár.">
+<link rel="icon" href="/demo/treffkert/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/demo/treffkert/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/demo/treffkert/assets/demo-bar.css">
+<style>
+:root{
+  --paper:#f4f1ea;--paper2:#ebe7dc;--card:#fffdf8;--ink:#1b2236;--ink2:#3b4256;--muted:#697086;
+  --navy:#1d2540;--navy2:#141a2e;--teal:#2d6a66;--teal-l:#dce9e6;--red:#b23a2e;--line:#dcd7ca;--line2:#c8c2b2;--sand:#e9c46a;
+  --serif:'Newsreader',Georgia,serif;--sans:'Instrument Sans',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);background:var(--paper);color:var(--ink);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+section[id]{scroll-margin-top:calc(var(--demo-bar-h,0px) + 80px)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+.kicker{font-family:var(--mono);font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);font-weight:500}
+h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.012em;line-height:1.1}
+h2{font-size:clamp(32px,4vw,46px);margin:10px 0 16px}
+h3{font-size:22px;line-height:1.2}
+.lead{font-size:18px;color:var(--ink2);max-width:640px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:10px;font-weight:600;font-size:15.5px;text-decoration:none;border:1.5px solid transparent;cursor:pointer;transition:background .15s}
+.btn-p{background:var(--navy);color:#fff}
+.btn-p:hover{background:var(--navy2)}
+.btn-o{border-color:var(--line2);background:transparent;color:var(--ink)}
+.btn-o:hover{background:var(--card)}
+.btn svg{width:17px;height:17px}
+.sec{padding:100px 0}
+.suit{display:inline-block;flex:none}
+.s-b{fill:var(--ink)}.s-r{fill:var(--red)}
+
+/* fejléc */
+.top{background:var(--navy);color:#d9ddea;font-size:13.5px}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;height:38px;gap:20px}
+.top a{text-decoration:none}
+.top a:hover{color:#fff}
+.top .l{display:flex;gap:22px}
+.hdr{position:sticky;top:var(--demo-bar-h,0px);z-index:50;background:rgba(244,241,234,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hdr .wrap{display:flex;align-items:center;justify-content:space-between;height:74px;gap:24px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo svg{width:30px;height:30px}
+.logo b{display:block;font-family:var(--serif);font-weight:600;font-size:23px;line-height:1}
+.logo small{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:5px;font-weight:600}
+.nav{display:flex;gap:2px;align-items:center}
+.nav a{text-decoration:none;font-weight:500;font-size:15.5px;padding:10px 13px;border-radius:8px;color:var(--ink2)}
+.nav a:hover{background:var(--paper2);color:var(--ink)}
+.nav .btn{margin-left:10px;padding:0 18px;min-height:44px;font-size:14.5px;color:#fff}
+.nav .btn:hover{background:var(--navy2);color:#fff}
+.hbtns{display:none}
+
+/* nyitókép */
+#nyito{padding:76px 0 96px;overflow:hidden}
+.hero-g{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center}
+.hero-t h1{font-size:clamp(40px,4.3vw,56px);margin:18px 0 22px}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.hero-facts{display:flex;margin-top:44px;border-top:1px solid var(--line2);max-width:600px}
+.hero-facts div{flex:1;padding:16px 18px 0 0;font-size:14px;color:var(--muted);line-height:1.4}
+.hero-facts b{display:block;font-family:var(--serif);font-size:24px;color:var(--ink);font-weight:600;margin-bottom:4px}
+.hero-v{position:relative;height:560px}
+.ace{position:absolute;right:30px;top:6px;width:360px;height:520px;background:var(--card);border-radius:20px;box-shadow:0 1px 0 rgba(0,0,0,.04),0 30px 60px -20px rgba(29,37,64,.35),0 10px 20px -10px rgba(29,37,64,.2);transform:rotate(-3deg);padding:22px;display:flex;flex-direction:column}
+.ace::before{content:"";position:absolute;inset:10px;border:1px solid var(--line);border-radius:13px;pointer-events:none}
+.ace .ix{position:absolute;display:flex;flex-direction:column;align-items:center;font-family:var(--serif);font-weight:600;font-size:34px;line-height:1}
+.ace .ix svg{width:20px;height:20px;margin-top:4px}
+.ace .ix.a{left:24px;top:22px}
+.ace .ix.b{right:24px;bottom:22px;transform:rotate(180deg)}
+.ace-c{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px 26px}
+.ace-c .big{width:108px;height:108px;fill:var(--navy);margin-bottom:20px}
+.ace-c b{font-family:var(--serif);font-size:36px;font-weight:600;letter-spacing:-.02em;line-height:1}
+.ace-c small{display:block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-top:8px}
+.ace ul{list-style:none;margin:22px 0 0;width:100%;border-top:1px solid var(--line)}
+.ace li{border-bottom:1px solid var(--line)}
+.ace li a{display:flex;align-items:center;gap:10px;padding:8px 2px;font-size:14.5px;font-weight:500;text-align:left;text-decoration:none}
+.ace li a:hover{color:var(--teal)}
+.ace li svg{width:14px;height:14px;flex:none}
+.ticket{position:absolute;left:-20px;bottom:-58px;width:300px;background:var(--navy);color:#e3e6f0;border-radius:14px;padding:18px 20px;transform:rotate(2deg);box-shadow:0 24px 50px -18px rgba(20,26,46,.6);z-index:2;text-decoration:none;display:block}
+.ticket .k{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--sand)}
+.ticket .d{display:flex;gap:14px;align-items:center;margin-top:10px}
+.ticket .d b{font-family:var(--serif);font-size:46px;line-height:.9;font-weight:600;color:#fff}
+.ticket .d span{font-size:13px;line-height:1.35}
+.ticket .d span strong{display:block;font-size:15px;color:#fff;font-weight:600}
+.ticket .more{display:block;margin-top:12px;font-size:13px;color:var(--sand);font-weight:600}
+
+/* szolgáltatások */
+#szolgaltatasok{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sh{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end;margin-bottom:50px}
+.sh p{color:var(--ink2)}
+.svc{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.sc{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:26px 24px 24px;position:relative;display:flex;flex-direction:column}
+.sc .su{position:absolute;right:22px;top:24px;width:22px;height:22px}
+.sc .n{font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.08em}
+.sc h3{margin:26px 0 12px;min-height:54px}
+.sc p{font-size:15px;color:var(--ink2);line-height:1.55}
+.sc ul{list-style:none;margin:16px 0 18px;font-size:14.5px}
+.sc li{padding:6px 0 6px 18px;border-top:1px dashed var(--line2);position:relative}
+.sc li::before{content:"";position:absolute;left:2px;top:15px;width:8px;height:2px;background:var(--teal)}
+.sc a{margin-top:auto;font-weight:600;font-size:14.5px;color:var(--navy);text-decoration:none}
+.sc a:hover{text-decoration:underline}
+.spec{margin-top:22px;display:flex;align-items:center;gap:22px;background:var(--teal-l);border-radius:16px;padding:20px 26px;font-size:15.5px}
+.spec b{font-family:var(--serif);font-size:20px;font-weight:600;white-space:nowrap}
+.spec span{color:var(--ink2)}
+
+/* díjkalkulátor */
+.calc-g{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:start}
+.q{margin-bottom:28px}
+.ql{display:block;font-weight:600;font-size:15.5px;margin-bottom:12px}
+.ql small{font-weight:400;color:var(--muted);margin-left:6px}
+.opts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.opts.three{grid-template-columns:repeat(3,1fr)}
+.fo{position:relative}
+.fo input{position:absolute;opacity:0;pointer-events:none}
+.fo label{display:block;border:1.5px solid var(--line2);background:var(--card);border-radius:12px;padding:13px 16px 12px;cursor:pointer;height:100%}
+.fo label b{display:block;font-size:15.5px;font-weight:600}
+.fo label span{display:block;font-size:13.5px;color:var(--muted);margin-top:2px}
+.fo input:checked+label{border-color:var(--navy);background:#e7e9f0;box-shadow:inset 0 0 0 1px var(--navy)}
+.fo input:focus-visible+label{outline:3px solid var(--sand);outline-offset:2px}
+.tg{display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--card);border:1.5px solid var(--line2);border-radius:12px;padding:14px 16px}
+.tg span{font-size:15px}
+.tg span small{display:block;color:var(--muted);font-size:13px}
+.sw{appearance:none;-webkit-appearance:none;width:48px;height:28px;border-radius:99px;background:#c9c5b8;position:relative;cursor:pointer;flex:none;transition:background .2s}
+.sw::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.sw:checked{background:var(--navy)}
+.sw:checked::after{transform:translateX(20px)}
+.sw:focus-visible{outline:3px solid var(--sand);outline-offset:2px}
+.tg.off{opacity:.45}
+.step{display:flex;align-items:center;border:1.5px solid var(--line2);border-radius:12px;background:var(--card);width:max-content}
+.step button{width:52px;height:52px;border:0;background:none;font-size:22px;cursor:pointer;color:var(--navy)}
+.step output{min-width:64px;text-align:center;font-family:var(--mono);font-size:20px;font-weight:600}
+.qrow{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.qrow p{font-size:13.5px;color:var(--muted);max-width:300px;line-height:1.45}
+.slip{background:var(--card);border-radius:6px;padding:30px 30px 26px;position:sticky;top:calc(var(--demo-bar-h,0px) + 100px);box-shadow:0 24px 50px -24px rgba(29,37,64,.45);font-family:var(--mono);font-size:14px}
+.slip::before,.slip::after{content:"";position:absolute;left:0;right:0;height:12px;background:radial-gradient(circle at 8px 0,transparent 7px,var(--card) 7.5px) repeat-x;background-size:16px 12px}
+.slip::before{top:-11px;transform:rotate(180deg)}
+.slip::after{bottom:-11px}
+.slip .hd{display:flex;justify-content:space-between;align-items:center;border-bottom:1.5px dashed var(--line2);padding-bottom:14px;margin-bottom:12px}
+.slip .hd b{font-family:var(--serif);font-size:21px;font-weight:600}
+.slip .hd span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;text-align:right}
+.slip .row{display:flex;justify-content:space-between;gap:16px;padding:7px 0;color:var(--ink2)}
+.slip .row b{font-weight:600;color:var(--ink);white-space:nowrap}
+.slip .tot{border-top:1.5px solid var(--ink);margin-top:10px;padding-top:14px}
+.slip .tot .l{font-size:11.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.slip .tot .v{font-family:var(--serif);font-size:52px;font-weight:600;line-height:1;letter-spacing:-.02em;margin-top:6px}
+.slip .tot .v small{font-family:var(--sans);font-size:16px;font-weight:500;color:var(--muted);letter-spacing:0;margin-left:4px}
+.slip .tot .g{font-size:12.5px;color:var(--muted);margin-top:6px}
+.slip .fine{font-family:var(--sans);font-size:13px;color:var(--muted);line-height:1.5;margin-top:16px;padding-top:14px;border-top:1.5px dashed var(--line2)}
+.slip .btn{width:100%;justify-content:center;margin-top:18px;font-family:var(--sans)}
+.plist{margin-top:56px;display:grid;grid-template-columns:repeat(3,1fr);border-top:1.5px solid var(--ink)}
+.plist div{padding:22px 24px 4px 0}
+.plist h4{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);font-weight:500;margin-bottom:10px}
+.plist dl{display:grid;grid-template-columns:1fr auto;gap:0 16px;font-size:15px}
+.plist dt,.plist dd{padding:8px 0;border-bottom:1px solid var(--line)}
+.plist dd{font-family:var(--mono);font-weight:500;text-align:right;white-space:nowrap;font-size:14px}
+.plist p{font-size:13.5px;color:var(--muted);margin-top:10px;line-height:1.45}
+
+/* menet */
+#menet{background:var(--teal-l)}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:36px;list-style:none}
+.st{background:var(--card);border-radius:14px;padding:24px 20px 22px;box-shadow:0 1px 0 var(--line)}
+.st b{font-family:var(--serif);font-size:52px;line-height:.9;font-weight:500;color:var(--teal);display:block;margin-bottom:16px}
+.st p{font-size:15px;line-height:1.5}
+.st em{display:block;font-style:normal;font-size:13px;color:var(--muted);margin-top:10px}
+
+/* határidők */
+.dark{background:var(--navy);color:#e1e4ee}
+.dark .kicker{color:var(--sand)}
+.dark h2{color:#fff}
+.dl-g{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px;align-items:start}
+.dl-g .lead{color:#c3c8d8}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.chip{border:1.5px solid rgba(255,255,255,.24);background:transparent;color:#e1e4ee;padding:9px 16px;border-radius:999px;font-size:14px;font-weight:500;cursor:pointer;min-height:44px}
+.chip:hover{border-color:rgba(255,255,255,.5)}
+.chip[aria-pressed=true]{background:var(--sand);color:var(--ink);border-color:var(--sand)}
+.dl-note{font-size:13.5px;color:#a3aac0;margin-top:24px;line-height:1.5;max-width:420px}
+.dl-more{margin-top:18px;background:none;border:1.5px solid rgba(255,255,255,.24);color:#fff;border-radius:10px;padding:10px 16px;font-weight:600;font-size:14px;cursor:pointer}
+.dl-more:hover{border-color:rgba(255,255,255,.5)}
+.dlist{list-style:none;border-top:1px solid rgba(255,255,255,.16)}
+.dlist li{display:grid;grid-template-columns:90px 1fr auto;gap:22px;align-items:center;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.16)}
+.dlist .dt{font-family:var(--serif);color:#fff;line-height:1}
+.dlist .dt b{font-size:40px;font-weight:600;display:block}
+.dlist .dt span{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:#a3aac0}
+.dlist .tx strong{display:block;font-weight:600;color:#fff;font-size:16.5px;line-height:1.35}
+.dlist .tx small{display:block;font-size:13.5px;color:#a3aac0;margin-top:3px}
+.dlist .tx small+strong{margin-top:12px}
+.dlist .cd{font-family:var(--mono);font-size:12px;background:rgba(255,255,255,.08);padding:6px 10px;border-radius:8px;white-space:nowrap;color:#dfe2ec}
+.dlist li.soon .cd{background:var(--sand);color:var(--ink)}
+.dlist .mv{display:block;font-size:12px;color:var(--sand);margin-top:6px;font-family:var(--mono)}
+.dlist .empty{display:block;padding:22px 0;color:#a3aac0}
+
+/* iroda */
+.ab-g{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:start}
+.ab-t p{color:var(--ink2);margin-bottom:14px}
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:0 26px;margin-top:22px;border-top:1px solid var(--line2)}
+.facts div{padding:14px 0;border-bottom:1px solid var(--line2);font-size:15px}
+.facts b{display:block;font-weight:600}
+.facts span{color:var(--muted);font-size:14px}
+.ledger{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.ledger h3{font-size:20px;padding:22px 24px 14px}
+.ledger table{width:100%;border-collapse:collapse;font-size:15px}
+.ledger th,.ledger td{text-align:left;padding:11px 24px;border-top:1px solid var(--line)}
+.ledger th{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.ledger td:last-child{font-family:var(--mono);font-size:14px;text-align:right;white-space:nowrap}
+.ledger tr.today td{background:var(--teal-l);font-weight:600}
+.ledger .now{padding:14px 24px 18px;border-top:1px solid var(--line);font-size:14px;color:var(--ink2)}
+.ledger .now b{color:var(--teal)}
+
+/* kapcsolat */
+#kapcsolat{background:var(--paper2)}
+.ct-g{display:grid;grid-template-columns:.85fr 1.15fr;gap:40px;align-items:start}
+.info{background:var(--navy);color:#e1e4ee;border-radius:20px;padding:30px 30px 22px}
+.info h3{color:#fff;font-size:26px;margin-bottom:6px}
+.info .sub{font-size:14.5px;color:#a3aac0;margin-bottom:18px}
+.info .ln{display:flex;flex-direction:column;padding:13px 0;border-top:1px solid rgba(255,255,255,.13);text-decoration:none;font-size:16px}
+.info a.ln:hover strong{text-decoration:underline}
+.info strong{color:#fff;font-weight:600}
+.info small{font-size:13px;color:#a3aac0}
+.fm{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:32px}
+.seg{display:flex;background:var(--paper);border-radius:12px;padding:4px;gap:4px;margin-bottom:24px}
+.seg button{flex:1;border:0;background:none;border-radius:9px;padding:10px 12px;font-size:14px;font-weight:600;cursor:pointer;color:var(--muted);min-height:44px}
+.seg button[aria-pressed=true]{background:var(--navy);color:#fff}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.fl{display:flex;flex-direction:column;gap:6px}
+.fl.w{grid-column:1/-1}
+.fl label{font-size:14px;font-weight:600}
+.fl label small{font-weight:400;color:var(--muted)}
+.fl input,.fl select,.fl textarea{border:1.5px solid var(--line2);background:#fff;border-radius:10px;padding:12px 14px;font-size:16px;min-height:50px;width:100%}
+.fl textarea{min-height:120px;resize:vertical}
+.fl input:focus,.fl select:focus,.fl textarea:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(29,37,64,.15)}
+.fl .err{border-color:var(--red)}
+.ck{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--ink2);margin-top:18px}
+.ck input{width:20px;height:20px;accent-color:var(--navy);margin-top:1px;flex:none}
+.fm .btn{margin-top:20px}
+.fm .ok{display:none;text-align:center;padding:40px 10px}
+.fm.sent form{display:none}
+.fm.sent .ok{display:block}
+.ok .stamp{display:inline-block;border:3px solid var(--teal);color:var(--teal);font-family:var(--mono);font-weight:600;letter-spacing:.2em;padding:8px 18px;border-radius:8px;transform:rotate(-5deg);font-size:19px;margin-bottom:22px}
+.ok h3{margin-bottom:8px}
+.ok p{color:var(--ink2);font-size:15.5px;max-width:400px;margin:0 auto}
+.ok button{margin-top:18px}
+
+/* lábléc */
+.ft{background:var(--navy2);color:#aab0c4;padding:64px 0 32px;font-size:15px}
+.ft-g{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+.ft .logo b{color:#fff}
+.ft .logo small{color:#80879e}
+.ft p{margin-top:16px;max-width:320px;font-size:14.5px}
+.ft h4{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#80879e;font-weight:500;margin-bottom:12px}
+.ft ul{list-style:none}
+.ft li{padding:4px 0}
+.ft a{text-decoration:none}
+.ft a:hover{color:#fff;text-decoration:underline}
+.ft-b{margin-top:48px;padding-top:22px;border-top:1px solid #262d45;font-size:13.5px;color:#80879e}
+
+@media (max-width:1100px){
+  .svc{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(3,1fr)}
+  .nav a:not(.btn){padding:10px 8px;font-size:15px}
+}
+@media (max-width:900px){
+  .wrap{padding:0 20px}
+  .sec{padding:72px 0}
+  .top{display:none}
+  .nav{display:none}
+  .hdr .wrap{height:64px}
+  .logo svg{width:26px;height:26px}
+  .logo b{font-size:20px}
+  .logo small{font-size:10px}
+  .logo .loc{display:none}
+  .hbtns{display:flex;gap:8px}
+  .hbtns a,.hbtns button{display:grid;place-items:center;width:44px;height:44px;border-radius:10px;border:1.5px solid var(--line2);background:var(--card);cursor:pointer}
+  .hbtns svg{width:19px;height:19px}
+  .nav.open{display:flex;position:absolute;top:64px;left:0;right:0;flex-direction:column;align-items:stretch;background:var(--paper);border-bottom:1px solid var(--line);padding:10px 20px 20px;gap:2px;box-shadow:0 20px 30px -20px rgba(0,0,0,.25)}
+  .nav.open a{padding:14px 12px;font-size:17px}
+  .nav.open .btn{margin:10px 0 0;justify-content:center}
+  #nyito{padding:22px 0 56px}
+  .hero-g{grid-template-columns:1fr;gap:0}
+  .hero-v{order:-1;height:auto;margin:0 0 26px}
+  .ace{position:relative;right:auto;top:auto;width:100%;height:auto;transform:none;padding:18px 18px 16px}
+  .ace .ix{font-size:28px}
+  .ace .ix.a{left:20px;top:18px}
+  .ace .ix.b{right:20px;bottom:16px}
+  .ace .ix svg{width:16px;height:16px}
+  .ace-c{padding:20px 10px 44px}
+  .ace-c .big{width:66px;height:66px;margin-bottom:12px}
+  .ace-c b{font-size:31px}
+  .ace ul{margin-top:16px}
+  .ace li a{font-size:15px;padding:9px 2px}
+  .ticket{position:relative;left:auto;bottom:auto;width:auto;transform:none;margin-top:12px;padding:14px 18px}
+  .ticket .d{margin-top:6px}
+  .ticket .d b{font-size:34px}
+  .hero-t .kicker{display:none}
+  .hero-t h1{font-size:34px;margin:4px 0 14px}
+  .lead{font-size:16.5px}
+  .hero-cta{margin-top:22px}
+  .hero-cta .btn{flex:1;justify-content:center;padding:0 14px}
+  .hero-facts{margin-top:28px}
+  .hero-facts div{font-size:13px;padding-right:10px}
+  .hero-facts b{font-size:19px}
+  .sh{grid-template-columns:1fr;gap:6px;margin-bottom:32px}
+  .svc{grid-template-columns:1fr;gap:12px}
+  .sc h3{min-height:0;margin-top:18px}
+  .spec{flex-direction:column;align-items:flex-start;gap:6px;padding:18px 20px}
+  .calc-g{grid-template-columns:1fr;gap:30px}
+  .opts.three{grid-template-columns:1fr}
+  .slip{position:relative;top:auto;padding:26px 22px 22px}
+  .slip .tot .v{font-size:44px}
+  .plist{grid-template-columns:1fr}
+  .plist div{padding-right:0}
+  .steps{grid-template-columns:1fr;gap:10px}
+  .st{display:grid;grid-template-columns:50px 1fr;gap:12px;padding:18px}
+  .st b{font-size:40px;margin:0}
+  .st em{grid-column:2;margin-top:0}
+  .slip .btn{line-height:1.25;padding:10px 16px}
+  .dl-g{grid-template-columns:1fr;gap:28px}
+  .chips{margin-top:18px}
+  .dlist li{grid-template-columns:74px 1fr;gap:12px}
+  .dlist .dt b{font-size:32px}
+  .dlist .dt span{font-size:11px;letter-spacing:.02em;white-space:nowrap}
+  .dlist .cd{grid-column:2;justify-self:start}
+  .ab-g{grid-template-columns:1fr;gap:36px}
+  .facts{grid-template-columns:1fr}
+  .ledger th,.ledger td{padding:10px 18px}
+  .ledger h3,.ledger .now{padding-left:18px;padding-right:18px}
+  .ct-g{grid-template-columns:1fr}
+  .fm{padding:22px 18px}
+  .fg{grid-template-columns:1fr}
+  .seg button{font-size:12.5px;padding:8px 6px;line-height:1.2}
+  .ft-g{grid-template-columns:1fr 1fr}
+  .ft-g>div:first-child{grid-column:1/-1}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="club" viewBox="0 0 100 100"><circle cx="50" cy="28" r="20"/><circle cx="28" cy="57" r="20"/><circle cx="72" cy="57" r="20"/><circle cx="50" cy="50" r="13"/><path d="M45 52c0 20-5 31-15 42h40c-10-11-15-22-15-42Z"/></symbol>
+  <symbol id="spade" viewBox="0 0 100 100"><path d="M50 3C61 22 95 40 95 64c0 16-13 25-27 24-6-.5-10-3-13-6 1 10 6 17 14 22H31c8-5 13-12 14-22-3 3-7 5.5-13 6C18 89 5 80 5 64 5 40 39 22 50 3Z"/></symbol>
+  <symbol id="heart" viewBox="0 0 100 100"><path d="M50 93C21 71 4 54 4 33 4 17 16 6 29 6c10 0 17 6 21 14 4-8 11-14 21-14 13 0 25 11 25 27 0 21-17 38-46 60Z"/></symbol>
+  <symbol id="diamond" viewBox="0 0 100 100"><path d="M50 2 88 50 50 98 12 50Z"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<div class="demo-bar" role="note"><div class="demo-bar-inner"><span class="demo-bar-tag">Iparági demó</span><p class="demo-bar-text"><strong>ProjectEdge demó</strong> — a Treffkert kitalált cég, nem valós ügyfél. Könyvelőiroda oldala díjkalkulátorral és a mai naphoz számolt adóhatáridőkkel.</p><p class="demo-bar-text short"><strong>ProjectEdge demó</strong> — kitalált cég</p><a class="demo-bar-link" href="/munkak?munka=treffkert#munka-valaszto"><span class="demo-bar-arrow" aria-hidden="true"></span><span class="demo-bar-link-long">Vissza a munkákhoz</span><span class="demo-bar-link-short">Munkák</span></a></div></div>
+
+<div class="top"><div class="wrap">
+  <div class="l"><a href="tel:+3615550618">06 1 555 0618</a><a href="mailto:iroda@treffkert.hu">iroda@treffkert.hu</a></div>
+  <div class="l"><span>Nyárliget, Diófa sor 14.</span><span id="topOpen"></span></div>
+</div></div>
+
+<header class="hdr"><div class="wrap">
+  <a class="logo" href="#nyito" aria-label="Treffkert Könyvelőiroda, oldal teteje"><svg class="s-b"><use href="#club"/></svg><span><b>Treffkert</b><small>Könyvelőiroda<span class="loc"> · Nyárliget</span></small></span></a>
+  <nav class="nav" id="nav" aria-label="Főmenü">
+    <a href="#szolgaltatasok">Szolgáltatások</a><a href="#dijak">Díjak</a><a href="#hataridok">Határidők</a><a href="#iroda">Az iroda</a><a href="#kapcsolat">Kapcsolat</a>
+    <a class="btn btn-p" href="#kapcsolat" data-mode="tan">Első egyeztetés</a>
+  </nav>
+  <div class="hbtns">
+    <a href="tel:+3615550618" aria-label="Hívás: 06 1 555 0618"><svg><use href="#i-phone"/></svg></a>
+    <button id="burger" aria-label="Menü" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  </div>
+</div></header>
+
+<main>
+<section id="nyito">
+  <div class="wrap">
+    <div class="hero-g">
+      <div class="hero-t">
+        <div class="kicker">Könyvelőiroda Nyárligeten, 2004 óta</div>
+        <h1>Könyvelés, bérszámfejtés és adótanácsadás vállalkozásoknak</h1>
+        <p class="lead">Egyéni vállalkozók, Bt.-k, Kft.-k és magánszemélyek könyvelése, bérszámfejtése és adóbevallása. Az iratokat az irodában vagy online is átvesszük. A díjat előre megadjuk, a határidőkről e-mailben értesítjük az ügyfeleinket.</p>
+        <div class="hero-cta">
+          <a class="btn btn-p" href="#kapcsolat" data-mode="tan">Első egyeztetés<svg><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-o" href="#dijak">Díjkalkulátor</a>
+        </div>
+        <div class="hero-facts">
+          <div><b>2004 óta</b>működik az iroda</div>
+          <div><b>38 000 Ft-tól</b>havi könyvelés cégeknek</div>
+          <div><b>30 perc</b>díjmentes első egyeztetés</div>
+        </div>
+      </div>
+      <div class="hero-v">
+        <div class="ace" aria-label="Treff ász kártya a négy szolgáltatással">
+          <div class="ix a">A<svg class="s-b"><use href="#club"/></svg></div>
+          <div class="ix b">A<svg class="s-b"><use href="#club"/></svg></div>
+          <div class="ace-c">
+            <svg class="big"><use href="#club"/></svg>
+            <b>Treffkert</b>
+            <small>Könyvelőiroda · Nyárliget</small>
+            <ul>
+              <li><a href="#sz1"><svg class="s-b"><use href="#club"/></svg>Teljes körű könyvelés</a></li>
+              <li><a href="#sz2"><svg class="s-r"><use href="#heart"/></svg>Bérszámfejtés, TB-ügyintézés</a></li>
+              <li><a href="#sz3"><svg class="s-b"><use href="#spade"/></svg>Adótanácsadás</a></li>
+              <li><a href="#sz4"><svg class="s-r"><use href="#diamond"/></svg>Éves szja-bevallás</a></li>
+            </ul>
+          </div>
+        </div>
+        <a class="ticket" href="#hataridok">
+          <span class="k">Következő adóhatáridő</span>
+          <span class="d"><b id="tkDay">–</b><span><strong id="tkMon"></strong><span id="tkTxt"></span></span></span>
+          <span class="more">Az összes határidő →</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="szolgaltatasok" class="sec">
+  <div class="wrap">
+    <div class="sh">
+      <div><h2>Szolgáltatások</h2></div>
+      <p>Egyéni és társas vállalkozások könyvelését és bérszámfejtését vállaljuk, az indulástól a megszűnésig. A bizonylatok átadásának módját és határidejét a szerződésben rögzítjük.</p>
+    </div>
+    <div class="svc">
+      <article class="sc" id="sz1"><svg class="su s-b"><use href="#club"/></svg><span class="n">01</span><h3>Teljes körű könyvelés</h3><p>Bevallások és adatszolgáltatások, negyedéves kimutatással a vállalkozás helyzetéről.</p><ul><li>Bevallások, adatszolgáltatások</li><li>Negyedéves vezetői kimutatás</li><li>Képviselet adóellenőrzésen</li><li>Hitel- és pályázati iratok</li></ul><a href="#kapcsolat" data-mode="aj">Ajánlatkérés →</a></article>
+      <article class="sc" id="sz2"><svg class="su s-r"><use href="#heart"/></svg><span class="n">02</span><h3>Bérszámfejtés és TB-ügyintézés</h3><p>Havi bérszámfejtés, be- és kijelentések, igazolások, kis és nagy létszámnál is.</p><ul><li>Be- és kiléptetés, bejelentések</li><li>Munkaszerződés-minták</li><li>Munkaügyi nyilvántartás</li><li>Igazolások kiadása</li></ul><a href="#kapcsolat" data-mode="aj">Ajánlatkérés →</a></article>
+      <article class="sc" id="sz3"><svg class="su s-b"><use href="#spade"/></svg><span class="n">03</span><h3>Adótanácsadás</h3><p>Működő vállalkozásoknak és induló vállalkozóknak, előzetes bejelentkezéssel.</p><ul><li>Adózási forma választása</li><li>Vállalkozásindítás lépései</li><li>Átalakulás, megszüntetés</li><li>Első 30 perc díjmentes</li></ul><a href="#kapcsolat" data-mode="tan">Bejelentkezés →</a></article>
+      <article class="sc" id="sz4"><svg class="su s-r"><use href="#diamond"/></svg><span class="n">04</span><h3>Éves szja-bevallás</h3><p>Magánszemélyeknek, ha a NAV-tervezet nem elég: bérbeadás, ingatlaneladás, külföldi jövedelem.</p><ul><li>Bevallás magánszemélyeknek</li><li>Önellenőrzés, javítás</li><li>7 000 Ft-tól</li><li>Április végéig érdemes jelezni</li></ul><a href="#kapcsolat" data-mode="kerd">Érdeklődés →</a></article>
+    </div>
+    <div class="spec"><b>Webáruházak, online értékesítők</b><span>Platformdíjak, utánvétes elszámolások és az uniós vevők ÁFA-ja (OSS-bevallás). Ezt a területet külön kollégánk viszi.</span></div>
+  </div>
+</section>
+
+<section id="dijak" class="sec">
+  <div class="wrap">
+    <div class="sh" style="margin-bottom:40px">
+      <div><div class="kicker">Díjkalkulátor</div><h2>Díjak</h2></div>
+      <p>Tájékoztató havi alapdíjak, nettóban. A pontos díjat a bizonylatok száma és a vállalkozás sajátosságai alapján, egy rövid egyeztetés után adjuk meg.</p>
+    </div>
+    <div class="calc-g">
+      <div>
+        <div class="q"><span class="ql">Vállalkozási forma</span>
+          <div class="opts" role="radiogroup" aria-label="Vállalkozási forma">
+            <div class="fo"><input type="radio" name="forma" id="f1" value="ceg" checked><label for="f1"><b>Kft., Bt., Kkt.</b><span>Társas vállalkozás</span></label></div>
+            <div class="fo"><input type="radio" name="forma" id="f2" value="szja"><label for="f2"><b>Egyéni vállalkozó</b><span>Szja vagy átalányadó</span></label></div>
+            <div class="fo"><input type="radio" name="forma" id="f3" value="kata"><label for="f3"><b>Egyéni vállalkozó</b><span>KATA</span></label></div>
+            <div class="fo"><input type="radio" name="forma" id="f4" value="mag"><label for="f4"><b>Magánszemély</b><span>Csak éves szja-bevallás</span></label></div>
+          </div>
+        </div>
+        <div class="q" id="qBiz"><span class="ql">Bizonylatok száma havonta <small>számlák, bankszámla-tételek</small></span>
+          <div class="opts three" role="radiogroup" aria-label="Bizonylatok száma">
+            <div class="fo"><input type="radio" name="biz" id="b1" value="0" checked><label for="b1"><b>50 alatt</b><span>alapdíj</span></label></div>
+            <div class="fo"><input type="radio" name="biz" id="b2" value="1"><label for="b2"><b>50–150</b><span id="b2s">+9 000 Ft/hó</span></label></div>
+            <div class="fo"><input type="radio" name="biz" id="b3" value="2"><label for="b3"><b>150 felett</b><span>egyedi ajánlat</span></label></div>
+          </div>
+        </div>
+        <div class="q" id="qAfa"><span class="ql">ÁFA</span>
+          <div class="tg" id="tgAfa"><span>ÁFA-s a vállalkozás<small id="afaHint">Egyéni vállalkozásnál +6 000 Ft/hó</small></span><input type="checkbox" class="sw" id="afa" aria-label="ÁFA-s a vállalkozás"></div>
+        </div>
+        <div class="q" id="qBer"><span class="ql">Bérszámfejtés <small>hány főnek</small></span>
+          <div class="qrow"><div class="step"><button type="button" id="mn" aria-label="Eggyel kevesebb fő">−</button><output id="fo" aria-live="polite">0</output><button type="button" id="pl" aria-label="Eggyel több fő">+</button></div><p>3 900 Ft/fő/hó-tól. A belépők és kilépők ügyintézése benne van.</p></div>
+        </div>
+        <div class="q"><span class="ql">Adótanácsadás</span>
+          <div class="tg"><span>Kérek egy egyeztetést<small>Az első 30 perc díjmentes, utána 12 000 Ft/óra</small></span><input type="checkbox" class="sw" id="tan" aria-label="Adótanácsadás"></div>
+        </div>
+      </div>
+      <div class="slip" aria-live="polite">
+        <div class="hd"><b>Treffkert</b><span>Tájékoztató<br>díjkalkuláció</span></div>
+        <div id="rows"></div>
+        <div class="tot"><div class="l" id="totL">Havonta, nettó</div><div class="v"><span id="tot">38 000</span><small id="totU">Ft-tól</small></div><div class="g" id="totG"></div></div>
+        <p class="fine" id="fine"></p>
+        <a class="btn btn-p" href="#kapcsolat" id="toForm">Ajánlatkérés ezekkel az adatokkal<svg><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+    <div class="plist">
+      <div><h4>Könyvelés</h4><dl><dt>Társas vállalkozás</dt><dd>38 000 Ft/hó-tól</dd><dt>Egyéni vállalkozó, szja, átalányadó</dt><dd>14 000 Ft/hó-tól</dd><dt>Egyéni vállalkozó, KATA</dt><dd>11 000 Ft/hó-tól</dd><dt>ÁFA-s egyéni vállalkozás</dt><dd>+6 000 Ft/hó</dd></dl></div>
+      <div><h4>Bér és tanácsadás</h4><dl><dt>Bérszámfejtés</dt><dd>3 900 Ft/fő/hó-tól</dd><dt>Adótanácsadás</dt><dd>12 000 Ft/óra</dd><dt>Első egyeztetés, 30 perc</dt><dd>díjmentes</dd></dl></div>
+      <div><h4>Egyéb</h4><dl><dt>Éves szja-bevallás</dt><dd>7 000 Ft-tól</dd><dt>Visszamenőleges könyvelés</dt><dd>egyedi</dd><dt>Önellenőrzés</dt><dd>egyedi</dd></dl><p>Az árak tájékoztató jellegű nettó árak, az ÁFA-t nem tartalmazzák.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="menet" class="sec">
+  <div class="wrap">
+    <div class="kicker">Könyvelőváltás</div><h2>Az együttműködés menete</h2>
+    <ol class="steps">
+      <li class="st"><b>1</b><p>Egy adatlapon felmérjük a vállalkozás adatait és a havi bizonylatszámot.</p></li>
+      <li class="st"><b>2</b><p>Az adatlap alapján írásos díjajánlatot küldünk.</p></li>
+      <li class="st"><b>3</b><p>Kérésre átnézzük a korábbi könyvelést.</p><em>Könyvelőváltásnál</em></li>
+      <li class="st"><b>4</b><p>Ha a korábbi időszakban hibát találunk, javaslatot teszünk a javítására.</p></li>
+      <li class="st"><b>5</b><p>Havi rendszerességgel könyvelünk, a bizonylatok átadásának határideje a szerződésben szerepel.</p><em>Szerződésben rögzítve</em></li>
+    </ol>
+  </div>
+</section>
+
+<section id="hataridok" class="sec dark">
+  <div class="wrap">
+    <div class="dl-g">
+      <div>
+        <div class="kicker">Adónaptár</div>
+        <h2>Következő határidők</h2>
+        <p class="lead">A lista a mai naptól mutatja a gyakori adóhatáridőket. Ha egy határidő hétvégére vagy munkaszüneti napra esik, a következő munkanapot mutatjuk.</p>
+        <div class="chips" id="chips">
+          <button class="chip" data-t="all" aria-pressed="true">Összes</button>
+          <button class="chip" data-t="ceg" aria-pressed="false">Kft., Bt.</button>
+          <button class="chip" data-t="ev" aria-pressed="false">Egyéni vállalkozó</button>
+          <button class="chip" data-t="kata" aria-pressed="false">KATA</button>
+          <button class="chip" data-t="afa" aria-pressed="false">ÁFA-s</button>
+          <button class="chip" data-t="mk" aria-pressed="false">Munkáltató</button>
+        </div>
+        <p class="dl-note">Példák a leggyakoribb határidőkre, nem teljes lista. Az egyes vállalkozásokra vonatkozó kötelezettségeket a könyvelő jelzi.</p>
+      </div>
+      <div>
+        <ul class="dlist" id="dlist"></ul>
+        <button class="dl-more" id="dlMore" type="button">További határidők</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="iroda" class="sec">
+  <div class="wrap">
+    <div class="ab-g">
+      <div class="ab-t">
+        <h2>Az iroda</h2>
+        <p>Az iroda 2004 óta működik Nyárligeten, ma hat munkatárssal. Két mérlegképes könyvelő, egy adótanácsadó, két bérszámfejtő és egy irodavezető dolgozik itt.</p>
+        <p>A könyvelt vállalkozásokkal szerződést kötünk, amely rögzíti a bizonylatok átadásának határidejét. Így a bevallásokat határidőben benyújtjuk, és a fizetendő adókról a határidő előtt e-mailben értesítünk.</p>
+        <div class="facts">
+          <div><b>Egyéni és társas vállalkozások</b><span>Bt., Kkt., Kft., indulástól a megszűnésig</span></div>
+          <div><b>Irodában vagy online</b><span>bizonylatfeltöltés felhőtárhelyre</span></div>
+          <div><b>Webáruházak</b><span>OSS-bevallás, platformdíjak</span></div>
+          <div><b>Magánszemélyek</b><span>éves szja-bevallás, önellenőrzés</span></div>
+        </div>
+      </div>
+      <div class="ledger" aria-label="Nyitvatartás">
+        <h3>Nyitvatartás</h3>
+        <table><thead><tr><th>Nap</th><th style="text-align:right">Idő</th></tr></thead><tbody id="hours"></tbody></table>
+        <p class="now" id="nowTxt"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="kapcsolat" class="sec">
+  <div class="wrap">
+    <div style="margin-bottom:36px"><h2>Kapcsolat</h2><p class="lead">Írjon az űrlapon vagy e-mailben, és egy munkanapon belül válaszolunk. Az első, 30 perces egyeztetés díjmentes.</p></div>
+    <div class="ct-g">
+      <div class="info">
+        <h3>Treffkert Könyvelőiroda</h3>
+        <p class="sub">Ha nem tudjuk felvenni a telefont, visszahívjuk.</p>
+        <a class="ln" href="tel:+3615550618"><strong>06 1 555 0618</strong><small>Telefon</small></a>
+        <a class="ln" href="mailto:iroda@treffkert.hu"><strong>iroda@treffkert.hu</strong><small>E-mail</small></a>
+        <div class="ln"><strong>Nyárliget, Diófa sor 14.</strong><small>Az udvari bejárat mellett parkoló</small></div>
+      </div>
+      <div class="fm" id="fm">
+        <form id="form" novalidate>
+          <div class="seg" role="group" aria-label="Az üzenet típusa">
+            <button type="button" data-m="aj" aria-pressed="true">Ajánlatkérés</button>
+            <button type="button" data-m="tan" aria-pressed="false">Első egyeztetés</button>
+            <button type="button" data-m="kerd" aria-pressed="false">Kérdés</button>
+          </div>
+          <div class="fg">
+            <div class="fl"><label for="nev">Név *</label><input id="nev" autocomplete="name" required></div>
+            <div class="fl"><label for="em">E-mail-cím *</label><input id="em" type="email" autocomplete="email" required></div>
+            <div class="fl"><label for="tel">Telefonszám</label><input id="tel" type="tel" autocomplete="tel"></div>
+            <div class="fl cg"><label for="cn">Cégnév <small>(ha van)</small></label><input id="cn" autocomplete="organization"></div>
+            <div class="fl cg"><label for="vf">Vállalkozási forma</label><select id="vf"><option value="">Válasszon</option><option>Kft., Bt., Kkt.</option><option>Egyéni vállalkozó, szja vagy átalányadó</option><option>Egyéni vállalkozó, KATA</option><option>Induló vállalkozás</option><option>Magánszemély</option></select></div>
+            <div class="fl cg"><label for="ln">Bérszámfejtés, fő</label><input id="ln" type="number" min="0" inputmode="numeric"></div>
+            <div class="fl w"><label for="ms" id="msL">Üzenet *</label><textarea id="ms" required></textarea></div>
+          </div>
+          <label class="ck"><input type="checkbox" required id="gd"><span>Hozzájárulok, hogy a megadott adataimmal felvegyék velem a kapcsolatot. Az adatkezelési tájékoztatót elolvastam.</span></label>
+          <button class="btn btn-p" type="submit">Küldés<svg><use href="#i-arrow"/></svg></button>
+        </form>
+        <div class="ok" role="status"><div class="stamp">ÁTVÉVE</div><h3>Köszönjük, megkaptuk az üzenetét.</h3><p>Egy munkanapon belül válaszolunk. Ez egy demóoldal, az üzenet nem került elküldésre.</p><button class="btn btn-o" type="button" id="again">Új üzenet</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft-g">
+      <div><a class="logo" href="#nyito"><svg style="fill:#fff"><use href="#club"/></svg><span><b>Treffkert</b><small>Könyvelőiroda · Nyárliget</small></span></a><p>Könyvelés, bérszámfejtés, adótanácsadás és éves szja-bevallás egyéni és társas vállalkozásoknak.</p></div>
+      <div><h4>Elérhetőség</h4><ul><li>Nyárliget, Diófa sor 14.</li><li><a href="tel:+3615550618">06 1 555 0618</a></li><li><a href="mailto:iroda@treffkert.hu">iroda@treffkert.hu</a></li></ul></div>
+      <div><h4>Oldalak</h4><ul><li><a href="#szolgaltatasok">Szolgáltatások</a></li><li><a href="#dijak">Díjak</a></li><li><a href="#hataridok">Határidők</a></li><li><a href="#iroda">Az iroda</a></li><li><a href="#kapcsolat">Kapcsolat</a></li></ul></div>
+    </div>
+    <div class="ft-b">© <span id="yr"></span> Treffkert Könyvelőiroda · kitalált cég, ProjectEdge demó</div>
+  </div>
+</footer>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const ft=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+$('#yr').textContent=new Date().getFullYear();
+
+/* menü */
+const bg=$('#burger'),nav=$('#nav');
+bg.addEventListener('click',()=>{const o=nav.classList.toggle('open');bg.setAttribute('aria-expanded',o)});
+nav.addEventListener('click',e=>{if(e.target.closest('a')){nav.classList.remove('open');bg.setAttribute('aria-expanded','false')}});
+
+/* díjkalkulátor */
+const P={ceg:38000,szja:14000,kata:11000};
+const BIZ={ceg:9000,szja:5000,kata:5000};
+const NAME={ceg:'Könyvelés, társas vállalkozás',szja:'Könyvelés, e. v. (szja, átalány)',kata:'Könyvelés, e. v. (KATA)'};
+let fo=0;
+function calc(){
+  const f=$('input[name=forma]:checked').value,biz=+$('input[name=biz]:checked').value,afa=$('#afa').checked,tan=$('#tan').checked;
+  const ev=f==='szja'||f==='kata';
+  $('#tgAfa').classList.toggle('off',!ev);$('#afa').disabled=!ev;
+  $('#afaHint').textContent=f==='ceg'?'Társas vállalkozásnál az alapdíj tartalmazza':f==='mag'?'Magánszemélynél nem értelmezhető':'Egyéni vállalkozásnál +6 000 Ft/hó';
+  $('#qBer').style.display=f==='mag'?'none':'';
+  $('#qBiz').style.display=f==='mag'?'none':'';
+  if(f!=='mag')$('#b2s').textContent='+'+ft(BIZ[f])+' Ft/hó';
+  const rows=[];let t=0,egyedi=false;
+  if(f==='mag'){rows.push(['Éves szja-bevallás','7 000 Ft']);t=7000}
+  else{
+    rows.push([NAME[f],ft(P[f])+' Ft']);t=P[f];
+    if(biz===1){rows.push(['50–150 bizonylat havonta','+'+ft(BIZ[f])+' Ft']);t+=BIZ[f]}
+    if(biz===2){rows.push(['150 feletti bizonylatszám','egyedi']);egyedi=true}
+    if(ev&&afa){rows.push(['ÁFA-s egyéni vállalkozás','+6 000 Ft']);t+=6000}
+    if(fo>0){rows.push([`Bérszámfejtés, ${fo} fő × 3 900`,'+'+ft(fo*3900)+' Ft']);t+=fo*3900}
+  }
+  if(tan)rows.push(['Adótanácsadás, első 30 perc','0 Ft']);
+  $('#rows').innerHTML=rows.map(r=>`<div class="row"><span>${r[0]}</span><b>${r[1]}</b></div>`).join('');
+  $('#tot').textContent=ft(t);
+  $('#totU').textContent=egyedi?'Ft + egyedi':'Ft-tól';
+  $('#totL').textContent=f==='mag'?'Bevallásonként, nettó':'Havonta, nettó';
+  $('#totG').textContent=`bruttó ${ft(t*1.27)} Ft-tól (27% ÁFA)`;
+  $('#fine').textContent=f==='mag'?'Önellenőrzés és több évre visszamenő bevallás egyedi díjjal.':egyedi?'150 bizonylat felett a díjat az első havi anyag alapján adjuk meg.':'A pontos díjat egy rövid egyeztetés után, írásban adjuk meg.';
+  return {f,biz,afa,tan,t,egyedi};
+}
+$$('input[name=forma],input[name=biz],#afa,#tan').forEach(i=>i.addEventListener('change',calc));
+$('#mn').onclick=()=>{fo=Math.max(0,fo-1);$('#fo').textContent=fo;calc()};
+$('#pl').onclick=()=>{fo=Math.min(99,fo+1);$('#fo').textContent=fo;calc()};
+calc();
+
+/* űrlap */
+const MSG={aj:'Üzenet *',tan:'Téma és alkalmas időpont *',kerd:'Kérdés *'};
+function mode(m){
+  $$('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));
+  $('#msL').textContent=MSG[m];
+  $$('.cg').forEach(el=>el.style.display=m==='kerd'?'none':'');
+}
+$$('.seg button').forEach(b=>b.onclick=()=>mode(b.dataset.m));
+$$('[data-mode]').forEach(a=>a.addEventListener('click',()=>mode(a.dataset.mode)));
+const BIZT=['50 alatti','50–150','150 feletti'];
+$('#toForm').addEventListener('click',()=>{
+  const r=calc();mode(r.tan?'tan':'aj');
+  const vf={ceg:'Kft., Bt., Kkt.',szja:'Egyéni vállalkozó, szja vagy átalányadó',kata:'Egyéni vállalkozó, KATA',mag:'Magánszemély'}[r.f];
+  $('#vf').value=vf;$('#ln').value=r.f==='mag'?'':fo;
+  const ev=r.f==='szja'||r.f==='kata';
+  $('#ms').value=r.f==='mag'
+    ?`Éves szja-bevallást kérnék. Tájékoztató díj a kalkulátor szerint: ${ft(r.t)} Ft-tól (nettó).`
+    :`A díjkalkulátor alapján kérek ajánlatot: ${vf}${ev&&r.afa?', ÁFA-s':''}, havonta ${BIZT[r.biz]} bizonylat, ${fo} fő bérszámfejtése. Tájékoztató díj: ${ft(r.t)} Ft-tól (nettó)${r.egyedi?', a bizonylatszám miatt egyedi ajánlattal':''}.`;
+});
+$('#form').addEventListener('submit',e=>{
+  e.preventDefault();
+  let bad=null;
+  ['#nev','#em','#ms'].forEach(s=>{const el=$(s),v=el.value.trim(),ok=s==='#em'?/^\S+@\S+\.\S+$/.test(v):v.length>1;el.classList.toggle('err',!ok);if(!ok&&!bad)bad=el});
+  if(!$('#gd').checked&&!bad)bad=$('#gd');
+  if(bad){bad.focus();return}
+  $('#fm').classList.add('sent');
+});
+$('#again').onclick=()=>{$('#form').reset();mode('aj');$('#fm').classList.remove('sent')};
+
+/* munkaszüneti napok: fix ünnepek + húsvéthoz kötött napok, évre számolva */
+const pad=n=>String(n).padStart(2,'0');
+const key=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+function easter(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;return new Date(y,mo-1,da)}
+const HOL=new Set();
+const now0=new Date();now0.setHours(0,0,0,0);
+for(let y=now0.getFullYear()-1;y<=now0.getFullYear()+2;y++){
+  ['01-01','03-15','05-01','08-20','10-23','11-01','12-24','12-25','12-26'].forEach(md=>HOL.add(y+'-'+md));
+  const e=easter(y);[-2,1,50].forEach(o=>{const d=new Date(e);d.setDate(d.getDate()+o);HOL.add(key(d))});
+}
+const isOff=d=>d.getDay()===0||d.getDay()===6||HOL.has(key(d));
+const shift=d=>{const o=new Date(d);while(isOff(o))o.setDate(o.getDate()+1);return o};
+
+/* példa-határidők */
+const RULES=[
+  {m:'all',d:12,t:'Havi járulékbevallás (08-as) és a járulékok, szja-előleg befizetése',s:'járulékbevallás',w:'Munkáltatók, egyéni vállalkozók',g:['mk','ev','ceg']},
+  {m:'all',d:12,t:'KATA tételes adó befizetése',s:'KATA',w:'KATA-s egyéni vállalkozók',g:['kata','ev']},
+  {m:'all',d:20,t:'Havi ÁFA-bevallás és befizetés',s:'havi ÁFA',w:'Havi ÁFA-bevallók',g:['afa','ceg','ev']},
+  {m:[1,4,7,10],d:20,t:'Negyedéves ÁFA-bevallás és befizetés',s:'negyedéves ÁFA',w:'Negyedéves ÁFA-bevallók',g:['afa','ceg','ev']},
+  {m:[1,4,7,10],d:12,t:'Negyedéves szja-előleg befizetése',s:'szja-előleg',w:'Egyéni vállalkozók (szja, átalányadó)',g:['ev']},
+  {m:[1,4,7,10],d:20,t:'KIVA-előleg befizetése',s:'KIVA-előleg',w:'KIVA-t választó cégek',g:['ceg']},
+  {m:[3,9],d:15,t:'Helyi iparűzési adó előleg',s:'iparűzésiadó-előleg',w:'Cégek és egyéni vállalkozók',g:['ceg','ev']},
+  {m:[5],d:20,t:'Éves szja-bevallás',s:'éves szja-bevallás',w:'Egyéni vállalkozók és magánszemélyek',g:['ev']},
+  {m:[5],d:31,t:'Társasági adó bevallás, beszámoló letétbe helyezése',s:'társasági adó, beszámoló',w:'Társas vállalkozások',g:['ceg']},
+  {m:[5],d:31,t:'Éves iparűzési adó bevallás',s:'éves iparűzési adó',w:'Cégek és egyéni vállalkozók',g:['ceg','ev']},
+  {m:[12],d:20,t:'Adóelőleg-kiegészítés (feltöltési kötelezettség)',s:'adóelőleg-kiegészítés',w:'Nagyobb árbevételű cégek',g:['ceg']}
+];
+const MON=['január','február','március','április','május','június','július','augusztus','szeptember','október','november','december'];
+const DAY=['vasárnap','hétfő','kedd','szerda','csütörtök','péntek','szombat'];
+const DS=['V','H','K','Sze','Cs','P','Szo'];
+const MS=['jan.','febr.','márc.','ápr.','máj.','jún.','júl.','aug.','szept.','okt.','nov.','dec.'];
+function occ(){
+  const out=[];
+  for(let k=0;k<14;k++){
+    const y=now0.getFullYear()+Math.floor((now0.getMonth()+k)/12),m=(now0.getMonth()+k)%12;
+    RULES.forEach(r=>{if(r.m!=='all'&&!r.m.includes(m+1))return;const base=new Date(y,m,r.d);const d=shift(base);if(d>=now0)out.push({...r,d,moved:+d!==+base,base})});
+  }
+  return out.sort((a,b)=>a.d-b.d);
+}
+const ALL=occ();
+let tag='all',lim=5;
+function renderDL(){
+  const groups=[];
+  ALL.filter(o=>tag==='all'||o.g.includes(tag)).forEach(o=>{const g=groups[groups.length-1];if(g&&+g.d===+o.d)g.items.push(o);else groups.push({d:o.d,items:[o]})});
+  $('#dlist').innerHTML=groups.slice(0,lim).map(g=>{
+    const days=Math.round((g.d-now0)/864e5);
+    const inTxt=days===0?'ma':days===1?'holnap':`${days} nap múlva`;
+    const mv=g.items.find(o=>o.moved);
+    const why=mv?`<span class="mv">${MON[mv.base.getMonth()]} ${mv.base.getDate()}. ${[0,6].includes(mv.base.getDay())?'hétvégére esik':'munkaszüneti nap'}, ezért a következő munkanap</span>`:'';
+    return `<li class="${days<=7?'soon':''}"><div class="dt"><b>${g.d.getDate()}</b><span>${MS[g.d.getMonth()]} · ${DS[g.d.getDay()]}</span></div><div class="tx">${g.items.map(o=>`<strong>${o.t}</strong><small>${o.w}</small>`).join('')}${why}</div><span class="cd">${inTxt}</span></li>`;
+  }).join('')||'<li><span class="empty">Nincs határidő a következő hónapokban.</span></li>';
+  $('#dlMore').style.display=groups.length>lim?'':'none';
+}
+$$('#chips .chip').forEach(c=>c.onclick=()=>{$$('#chips .chip').forEach(x=>x.setAttribute('aria-pressed',x===c));tag=c.dataset.t;lim=5;renderDL()});
+$('#dlMore').onclick=()=>{lim+=5;renderDL()};
+renderDL();
+if(ALL.length){
+  const d0=ALL[0].d,same=ALL.filter(o=>+o.d===+d0);
+  $('#tkDay').textContent=d0.getDate();
+  $('#tkMon').textContent=`${MON[d0.getMonth()]}, ${DAY[d0.getDay()]}`;
+  const sj=same.map(o=>o.s).join(', ');$('#tkTxt').textContent=same.length>1?sj.charAt(0).toUpperCase()+sj.slice(1):same[0].t;
+}
+
+/* nyitvatartás, a mai nap kiemelve */
+const H=[null,[8,0,16,30],[8,0,16,30],[8,0,16,30],[8,0,16,30],[8,0,14,0],null];
+const ORDER=[1,2,3,4,5,6,0];
+const today=new Date(),td=today.getDay();
+const hm=(h,m)=>h+':'+pad(m);
+$('#hours').innerHTML=ORDER.map(i=>`<tr class="${i===td?'today':''}"><td>${DAY[i].charAt(0).toUpperCase()+DAY[i].slice(1)}${i===td?' (ma)':''}</td><td>${H[i]?hm(H[i][0],H[i][1])+'–'+hm(H[i][2],H[i][3]):'zárva'}</td></tr>`).join('');
+const mins=today.getHours()*60+today.getMinutes(),h=H[td],holi=HOL.has(key(today));
+let txt;
+if(h&&!holi&&mins>=h[0]*60+h[1]&&mins<h[2]*60+h[3])txt=`Most <b>nyitva</b>, ${hm(h[2],h[3])}-ig.`;
+else{let d=new Date(today);d.setHours(0,0,0,0);if(h&&!holi&&mins<h[0]*60+h[1]){txt=`Ma ${hm(h[0],h[1])}-kor nyitunk.`}else{do{d.setDate(d.getDate()+1)}while(!H[d.getDay()]||HOL.has(key(d)));const n=H[d.getDay()];txt=`Most zárva. Legközelebb ${DAY[d.getDay()]} ${hm(n[0],n[1])}-kor nyitunk.`}}
+$('#nowTxt').innerHTML=txt+' Munkaszüneti napokon zárva.';
+$('#topOpen').innerHTML=txt.replace(/<\/?b>/g,'');
+})();
+</script>
+</body>
+</html>
