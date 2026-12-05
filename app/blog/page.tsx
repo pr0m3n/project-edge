@@ -35,11 +35,10 @@ export default function BlogIndexPage() {
 
       <section className="page-hero compact">
         <p className="micro-label dark">Blog</p>
-        <h1>Amit érdemes tudni, mielőtt weboldalt csináltat.</h1>
+        <h1>Blog</h1>
         <p>
-          Nem szakmai szócséplés, hanem az a néhány dolog, ami tényleg számít: miért nem hoz
-          megkeresést egy szép oldal, mennyibe kerül mindez valójában, és mit jelentenek azok a
-          technikai szavak, amelyekkel minden ajánlatban találkozik.
+          Cikkek a weboldal-készítés áráról, a domainről, a tárhelyről és arról, miért nem hoz
+          megkeresést egy oldal.
         </p>
       </section>
 
@@ -48,7 +47,7 @@ export default function BlogIndexPage() {
       </section>
 
       <section className="cta-band">
-        <h2>Inkább megnézetné valakivel a saját oldalát?</h2>
+        <h2>Ingyenes elemzés a meglévő oldaláról</h2>
         <TransitionLink className="button primary" href="/ingyenes-weboldal-audit">
           Kérek egy ingyenes elemzést
         </TransitionLink>

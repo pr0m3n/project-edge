@@ -629,16 +629,16 @@ export function PosterHero() {
             eredmény-központú, nem kell kulcsszót beletuszkolni. */}
         <p className={styles.eyebrow}>Bemutatkozó és céges weboldal készítés</p>
         <h1 id="hero-title" className={styles.title}>
-          Van egy ötlete.
+          Céges weboldalak.
         </h1>
         <div className={`${styles.visual}${handReady ? ` ${styles.ready}` : ""}`}>
           <Hand onReady={setHandReady} />
         </div>
-        <p className={styles.script}>Adjunk neki helyet.</p>
+        <p className={styles.script}>Egyszeri áron, két részletben.</p>
         <span className={styles.sideNote}>
-          Egyedi weboldalak.
+          Tervezés, szöveg,
           <br />
-          Személyesen, végig.
+          fejlesztés.
         </span>
       </section>
       <footer className={styles.bottom}>
@@ -646,9 +646,9 @@ export function PosterHero() {
             és kinek. Ez a sor mondja ki konkrétan — a H1 ettől maradhat
             eredmény-központú. */}
         <p className={styles.offer}>
-          <strong>Egyedi céges weboldal, amely az Öné lesz.</strong>
+          <strong>Egyedi céges weboldal, a forráskóddal együtt átadva.</strong>
           <br />
-          <span>Egyszeri ár, két részletben. Végig egy emberrel egyeztet.</span>
+          <span>A felét a szerződéskor, a felét a jóváhagyás után fizeti.</span>
           <br />
           {/* A fő ajánlat (ingyenes látványterv) az első képernyőn is látsszon:
               korábban csak két görgetésnyire lent derült ki, hogy van ilyen. */}

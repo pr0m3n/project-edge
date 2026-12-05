@@ -126,7 +126,7 @@ export default function ServicesPage() {
       <section className="page-hero compact hero-with-tower">
         <div>
           <p className="micro-label dark">Szolgáltatások</p>
-          <h1>Annyit építek, amennyi kell.</h1>
+          <h1>Szolgáltatások és árak</h1>
           <p>
             Egyszeri díjért, két részletben fizetve. A kész oldalt a forráskóddal és minden
             hozzáféréssel együtt átadom, onnantól az Öné.
@@ -150,11 +150,10 @@ export default function ServicesPage() {
 
       <section className="solutions-section">
         <div className="solutions-head">
-          <p className="micro-label dark">Megoldás minden helyzetre</p>
-          <h2>Megnézem, hol tart, és pontosan azt ajánlom, ami kell.</h2>
+          <p className="micro-label dark">Melyik illik Önhöz</p>
+          <h2>Kiindulási helyzetek</h2>
           <p>
-            Nem beszélem rá egy összetett rendszerre, ha egy jól felépített bemutatkozó oldal is elég.
-            Válassza ki, hol tart most, és csak az Önre vonatkozó részt olvassa el.
+            Válassza ki, hol tart most.
           </p>
         </div>
 
@@ -171,10 +170,9 @@ export default function ServicesPage() {
       <section className="bring-section">
         <div className="bring-head">
           <p className="micro-label dark">Mire lesz szükség</p>
-          <h2>Ezeket kérdezem meg induláskor.</h2>
+          <h2>Amire induláskor szükség lesz</h2>
           <p>
-            A szerződés után ezekre kérdezek rá, de nyugodtan kérjen ajánlatot akkor is, ha még nincs
-            meg minden. Ami hiányzik, később pótolható, és sok mindenben segítek.
+            A szerződés után ezeket kérem el. Ami még nincs meg, később is pótolható.
           </p>
         </div>
         {/* Nyíló lista, nem kártyarács. Tíz tétel van, és a Logó szövege

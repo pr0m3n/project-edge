@@ -54,10 +54,9 @@ export default function ProcessPage() {
       <SiteNav />
       <section className="page-hero compact inverse">
         <p className="micro-label">Folyamat</p>
-        <h1>Így megy a közös munka, lépésről lépésre.</h1>
+        <h1>A munka menete</h1>
         <p className="process-intro">
-          Nem a látvánnyal kezdünk. Előbb megértem, mivel foglalkoznak és kiknek, utána jön a
-          design és a kód.
+          Az ajánlatkéréstől az átadásig, és hogy mikor mennyit fizet.
         </p>
       </section>
       <section className="proc-list">
@@ -67,11 +66,11 @@ export default function ProcessPage() {
       {/* Interaktív Két Útvonal Színpad Művészi WebGL Shaderrel és Élő Szimulációval */}
       <InteractiveFlowStage />
       <section className="delivery-times" aria-labelledby="delivery-times-title">
-        <div><p className="micro-label">Várható elkészítés</p><h2 id="delivery-times-title">Gyors, de nem kapkodós.</h2><p>Az idő a szerződéstől és a szükséges anyagok beérkezésétől számít. Nagyobb munkánál az ajánlatban pontos ütemtervet adok.</p></div>
+        <div><p className="micro-label">Várható elkészítés</p><h2 id="delivery-times-title">Átfutási idők</h2><p>Az idő a szerződéstől és a szükséges anyagok beérkezésétől számít. Nagyobb munkánál az ajánlatban pontos ütemtervet adok.</p></div>
         <dl><div><dt>Bemutatkozó oldal</dt><dd>2–4 munkanap</dd></div><div><dt>Céges weboldal</dt><dd>1–3 hét</dd></div><div><dt>Katalógus, egyedi</dt><dd>ütemterv szerint</dd></div></dl>
       </section>
       <section className="cta-band dark">
-        <h2>Írjon pár sort, és 24 órán belül megkapja a látványtervet és az árajánlatot.</h2>
+        <h2>Látványterv és árajánlat 24 órán belül</h2>
         <TransitionLink className="button primary" href="/#projektbrief">
           Ingyenes látványterv és ajánlat
         </TransitionLink>

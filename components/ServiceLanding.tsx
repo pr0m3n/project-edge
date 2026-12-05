@@ -48,12 +48,12 @@ export function ServiceLanding({ content }: { content: ServiceLandingContent }) 
       <WorkDeck />
 
       <section className="landing-outcomes">
-        <header><p className="micro-label dark">Nem csak látvány</p><h2>Mit kap a végén?</h2></header>
+        <header><p className="micro-label dark">Tartalom</p><h2>Mit tartalmaz</h2></header>
         <div>{content.outcomes.map((item, index) => <article key={item.title}><span>0{index + 1}</span><h3>{item.title}</h3><p>{item.copy}</p></article>)}</div>
       </section>
 
       <section className="landing-process">
-        <header><p className="micro-label">Követhető folyamat</p><h2>Kérésből működő weboldal.</h2></header>
+        <header><p className="micro-label">Folyamat</p><h2>Menete</h2></header>
         <ol>{content.process.map((item, index) => <li key={item.title}><span>{String(index + 1).padStart(2, "0")}</span><div><h3>{item.title}</h3><p>{item.copy}</p></div></li>)}</ol>
       </section>
 
@@ -68,8 +68,8 @@ export function ServiceLanding({ content }: { content: ServiceLandingContent }) 
 
       <section className="voices-section">
         <div className="section-head">
-          <p className="micro-label dark">Miért én</p>
-          <h2>Kivel dolgozik együtt?</h2>
+          <p className="micro-label dark">Ki készíti</p>
+          <h2>Referencia és felelősség</h2>
         </div>
         <div className="voices-grid">
           {/* A rács három oszlopos: a kártyák száma HÁROM marad, különben a
@@ -80,10 +80,9 @@ export function ServiceLanding({ content }: { content: ServiceLandingContent }) 
             <p className="voice-claim">
               Az{" "}
               <a href="https://autoaesthetik.hu" rel="noreferrer" target="_blank">autoaesthetik.hu</a>{" "}
-              fizető ügyfélnek épült, és élesben fut: a tervezéstől a kódig egy kézből. A{" "}
-              <a href="https://checky.hu" rel="noreferrer" target="_blank">Checky.hu</a>-nál ugyanez
-              a felület mellett a backendre és az adatkezelésre is igaz. Éles munkák, nem
-              portfólió-képek.
+              ügyfélnek készült, élesben fut. A{" "}
+              <a href="https://checky.hu" rel="noreferrer" target="_blank">Checky.hu</a> felületét
+              és háttérrendszerét is én fejlesztettem.
             </p>
             <div className="voice-author">
               <div>
@@ -96,8 +95,7 @@ export function ServiceLanding({ content }: { content: ServiceLandingContent }) 
           </article>
           <article className="voice-card">
             <p className="voice-claim">
-              Nem ügynökség vagyok, hanem egy fejlesztő, aki a tervezéstől a kódig és az indításig
-              mindent maga csinál. Velem egyeztet, én építem, és én is felelek érte.
+              Egyedül dolgozom: én tervezem, építem és élesítem az oldalt. Végig velem egyeztet.
             </p>
             <div className="voice-author">
               <div>
@@ -113,8 +111,8 @@ export function ServiceLanding({ content }: { content: ServiceLandingContent }) 
             </p>
             <div className="voice-author">
               <div>
-                <strong>Nincs bezárás</strong>
-                <span>saját tulajdon + 30 nap hibajavítás</span>
+                <strong>Tulajdon</strong>
+                <span>forráskód + 30 nap hibajavítás</span>
               </div>
             </div>
           </article>
@@ -122,11 +120,11 @@ export function ServiceLanding({ content }: { content: ServiceLandingContent }) 
       </section>
 
       <section className="faq-section">
-        <div className="section-head"><p className="micro-label dark">GYIK</p><h2>A döntés előtt.</h2></div>
+        <div className="section-head"><p className="micro-label dark">GYIK</p><h2>Gyakori kérdések</h2></div>
         <div className="faq-list">{content.faq.map(([question, answer]) => <details className="faq-item" key={question}><summary>{question}</summary><p>{answer}</p></details>)}</div>
       </section>
 
-      <section className="cta-band"><h2>Nézze meg, milyen lehetne az oldala, és mennyibe kerülne, mielőtt bármit eldönt.</h2><a className="button primary" href="#projektbrief">Ingyenes látványtervet és ajánlatot kérek</a></section>
+      <section className="cta-band"><h2>Látványterv és árajánlat 24 órán belül</h2><a className="button primary" href="#projektbrief">Ingyenes látványtervet és ajánlatot kérek</a></section>
     </main>
   );
 }

@@ -36,14 +36,14 @@ const STEPS = [
   {
     amount: "50%",
     when: "A szerződéskor",
-    title: "Előleg, és indul a munka",
+    title: "Előleg",
     copy: "Írásban rögzítjük a tartalmat, az árat és az ütemtervet. Az előleg a vételár része, nem külön díj.",
     sample: formatHuf(example.first)
   },
   {
     amount: "50%",
     when: "A jóváhagyás után",
-    title: "Csak a kész oldalért",
+    title: "Második részlet",
     copy: "Privát linken átnézi a kész oldalt, és addig javítom, amíg jó nem lesz. A második felét csak ezután fizeti, utána élesítem.",
     sample: formatHuf(example.second)
   }
@@ -127,14 +127,14 @@ export function OfferPricing() {
 
       <div className={styles.owned}>
         <div>
-          <h3>Az oldal az Öné.</h3>
+          <h3>Tulajdon</h3>
           <p>
             A teljes díj rendezése után a forráskódot, a domaint és minden hozzáférést a saját
             fiókjaiba adom át. Az átadástól számított 30 napig díjmentesen javítom, ami elromlik.
           </p>
         </div>
         <div>
-          <h3>Utána Ön dönt.</h3>
+          <h3>Az átadás után</h3>
           <p>
             A tárhely és a domain díja, a biztonsági frissítések és a későbbi javítások nincsenek
             benne a vételárban. Ha ezt nem szeretné magára vállalni, külön díjért továbbra is

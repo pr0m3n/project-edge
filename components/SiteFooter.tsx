@@ -26,7 +26,7 @@ export function SiteFooter() {
         <div className="footer-brand">
           <span className="footer-logo">ProjectEdge</span>
           <p>
-            Egyedi weboldalak, ügyfélkapuk és üzleti rendszerek — a tervezéstől a kódig egy kézben.
+            Céges weboldalak egyszeri áron. Veszprém, országosan.
           </p>
           <a href={`mailto:${STUDIO_EMAIL}`}>{STUDIO_EMAIL}</a>
           <PhoneLink>{STUDIO_PHONE_LABEL}</PhoneLink>

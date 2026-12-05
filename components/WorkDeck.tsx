@@ -62,14 +62,11 @@ export function WorkDeck() {
       <div className="work-deck-copy">
         <div>
           <p className="micro-label dark">Munkák</p>
-          <h2>
-            Minden munka egy <em>üzleti célra.</em>
-          </h2>
+          <h2>Elkészült oldalak és bemutatók.</h2>
         </div>
         <div className="work-deck-side">
           <p>
-            Ügyvédi iroda, panzió, gyártó, utazási iroda, webshop és időpontfoglalás — köztük
-            élesben futó ügyfélmunka. Bármelyikre kattintva megnyílik.
+            Ügyfélmunkák és bemutató oldalak. Bármelyikre kattintva megnyílik.
           </p>
           <TransitionLink className="button primary" href="/munkak">
             Az összes munka megnézése

@@ -22,21 +22,21 @@ export const metadata: Metadata = {
 const paths = [
   {
     href: "/szolgaltatasok",
-    eyebrow: "01 / Mit kap",
-    title: "Weboldal, amely után könnyebb megkeresni Önt.",
-    copy: "Tiszta ajánlat, jó első benyomás, átgondolt ajánlatkérés. Nem kell túlbonyolítani, csak rendesen összerakni."
+    eyebrow: "01",
+    title: "Szolgáltatások és árak",
+    copy: "Új oldal, újratervezés, katalógus, egyedi rendszer. Árak és fizetés."
   },
   {
     href: "/folyamat",
-    eyebrow: "02 / Hogyan dolgozom",
-    title: "Előbb megértem, mit kínál, aztán jöhet a látvány.",
-    copy: "Rövid egyeztetések, látható haladás, nincs felesleges kör. Mindig tudja, épp min dolgozom."
+    eyebrow: "02",
+    title: "A munka menete",
+    copy: "A lépések az ajánlatkéréstől az átadásig, és hogy mikor mennyit fizet."
   },
   {
     href: "/munkak",
-    eyebrow: "03 / Munkák",
-    title: "Nézze meg, mit készítettem eddig.",
-    copy: "Élő ügyféloldalak és bemutatók, mindegyik megnyitható. Ugyanígy készül az Ön látványterve is."
+    eyebrow: "03",
+    title: "Munkák",
+    copy: "Ügyféloldalak és bemutatók, mindegyik megnyitható."
   }
 ];
 
@@ -109,11 +109,10 @@ export default function Home() {
         </div>
         <div className="founder-copy">
           <p className="micro-label dark">Ki vagyok</p>
-          <h2>Egy ember, aki végigviszi a projektjét.</h2>
+          <h2>Ki készíti az oldalt</h2>
           <p>
-            Nem ügynökség vagyok, hanem egy fejlesztő, aki a tervezéstől a kódig és az indításig
-            mindent maga csinál. Nincs kihez passzolgatni a felelősséget: velem egyeztet, én építem,
-            és én is felelek érte.
+            Patrik vagyok, egyedül dolgozom. Én tervezem meg az oldalt, én írom a szöveget, én
+            építem meg és én élesítem. Végig velem egyeztet.
           </p>
           <div className="founder-tags">
             <span>Next.js</span>
@@ -129,12 +128,10 @@ export default function Home() {
         {/* A „mindent egy kézben" üzenetet a fenti founder-szekció mondja ki;
             itt már csak az érdekel, mi történik a start és az élesítés között. */}
         <div className="orbit-copy">
-          <p className="micro-label">Folyamat / lépésről lépésre</p>
-          <h2>Mi történik az indulás és az élesítés között?</h2>
+          <p className="micro-label">Folyamat</p>
+          <h2>A munka menete</h2>
           <p>
-            Nem kell külön tervezőt, fejlesztőt és technikai kapcsolattartót összehangolnia, ezért
-            gyorsabbak a döntések, és kevesebb részlet vész el útközben. Három szakasz van, és
-            mindegyik végén látja, hol tart az oldala.
+            Három szakasz. Mindegyik végén megnézheti, hol tart az oldal.
           </p>
           <ul className="orbit-facts">
             <li>Struktúra és vizuális tervezés</li>
@@ -191,7 +188,7 @@ export default function Home() {
       <section className="faq-section" id="gyik">
         <div className="section-head">
           <p className="micro-label dark">GYIK</p>
-          <h2>A leggyakoribb kérdések.</h2>
+          <h2>Gyakori kérdések</h2>
         </div>
         <div className="faq-list">
           {HOME_FAQS.map(([question, answer]) => (
@@ -212,8 +209,8 @@ export default function Home() {
           a fizetett forgalmat az árak és a brief elől. */}
       <section className="route-section">
         <div className="route-intro">
-          <p className="micro-label dark">Hova tovább?</p>
-          <h2>Mi érdekli?</h2>
+          <p className="micro-label dark">Oldalak</p>
+          <h2>További információ</h2>
         </div>
         <div className="route-grid">
           {paths.map((path) => (
@@ -227,22 +224,6 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="manifesto">
-        <ShaderBackdrop variant="shadow" />
-        <div>
-          <p>Design</p>
-          <p>rendszer</p>
-          <p>adat</p>
-          <p>konverzió</p>
-        </div>
-        <article>
-          <span>Röviden</span>
-          <h2>A jó weboldal nem magyarázkodik. Tisztán vezet tovább.</h2>
-          <TransitionLink className="button secondary" href="/folyamat">
-            A folyamat lépései
-          </TransitionLink>
-        </article>
-      </section>
       </PosterHeroFollow>
     </main>
   );

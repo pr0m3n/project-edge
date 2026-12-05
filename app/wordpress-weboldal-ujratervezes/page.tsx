@@ -10,14 +10,14 @@ export const metadata: Metadata = {
 const content: ServiceLandingContent = {
   slug: "wordpress-weboldal-ujratervezes",
   eyebrow: "Weboldal újratervezés · WordPress redesign",
-  title: "A régi weboldalukból ne csak szebb, hanem használhatóbb oldal legyen.",
-  lead: "Átnézem a meglévő oldalt, a tartalmat és a működést, majd új oldal épül a helyére. Egyszeri díjért, két részletben fizetve, és az átadás után minden hozzáférés az Öné.",
-  promise: "A régi oldal nem akadály, hanem kiindulás: a tartalom és a domain már megvan.",
+  title: "Weboldal újratervezés",
+  lead: "A régi oldal helyére új épül. A tartalmat és a régi címeket áthozom, a domain marad. Egyszeri díj két részletben, igény szerint WordPress-szel.",
+  promise: "179 000 Ft-tól, a terjedelemtől függően.",
   audience: ["a domain marad", "a tartalmat áthozom", "a régi címek átirányítva", "igény szerint WordPress-szel"],
   outcomes: [
-    { title: "Megőrzött értékek", copy: "A használható tartalom, a domain és a keresőben értékes címek nem vesznek el feleslegesen." },
-    { title: "Gyorsabb, tisztább felület", copy: "A mobilnézet, a tartalmi sorrend és a technikai alap együtt kap új szerkezetet." },
-    { title: "Biztonságos átállás", copy: "Az élesítés, az átirányítások és a hozzáférések dokumentált folyamatban kerülnek át." }
+    { title: "Tartalom és címek", copy: "A használható tartalmat áthozom, a régi címeket átirányítom, a domain marad." },
+    { title: "Új design és szerkezet", copy: "Új megjelenés, mobilra is, és rendezett tartalmi sorrend." },
+    { title: "Átállás", copy: "Élesítés, átirányítások és a hozzáférések átadása, írásban dokumentálva." }
   ],
   process: [
     { title: "Felmérés és látványterv", copy: "Megadja a mostani oldal címét, és 24 órán belül megkapja, hogyan nézne ki az új, mellé az árajánlatot." },

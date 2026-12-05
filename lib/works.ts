@@ -144,19 +144,6 @@ export const WORKS: Work[] = [
     quote: { text: "Nagyon gyors szolgáltatás, szép eredmény.", name: "Ferenc", role: "tulajdonos" }
   },
   {
-    id: "alkony",
-    name: "Alkony",
-    goal: "Prémium termékoldal",
-    industry: "Ékszer",
-    copy:
-      "Valós idejű 3D medál szikrázó gyémántokkal — egy kapcsolóra az alexandrit nappali fényben zöld, gyertyafényben lila.",
-    href: "/demo/alkony",
-    external: false,
-    src: "/work/demos/alkony-medal.webp",
-    width: 1440,
-    height: 900
-  },
-  {
     id: "klarhaus",
     name: "Klarhaus",
     goal: "Ajánlatkérés helyi szolgáltatónak",
@@ -248,19 +235,6 @@ export const WORKS: Work[] = [
     height: 900
   },
   {
-    id: "pusztafu",
-    name: "Pusztafű",
-    goal: "Felvásárlás és ajánlatkérés",
-    industry: "Gyógynövény-feldolgozás",
-    copy:
-      "Három ajtó a nyitóképen, kereshető növénytár, „Átvehető-e?” számoló a felvásárláshoz és szerepkör szerint változó ajánlatkérő.",
-    href: "/demo/pusztafu",
-    external: false,
-    src: "/work/demos/pusztafu.webp",
-    width: 1440,
-    height: 900
-  },
-  {
     id: "erdokapu",
     name: "Erdőkapu Panzió",
     goal: "Szállásfoglalás árkalkulátorral",
@@ -270,19 +244,6 @@ export const WORKS: Work[] = [
     href: "/demo/erdokapu",
     external: false,
     src: "/work/demos/erdokapu.webp",
-    width: 1440,
-    height: 900
-  },
-  {
-    id: "zamat",
-    name: "Zamat",
-    goal: "Webshop kosárral",
-    industry: "Kereskedelem",
-    copy:
-      "Kávé-webshop működő kosárral: a pörkölési fokra kattintva vált a termékfotó, a termékoldalakon pedig forgatható 3D zacskó.",
-    href: "/demo/zamat",
-    external: false,
-    src: "/work/demos/zamat.webp",
     width: 1440,
     height: 900
   },

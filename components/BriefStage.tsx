@@ -25,7 +25,7 @@ import { trackEvent } from "@/lib/analytics";
  * mutatnak.
  */
 
-const GATE_TEXTS = ["Kérjen ingyenes látványtervet és árajánlatot.", "Megrajzolom, milyen lehetne az új oldala."];
+const GATE_TEXTS = ["Látványterv és árajánlat, ingyen.", "24 órán belül, PDF-ben."];
 
 /* A szakadás-sávok helye és vastagsága. Dekoráció, `aria-hidden`. */
 const TEARS = [
@@ -338,7 +338,7 @@ export function BriefStage() {
                 {GATE_TEXTS[textIndex]}
               </span>
             </h2>
-            <p className="brief-gate-sub">Írjon pár sort, és 24 órán belül elküldöm, hogyan nézne ki az új oldala, és mennyibe kerülne. Regisztráció és kötelezettség nélkül.</p>
+            <p className="brief-gate-sub">Írjon pár sort a cégéről. 24 órán belül elküldöm, hogyan nézne ki az új oldal, és mennyibe kerülne. Nem kötelez semmire.</p>
             <MockupRequestForm tier={preselectedTier} />
             {/* A gyors sáv csak a kapu mellett él: ha a látogató már elindította
                 a briefet, ott a befejezés a dolga, nem egy második kijárat. */}

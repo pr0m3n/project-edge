@@ -10,14 +10,14 @@ export const metadata: Metadata = {
 const content: ServiceLandingContent = {
   slug: "weboldal-kisvallalkozasoknak",
   eyebrow: "Kisvállalkozásoknak · 179 000 Ft-tól",
-  title: "Ne Önnek kelljen minden érdeklődőnek ugyanazt elmagyaráznia.",
-  lead: "A weboldal bemutatja a szolgáltatását, megválaszolja a gyakori kérdéseket, bizalmat épít, és egyértelműen továbbvezeti az érdeklődőt.",
-  promise: "Csak azt építem meg, amire valóban szüksége van, felesleges funkciók és technikai zsargon nélkül.",
+  title: "Weboldal kisvállalkozásoknak",
+  lead: "Bemutatkozó oldal 1–3 aloldallal: szolgáltatások, árak, gyakori kérdések, elérhetőség és ajánlatkérő űrlap. 179 000 Ft-tól, két részletben fizetve.",
+  promise: "Elkészül 2–4 munkanap alatt, az anyagok beérkezésétől.",
   audience: ["egyéni vállalkozóknak", "helyi szolgáltatóknak", "induló márkáknak", "növekvő kisvállalkozásoknak"],
   outcomes: [
-    { title: "Profibb első benyomás", copy: "A közösségi profilok mellett lesz egy saját, rendezett felülete, ahol minden fontos információ megtalálható." },
-    { title: "Kevesebb ismétlődő kérdés", copy: "A szolgáltatások, a folyamat, az árak és a gyakori kérdések előre tisztázhatók." },
-    { title: "Több értelmes érdeklődő", copy: "Az oldal nem csak mutatós: világos ajánlatkérési útvonalat és mérhető eseményeket kap." }
+    { title: "Saját oldal", copy: "A közösségi profilok mellett egy saját oldal, ahol minden információ egy helyen van." },
+    { title: "Szolgáltatások és árak", copy: "A szolgáltatások, az árak és a gyakori kérdések az oldalon." },
+    { title: "Ajánlatkérés", copy: "Ajánlatkérő űrlap, kattintható telefonszám és látogatottságmérés." }
   ],
   process: [
     { title: "Elmondja, mivel foglalkozik", copy: "Nem kell kész marketinganyag. Pár sorban leírja az ajánlatát, és 24 órán belül megkapja a látványtervet és az árajánlatot." },

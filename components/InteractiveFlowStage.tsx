@@ -100,8 +100,8 @@ const PATH_DATA: StepDetail[] = [
   {
     number: "03",
     title: "Az oldal egyedi építése",
-    shortDesc: "Megépítem mobilra tervezve, gyorsnak, és úgy, hogy könnyű legyen megkeresni Önöket.",
-    badge: "Nem sablon",
+    shortDesc: "Megépítem az oldalt, mobilra is, és megírom a szövegeket.",
+    badge: "Építés",
     scene: (
       <div className="stage-hud-card">
         <div className="hud-header">
@@ -359,13 +359,12 @@ export function InteractiveFlowStage() {
       <div className="stage-container">
         {/* Fejléc: Tiszta, hiteles ProjectEdge stílus */}
         <header className="stage-head">
-          <p className="micro-label">Lépésről lépésre</p>
+          <p className="micro-label">Lépések</p>
           <h2 className="stage-main-title">
-            Az első lépés ingyenes, a második felét a végén fizeti.
+            Lépések és fizetés
           </h2>
           <p className="stage-lead">
-            Hat lépés az ajánlatkéréstől az átadásig. Mindegyiknél tudja, mi történik, és mennyit
-            fizet. Lapozzon végig rajta.
+            Hat lépés az ajánlatkéréstől az átadásig.
           </p>
         </header>
 

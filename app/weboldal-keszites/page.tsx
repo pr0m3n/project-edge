@@ -10,14 +10,14 @@ export const metadata: Metadata = {
 const content: ServiceLandingContent = {
   slug: "weboldal-keszites",
   eyebrow: "Céges weboldal készítés · egyszeri áron",
-  title: "Weboldal, amely érthetően elmondja, miért Önöket válasszák.",
-  lead: "Szöveg, egyedi megjelenés és fejlesztés egy kézben. Egyszeri díjért készül, két részletben fizetve, és az átadás után a forráskóddal és minden hozzáféréssel együtt az Öné.",
-  promise: "Nem sablont tölt ki: a cége ajánlatára építem fel az oldalt.",
+  title: "Céges weboldal készítés egyszeri áron",
+  lead: "Tervezés, szövegírás és fejlesztés. Egyszeri díj két részletben: a felét a szerződéskor, a felét a jóváhagyás után fizeti. Az átadás után a forráskód és minden hozzáférés az Öné.",
+  promise: "179 000 Ft-tól, a terjedelemtől függően.",
   audience: ["egyszeri díj, nincs havidíj", "felét csak a jóváhagyás után", "a forráskód az Öné", "30 nap díjmentes hibajavítás"],
   outcomes: [
-    { title: "Tiszta ajánlat", copy: "A látogató néhány másodperc alatt megérti, miben segítenek, és mi legyen a következő lépése." },
-    { title: "Egyedi megjelenés", copy: "A design a cége arculatához és a célközönségéhez készül, nem egy előre gyártott sablon átszínezése." },
-    { title: "Saját tulajdon", copy: "A kész oldalt, a domaint és minden hozzáférést a saját fiókjaiba adom át, dokumentált átadással." }
+    { title: "Szövegírás", copy: "Megírom az oldal szövegét az Ön vázlatából vagy a régi oldalból." },
+    { title: "Egyedi design", copy: "A cége arculatához tervezve, mobilra is. Nem sablonból." },
+    { title: "Átadás", copy: "A kész oldal, a domain és minden hozzáférés a saját fiókjaiba kerül." }
   ],
   process: [
     { title: "Látványterv és ajánlat", copy: "Ír pár sort, és 24 órán belül megkapja, hogyan nézne ki az oldal, és mennyibe kerülne. Ingyenes, nem kötelez semmire." },

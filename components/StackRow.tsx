@@ -90,11 +90,11 @@ export function StackRow() {
   return (
     <section className="stack-band" aria-labelledby="stack-band-title">
       <div className="stack-head">
-        <p className="micro-label dark">Amire épül</p>
-        <h2 id="stack-band-title">Nem sablon, és nem bővítmények halmaza.</h2>
+        <p className="micro-label dark">Technológia</p>
+        <h2 id="stack-band-title">Amivel dolgozom</h2>
         <p>
-          Az Ön oldala alatt ugyanaz a négy réteg dolgozik, amelyen nagy forgalmú termékek futnak.
-          Ezért nincs havi bővítményfrissítés, feltört admin és fokozatos lassulás.
+          Ezekre a rendszerekre épülnek az oldalaim. Ha a szövegeket maga szeretné szerkeszteni,
+          WordPress-szel is dolgozom.
         </p>
       </div>
 

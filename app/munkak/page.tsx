@@ -15,22 +15,19 @@ export const metadata: Metadata = {
 
 const pledges = [
   {
-    quote:
-      "Nem sablonból dolgozom, és nem kell írogatnia, hogy hol tartok. Belép, és látja, mi készült el, és mi jön ezután.",
-    name: "Átlátható munka",
-    role: "tervezéstől az indításig"
+    quote: "Az ügyfélkapuban látja, mi készült el, és mi következik.",
+    name: "Haladás",
+    role: "ügyfélkapu"
   },
   {
-    quote:
-      "Aki rákeres a szolgáltatására, megtalálja az oldalát, és két koppintással írhat Önnek. Telefonon is.",
-    name: "Eredményre tervezve",
-    role: "sebesség + ügyfélszerzés"
+    quote: "Mobilra tervezve, gyors betöltéssel, kattintható telefonszámmal és ajánlatkérő űrlappal.",
+    name: "Felépítés",
+    role: "mobil + ajánlatkérés"
   },
   {
-    quote:
-      "Az ügyfélkapuban követi a haladást, a kész oldalt privát előnézeti linken nézi meg, és a második részletet csak a jóváhagyása után fizeti. Felesleges körök és kötelező értekezletek nélkül.",
-    name: "Kényelmes folyamat",
-    role: "minden egy helyen"
+    quote: "A kész oldalt privát linken nézi meg. A második részletet csak a jóváhagyás után fizeti.",
+    name: "Fizetés",
+    role: "két részletben"
   }
 ];
 
@@ -48,7 +45,7 @@ export default function WorkPage() {
           keskeny sötét csík kettévágja — és közben egy sorban elmondja,
           amit az egész oldal állít: sokféle üzleti célra építek. */}
       <section className="roll-band" aria-label="Üzleti célok">
-        <WordRoll prefix="Ezt építem:" words={WORKS.map((work) => work.goal)} />
+        <WordRoll prefix="Típusok:" words={WORKS.map((work) => work.goal)} />
       </section>
 
       <PledgeScroll pledges={pledges} />
@@ -59,7 +56,7 @@ export default function WorkPage() {
           szöveg pedig a következő lépésről szól. */}
       <section className="cta-band">
         <div className="cta-band-copy">
-          <h2>Van egy ötlete vagy egy meglévő oldala? Abból el lehet indulni.</h2>
+          <h2>Látványterv és árajánlat 24 órán belül</h2>
           <p className="cta-band-sub">
             Írja le pár mondatban, mire lenne szüksége, és 24 órán belül küldök Önnek egy ingyenes
             látványtervet és árajánlatot, kötelezettség nélkül.

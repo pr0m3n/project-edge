@@ -117,7 +117,7 @@ const PAGE_ACTIONS: BotAction[] = [
   }
 ];
 
-/** Minden munka saját gombot kap: „mutass egy webshopot" → a Zamat nyílik. */
+/** Minden munka saját gombot kap: „mutass egy ügyvédi oldalt" → a Halmos-demó nyílik. */
 const WORK_ACTIONS: BotAction[] = WORKS.map((work) => ({
   id: `munka-${work.id}`,
   label: `${work.name} megnyitása`,

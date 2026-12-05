@@ -29,12 +29,11 @@ export default function AuditPage() {
       <SiteNav />
 
       <section className="page-hero compact">
-        <p className="micro-label dark">Weboldal elemzés · Lead mágnes</p>
-        <h1>Miért nem hoz elég ajánlatot az oldala?</h1>
+        <p className="micro-label dark">Weboldal-elemzés</p>
+        <h1>Ingyenes weboldal-elemzés</h1>
         <p>
-          Sok weboldal szép, mégsem hoz vevőket: lassú a betöltés, zavaros a navigáció, vagy
-          nem világos a látogatónak, mit kellene tennie. Kérjen egy 3 pontos, azonnal alkalmazható
-          elemzést — ingyen, 24 órán belül.
+          Átnézem a meglévő oldalát három szempont szerint: betöltési sebesség, mobilos
+          használhatóság és ajánlatkérés. Az eredményt 24 órán belül e-mailben küldöm.
         </p>
       </section>
 
@@ -49,15 +48,14 @@ export default function AuditPage() {
           <details className="faq-item">
             <summary>Tényleg teljesen ingyenes?</summary>
             <p>
-              Igen, 100%-ban díjmentes és semmilyen vásárlási kötelezettséggel nem jár. Célom, hogy
-              valós értéket és konkrét, azonnal érthető visszajelzést adjak a jelenlegi webes jelenlétéről.
+              Igen, díjmentes, és nem jár vásárlási kötelezettséggel.
             </p>
           </details>
           <details className="faq-item">
             <summary>Milyen formában kapom meg a visszajelzést?</summary>
             <p>
-              Közvetlen, lényegretörő emailben (vagy szükség esetén 2-3 perces képernyővideóban) mutatom meg
-              a 3 legfontosabb pontot, amelyen érdemes javítania a jobb ügyfélszerzés érdekében.
+              E-mailben, szükség esetén egy 2–3 perces képernyővideóval: a három legfontosabb pont,
+              amelyen érdemes javítani.
             </p>
           </details>
           <details className="faq-item">
@@ -72,7 +70,7 @@ export default function AuditPage() {
       </section>
 
       <section className="cta-band">
-        <h2>Inkább teljesen új oldalt szeretne a nulláról?</h2>
+        <h2>Új oldal: látványterv és árajánlat</h2>
         <TransitionLink className="button primary" href="/#projektbrief">
           Ingyenes látványterv és árajánlat
         </TransitionLink>

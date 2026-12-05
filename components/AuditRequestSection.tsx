@@ -77,8 +77,8 @@ export function AuditRequestSection() {
     <section className="audit-section" id="ingyenes-audit">
       <div className="audit-container">
         <div className="audit-editorial">
-          <p className="micro-label">Ingyenes gyorselemzés · 24 órán belül</p>
-          <h2>Nem hoz elég vevőt a jelenlegi oldala?</h2>
+          <p className="micro-label">Ingyenes elemzés · 24 órán belül</p>
+          <h2>Elemzés a meglévő oldaláról</h2>
           <p className="audit-lead">
             Adja meg a weboldala címét, és <strong>24 órán belül</strong> küldök egy közvetlen,
             emberi 3 pontos elemzést: betöltési sebesség, mobilos használhatóság és konverziós felépítés szerint.

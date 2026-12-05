@@ -36,13 +36,9 @@ export function WorkHero() {
 
       <div className="work-hero-copy">
         <p className="micro-label">Munkák</p>
-        <h1>
-          Minden oldal egy <em>üzleti célra</em> épült.
-        </h1>
+        <h1>Munkák</h1>
         <p>
-          Hívásszerzés, időpontfoglalás, kosár, ingatlankereső és dashboard. Nem
-          sablonok különböző színekben — külön feladatra tervezett felületek, és mindegyiket meg
-          is nyithatja.
+          Ügyfélmunkák és bemutató oldalak. Mindegyik megnyitható.
         </p>
       </div>
 
@@ -65,9 +61,9 @@ export function WorkGallery() {
       <header className="work-showcase-head">
         <div>
           <p className="micro-label dark">Referenciák</p>
-          <h2 id="work-carousel-title">Néhány munka <em>közelebbről.</em></h2>
+          <h2 id="work-carousel-title">Válogatás</h2>
         </div>
-        <p>Ez csak egy válogatás. Mindegyik más feladatra készült — nézze meg azt, amelyik érdekli.</p>
+        <p>Kattintson arra, amelyik érdekli.</p>
       </header>
 
       <WorkCarousel works={WORKS} />
