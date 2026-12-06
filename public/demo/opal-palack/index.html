@@ -130,7 +130,7 @@ nav.main a.on{color:var(--blue)}
 .nyak div{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:12px;background:var(--soft)}
 .nyak .kor{flex:none;border-radius:50%;border:2px solid var(--blue);display:grid;place-items:center;font-family:var(--mono);font-size:11px;color:var(--blue);font-weight:600}
 .nyak b{display:block;font-size:15.5px}.nyak span{font-size:13.5px;color:var(--mute)}
-.kgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.kgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .kt{background:var(--soft);border-radius:14px;padding:14px 12px 12px;display:flex;flex-direction:column}
 .kt .im{height:118px;display:grid;place-items:center}
 .kt img{max-height:104px;max-width:92%;mix-blend-mode:multiply}
@@ -273,12 +273,38 @@ footer .also{grid-column:1/-1;display:flex;justify-content:space-between;border-
 .rokon span{font-family:var(--mono);font-size:12px;color:var(--mute)}
 
 /* telefon */
+@media (max-width:1240px){
+  .hd .wrap{gap:22px}
+  nav.main{gap:16px;font-size:14.5px}
+  .hd .btn-line{display:none}
+  .hero .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+  .kupak .wrap{grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:40px}
+  .terv .wrap,.vas .wrap,.termek .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+  .kap-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kap-grid .cim{grid-column:span 2}
+  .illo-sor,.rokon{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:1000px){
+  nav.main{display:none}
+  .burger{display:grid;place-items:center;width:40px;height:40px;border-radius:9px;border:1.5px solid var(--line);cursor:pointer}
+  nav.main.open{display:flex;flex-direction:column;gap:0;position:absolute;top:100%;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);padding:6px 24px 14px;box-shadow:0 20px 30px -20px rgba(0,0,0,.25)}
+  nav.main.open a{padding:12px 0;font-size:17px;border-bottom:1px solid var(--line)}
+  nav.main.open a:last-child{border-bottom:0}
+  .egyedi-k{display:none}
+  .top .wrap{gap:18px;white-space:nowrap}
+  .top .wrap > span:nth-child(2){display:none}
+  .kupak .wrap{grid-template-columns:minmax(0,1fr);gap:32px}
+  .polc{padding:30px 14px 54px 62px}
+  .polcsor{gap:4px}
+  .rpet-pan{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;padding:40px 32px}
+  .rpet ul{grid-template-columns:minmax(0,1fr)}
+}
 @media (max-width:760px){
   body{font-size:16px}
   .wrap{padding:0 18px}
   .top{display:none}
   .hd .wrap{height:64px;gap:12px}
-  nav.main,.hd .btn-line{display:none}
+  nav.main:not(.open),.hd .btn-line{display:none}
   .hd .btn{height:40px;padding:0 14px;font-size:14px}
   .brand .jel{width:40px}.brand svg.jel{height:38px}.brand .fel{font-size:18px}.brand small{font-size:10px}
   .burger{display:grid;place-items:center;width:40px;height:40px;border-radius:9px;border:1.5px solid var(--line)}
@@ -305,7 +331,7 @@ footer .also{grid-column:1/-1;display:flex;justify-content:space-between;border-
   .sor,.kupak,.gyar,.vas,.kap,.terv{padding:60px 0}
   .sec-head{flex-direction:column;align-items:flex-start;gap:20px}
   .sec-head > div{min-width:0;max-width:100%}
-  .chips{flex-wrap:nowrap;overflow:hidden;max-width:100%}
+  .chips{flex-wrap:wrap;max-width:100%}
   .chips span{white-space:nowrap}
   .polc{padding:24px 14px 46px 50px;overflow:hidden;margin-left:-18px;margin-right:-18px;border-radius:0}
   .polcsor{gap:8px;margin-bottom:64px}
@@ -332,7 +358,8 @@ footer .also{grid-column:1/-1;display:flex;justify-content:space-between;border-
   .ember a{overflow-wrap:anywhere}
   .kap-grid .cim{grid-column:span 2}
   .blog{grid-template-columns:1fr}
-  footer .wrap{grid-template-columns:1fr 1fr}
+  footer .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
+  footer .also{flex-wrap:wrap;gap:8px 16px}
   .tkep{height:520px}.tkep img{height:430px}
   .tinfo h1{font-size:34px}
   .fejlec{position:static;margin-top:14px;display:inline-grid}
@@ -359,7 +386,7 @@ footer .also{grid-column:1/-1;display:flex;justify-content:space-between;border-
   <span class="sp"></span>
   <a class="btn btn-line" href="#/">Webshop</a>
   <a class="btn btn-blue" href="#/s/vas">Ajánlatkérés</a>
-  <span class="burger"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M3 6h14M3 10h14M3 14h14" stroke="#16191d" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+  <span class="burger" role="button" tabindex="0" aria-label="Menü" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M3 6h14M3 10h14M3 14h14" stroke="#16191d" stroke-width="1.8" stroke-linecap="round"/></svg></span>
 </div></header>
 
 <!-- ============ FŐOLDAL ============ -->
@@ -733,6 +760,13 @@ rokon();
 addEventListener('hashchange', route);
 document.addEventListener('click', e=>{ const a = e.target.closest('a[href^="#/s/"]'); if(a && a.getAttribute('href')===location.hash) route(); });
 document.fonts.ready.then(route);
+</script>
+<script>
+(()=>{const b=document.querySelector('.hd .burger'),n=document.querySelector('nav.main');if(!b||!n)return;
+const t=v=>{n.classList.toggle('open',v);b.setAttribute('aria-expanded',v?'true':'false')};
+b.addEventListener('click',()=>t(!n.classList.contains('open')));
+b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t(!n.classList.contains('open'))}});
+n.addEventListener('click',e=>{if(e.target.closest('a'))t(false)});})();
 </script>
 </body>
 </html>
