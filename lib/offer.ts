@@ -79,11 +79,38 @@ export const OFFER_TIERS: OfferTier[] = [
       "Kétnyelvű változat, ha szükséges"
     ],
     time: "egyedi ütemterv szerint",
-    example: "leadscope"
+    example: "borsos-keramia"
   }
 ];
 
 export const OFFER_FROM_PRICE = OFFER_TIERS[0].from;
+
+/**
+ * Webalkalmazás, SaaS, egyedi szoftver — NEM negyedik árszint, mert más a
+ * logikája: látványterv helyett műszaki terv, két részlet helyett
+ * mérföldkövek, és átadás után az üzemeltetésnek van havidíja (ez nem bérlés:
+ * a kód az ügyfélé, a díj a szerverért, mentésért, frissítésért jár).
+ * Az 1,5 milliós alsó határ a 2026-09-i piackutatás egyedi webalkalmazás-sávja.
+ */
+export const APP_OFFER = {
+  key: "alkalmazas",
+  name: "Webalkalmazás, SaaS, egyedi szoftver",
+  from: 1500000,
+  includes: [
+    "Belépés és felhasználói fiókok, jogosultságok",
+    "Adatbázis, admin felület, kimutatások",
+    "Előfizetéses vagy egyszeri fizetés bankkártyával",
+    "Kapcsolat külső rendszerekkel (API, számlázó, CRM)"
+  ],
+  firstStep: "Látványterv helyett rövid írásos műszaki terv: mi kerül az első változatba, mi jön később, hozzávetőleges árral és ütemezéssel.",
+  milestones: [
+    { share: 30, when: "Indításkor" },
+    { share: 40, when: "A működő tesztváltozatnál" },
+    { share: 30, when: "Az átadáskor" }
+  ],
+  afterHandover: "Az átadás után a forráskód az Öné. A szerver, a mentések, a biztonsági frissítések és a hibajavítás folyamatos munka, ezt havidíjért vállalom, ajánlat szerint.",
+  examples: ["leadscope", "checky"]
+} as const;
 
 /** Az előleg aránya. Ugyanez az arány fut az ügyfélkapuban (`purchaseAdvance`). */
 export const OFFER_ADVANCE_SHARE = 0.5;
@@ -112,8 +139,15 @@ export const REQUEST_SIZE_OPTIONS = [
   { value: "", label: "még nem tudom pontosan" },
   { value: "bemutatkozo", label: "egy bemutatkozó oldal (1–3 aloldal)" },
   { value: "ceges", label: "egy céges oldal több aloldallal" },
-  { value: "katalogus", label: "egy katalógus, sok termékoldallal" }
+  { value: "katalogus", label: "egy katalógus, sok termékoldallal" },
+  { value: "alkalmazas", label: "egy webalkalmazás vagy egyedi szoftver" }
 ] as const;
+
+export type RequestSizeKey = Exclude<(typeof REQUEST_SIZE_OPTIONS)[number]["value"], "">;
+
+export function isRequestSize(value: unknown): value is RequestSizeKey {
+  return typeof value === "string" && value !== "" && REQUEST_SIZE_OPTIONS.some((option) => option.value === value);
+}
 
 export const REQUEST_TIMING_OPTIONS = [
   { value: "", label: "nem sürgős" },
@@ -139,7 +173,7 @@ export function optionLabel(options: ReadonlyArray<{ value: string; label: strin
 export const TIER_PRESELECT_KEY = "pe-preselect-tier";
 export const TIER_PRESELECT_EVENT = "projectedge:tier-preselected";
 
-export function preselectTier(key: OfferTierKey) {
+export function preselectTier(key: RequestSizeKey) {
   try {
     window.sessionStorage.setItem(TIER_PRESELECT_KEY, key);
   } catch {

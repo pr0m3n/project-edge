@@ -9,7 +9,7 @@ import {
   REQUEST_SIZE_OPTIONS,
   REQUEST_TIMING_OPTIONS,
   offerTierByKey,
-  type OfferTierKey
+  type RequestSizeKey
 } from "@/lib/offer";
 
 /**
@@ -34,101 +34,19 @@ import {
 
 type Props = {
   /** Az árkártyáról érkező terjedelem-választás. */
-  tier: OfferTierKey | null;
+  tier: RequestSizeKey | null;
 };
 
-/* ── Ceruzavonalak ───────────────────────────────────────────────────────
-   Determinisztikus (seedelt) remegés, hogy a szerver és a böngésző ugyanazt a
-   path-ot rajzolja — különben hidratálási eltérés lenne. Minden vonal kétszer
-   megy rá, kicsit eltolva: ettől lesz ceruzás, nem vektoros. */
-function rng(seed: number) {
-  let t = seed >>> 0;
-  return () => {
-    t = (t + 0x6d2b79f5) >>> 0;
-    let r = Math.imul(t ^ (t >>> 15), 1 | t);
-    r ^= r + Math.imul(r ^ (r >>> 7), 61 | r);
-    return ((r ^ (r >>> 14)) >>> 0) / 4294967296;
-  };
-}
-
-function roughLine(x1: number, y1: number, x2: number, y2: number, seed: number) {
-  const r = rng(seed);
-  const j = (amount: number) => (r() - 0.5) * amount;
-  const pass = () => {
-    const mx = (x1 + x2) / 2 + j(2.2);
-    const my = (y1 + y2) / 2 + j(2.2);
-    return `M${(x1 + j(1.6)).toFixed(1)} ${(y1 + j(1.6)).toFixed(1)} Q${mx.toFixed(1)} ${my.toFixed(1)} ${(x2 + j(1.6)).toFixed(1)} ${(y2 + j(1.6)).toFixed(1)}`;
-  };
-  return `${pass()} ${pass()}`;
-}
-
-function roughRect(x: number, y: number, w: number, h: number, seed: number) {
-  return [
-    roughLine(x, y, x + w, y, seed),
-    roughLine(x + w, y, x + w, y + h, seed + 1),
-    roughLine(x + w, y + h, x, y + h, seed + 2),
-    roughLine(x, y + h, x, y, seed + 3)
-  ].join(" ");
-}
-
-type Stroke = { d: string; delay: number; tone?: "soft" | "ember" };
-
-/* A vázlat elemei egyszer, modulszinten épülnek fel (seedelt, tehát stabil). */
-const SKETCH: Stroke[] = (() => {
-  const s: Stroke[] = [];
-  let seed = 11;
-  let delay = 0;
-  const add = (d: string, tone?: Stroke["tone"]) => {
-    s.push({ d, delay, tone });
-    delay += 0.07;
-    seed += 7;
-  };
-  // böngészőkeret
-  add(roughRect(14, 14, 470, 318, seed));
-  add(roughLine(14, 42, 484, 42, seed));
-  // címsor-sáv: logó + menüpontok
-  add(roughRect(30, 52, 34, 14, seed), "soft");
-  [300, 340, 380, 420].forEach((x) => add(roughLine(x, 60, x + 26, 60, seed), "soft"));
-  // alcím két sora
-  add(roughLine(30, 132, 236, 132, seed), "soft");
-  add(roughLine(30, 146, 196, 146, seed), "soft");
-  // gomb
-  add(roughRect(30, 164, 112, 30, seed));
-  // kép helye: keret + átló
-  add(roughRect(262, 82, 204, 128, seed));
-  add(roughLine(262, 82, 466, 210, seed), "soft");
-  add(roughLine(466, 82, 262, 210, seed), "soft");
-  // három szolgáltatás-kártya
-  [30, 182, 334].forEach((x) => {
-    add(roughRect(x, 232, 132, 76, seed));
-    add(roughLine(x + 12, 254, x + 92, 254, seed), "soft");
-    add(roughLine(x + 12, 268, x + 112, 268, seed), "soft");
-  });
-  return s;
-})();
-
-const PHONE: Stroke[] = (() => {
-  const s: Stroke[] = [];
-  let seed = 401;
-  let delay = 1.4;
-  const add = (d: string, tone?: Stroke["tone"]) => {
-    s.push({ d, delay, tone });
-    delay += 0.08;
-    seed += 7;
-  };
-  add(roughRect(392, 178, 104, 200, seed));
-  add(roughLine(430, 188, 458, 188, seed), "soft");
-  add(roughLine(404, 248, 470, 248, seed), "soft");
-  add(roughRect(404, 262, 56, 18, seed));
-  add(roughRect(404, 292, 80, 52, seed), "soft");
-  return s;
-})();
-
-/* A kézírásos megjegyzések nyilai. */
-const ARROWS: Stroke[] = [
-  { d: "M196 92 C 214 84, 232 90, 246 78", delay: 2.0, tone: "ember" },
-  { d: "M150 214 C 162 206, 160 196, 150 190", delay: 2.2, tone: "ember" },
-  { d: "M372 368 C 382 360, 388 356, 396 350", delay: 2.4, tone: "ember" }
+/* ── Mintalapok a levél mellett ─────────────────────────────────────────
+   2026-12: a korábbi ceruzás drótváz (áthúzott képdoboz, kézírásos nyilak) a
+   tulajdonos szerint „AI-os” volt. Helyette azt mutatjuk, amit a látogató
+   tényleg kap: egy látványterv-PDF lapjait, a valódi tervek elrendezésével
+   (bal oldalt a képernyő, jobbra sötét magyarázó hasáb). A képek a kitalált
+   nevű bemutatókból valók, nem ügyfélmunkák. */
+const SAMPLE_PAGES = [
+  { src: "/work/demos/szekeres-borhotel.webp", no: "01", title: "Nyitókép foglalósávval", copy: "A dátumhoz illő csomagok egy kattintásra." },
+  { src: "/work/demos/borsos-keramia.webp", no: "04", title: "Katalógus árral", copy: "Méret, ár és ajánlatkérő lista egy helyen." },
+  { src: "/work/demos/gombos-mernokiroda.webp", no: "07", title: "Helyzetválasztó", copy: "Az űrlap ahhoz igazodik, amit kér." }
 ];
 
 function domainOf(url: string) {
@@ -267,8 +185,17 @@ export function MockupRequestForm({ tier }: Props) {
   const tierName = offerTierByKey(size)?.name ?? null;
   /* Látványterv nélkül, egyből árajánlat. */
   const direct = skipMockup;
-  const title = (hasSite ? domainOf(website) : business.trim()) || "Az Ön cége";
-  const titleSize = Math.max(15, Math.min(30, (30 * 15) / Math.max(15, title.length)));
+  const isApp = size === "alkalmazas";
+  /* A PDF neve a látogató domainjéből vagy cégnevéből — ez az egyetlen,
+     ami gépelés közben változik a mintalapokon. */
+  const fileBase = (hasSite ? domainOf(website) : business.trim())
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 28);
+  const fileName = `${fileBase || "az-on-cege"}-${isApp ? "muszaki-terv" : "latvanyterv"}.pdf`;
   const firstName = name.trim().split(/\s+/).slice(-1)[0] || "";
 
   async function submit(event: React.FormEvent) {
@@ -314,9 +241,11 @@ export function MockupRequestForm({ tier }: Props) {
             <div className="letter-reply" role="status">
               <p className="letter-hello">Kedves {firstName || "Érdeklődő"}!</p>
               <p className="letter-body">
-                {direct
+                {direct && !isApp
                   ? <>Köszönöm, megkaptam. 24 órán belül küldöm az árajánlatot{tierName ? <> ({tierName.toLowerCase()})</> : null}, ide: <strong>{email}</strong>.</>
-                  : <>Köszönöm, megkaptam. 24 órán belül küldöm a látványtervet és az árajánlatot PDF-ben, ide: <strong>{email}</strong>.</>}
+                  : isApp
+                    ? <>Köszönöm, megkaptam. 24 órán belül küldöm a rövid műszaki tervet és az árajánlatot PDF-ben, ide: <strong>{email}</strong>.</>
+                    : <>Köszönöm, megkaptam. 24 órán belül küldöm a látványtervet és az árajánlatot PDF-ben, ide: <strong>{email}</strong>.</>}
               </p>
               <p className="letter-body small">Ha közben eszébe jut valami — egy fotó, egy oldal, amely tetszik —, a visszaigazoló levélre válaszolva elküldheti.</p>
               <p className="letter-sign">Patrik</p>
@@ -333,14 +262,14 @@ export function MockupRequestForm({ tier }: Props) {
                   <>
                     , és a(z){" "}
                     <Blank autoComplete="url" disabled={loading} inputMode="url" label="A mostani weboldal címe" min={12} onChange={setWebsite} placeholder="cegunk.hu" value={website} />{" "}
-                    oldalunkhoz kérnék {direct ? "egy árajánlatot" : "egy ingyenes látványtervet és árajánlatot"}.{" "}
+                    oldalunkhoz kérnék {isApp ? "egy műszaki tervet és árajánlatot" : direct ? "egy árajánlatot" : "egy ingyenes látványtervet és árajánlatot"}.{" "}
                     <button className="letter-switch" onClick={() => setHasSite(false)} type="button">Még nincs weboldalunk</button>
                   </>
                 ) : (
                   <>
                     , ezzel foglalkozunk:{" "}
                     <Blank disabled={loading} label="Mivel foglalkoznak, és hol?" min={14} onChange={setBusiness} placeholder="laboreszköz-kereskedés Budapesten" value={business} />
-                    , és kérnék {direct ? "egy árajánlatot" : "egy ingyenes látványtervet és árajánlatot"}.{" "}
+                    , és kérnék {isApp ? "egy műszaki tervet és árajánlatot" : direct ? "egy árajánlatot" : "egy ingyenes látványtervet és árajánlatot"}.{" "}
                     <button className="letter-switch" onClick={() => setHasSite(true)} type="button">Van már weboldalunk</button>
                   </>
                 )}
@@ -352,6 +281,12 @@ export function MockupRequestForm({ tier }: Props) {
                 Ilyen oldal kellene:{" "}
                 <Pick disabled={loading} label="Mekkora oldal kellene?" onChange={setSize} options={REQUEST_SIZE_OPTIONS} value={size} />
               </p>
+              {isApp ? (
+                <p className="letter-body small">
+                  Az ötletet írja le pár sorban lent, a „Még annyit” sorban. Ilyenkor látványterv helyett
+                  rövid műszaki tervet küldök: mi kerül az első változatba, mennyibe kerül és mennyi idő.
+                </p>
+              ) : null}
 
               <p className="letter-body">
                 Mikorra:{" "}
@@ -363,20 +298,20 @@ export function MockupRequestForm({ tier }: Props) {
                 <Pick disabled={loading} label="Tervezett keret (nem kötelező)" onChange={setBudget} options={REQUEST_BUDGET_OPTIONS} value={budget} />
               </p>
 
-              <p className="letter-mode">
+              {isApp ? null : <p className="letter-mode">
                 <button aria-pressed={skipMockup} className="letter-mode-btn" onClick={() => setSkipMockup((value) => !value)} type="button">
                   {skipMockup ? "← Mégis kérek látványtervet is" : "Látványterv nélkül, csak árajánlatot kérek →"}
                 </button>
-              </p>
+              </p>}
 
               <p className="letter-body">
-                {direct ? "Az ajánlatot" : "A tervet és az ajánlatot"} ide küldje:{" "}
+                {direct && !isApp ? "Az ajánlatot" : "A tervet és az ajánlatot"} ide küldje:{" "}
                 <Blank autoComplete="email" disabled={loading} inputMode="email" label="Az Ön e-mail-címe" min={18} onChange={setEmail} placeholder="anna@cegunk.hu" type="email" value={email} />
               </p>
 
               <p className="letter-body soft">
                 Még annyit:{" "}
-                <Blank disabled={loading} label="Megjegyzés (nem kötelező)" min={22} onChange={setNote} placeholder="nem kötelező" value={note} />
+                <Blank disabled={loading} label={isApp ? "Az ötlet pár sorban" : "Megjegyzés (nem kötelező)"} min={22} onChange={setNote} placeholder={isApp ? "mit tudjon az alkalmazás, kinek" : "nem kötelező"} value={note} />
               </p>
 
               {/* Csapda a robotoknak: ember nem látja és nem tölti ki. */}
@@ -399,36 +334,27 @@ export function MockupRequestForm({ tier }: Props) {
           )}
         </div>
 
-        {/* A vázlat dekoráció: a látogató leendő főoldala ceruzával. */}
-        <div aria-hidden="true" className="letter-sketch">
-          <svg viewBox="0 0 510 392">
-            <g className="sk-fill">
-              <rect height="30" rx="3" width="112" x="30" y="164" />
-              <rect className="aqua" height="128" width="204" x="262" y="82" />
-              <rect className="aqua" height="52" width="80" x="404" y="292" />
-              <rect height="18" rx="2" width="56" x="404" y="262" />
-            </g>
-            {[...SKETCH, ...ARROWS].map((stroke, index) => (
-              <path
-                className={`sk-line${stroke.tone ? ` ${stroke.tone}` : ""}`}
-                d={stroke.d}
-                key={index}
-                pathLength={1}
-                style={{ "--d": `${stroke.delay}s` } as React.CSSProperties}
-              />
+        {/* Mintalapok: egy látványterv-PDF három oldala, egymásra csúsztatva. */}
+        <div aria-hidden="true" className="letter-sample">
+          <p className="letter-sample-file">
+            <span>{fileName}</span>
+            <em>{isApp ? "4–6 oldal" : "12–15 oldal"}</em>
+          </p>
+          <div className="letter-sample-stack">
+            {SAMPLE_PAGES.map((page, index) => (
+              <figure className={`letter-sample-page p${index}`} key={page.src}>
+                <span className="letter-sample-shot">
+                  <img alt="" height={900} loading="lazy" src={page.src} width={1440} />
+                </span>
+                <figcaption>
+                  <b>{page.no} / 14</b>
+                  <strong>{page.title}</strong>
+                  <small>{page.copy}</small>
+                </figcaption>
+              </figure>
             ))}
-            <rect className="sk-phone-mask" height="198" width="102" x="393" y="179" />
-            {PHONE.map((stroke, index) => (
-              <path className={`sk-line${stroke.tone ? ` ${stroke.tone}` : ""}`} d={stroke.d} key={`p${index}`} pathLength={1} style={{ "--d": `${stroke.delay}s` } as React.CSSProperties} />
-            ))}
-            <text className="sk-title" fontSize={titleSize} x="30" y="112">{title}</text>
-            <text className="sk-btn" x="86" y="184">Ajánlatkérés</text>
-            <text className="sk-title small" x="404" y="232">{title.length > 12 ? `${title.slice(0, 11)}…` : title}</text>
-            <text className="sk-note" x="250" y="72">a cég neve, nagyban</text>
-            <text className="sk-note" x="96" y="222">egy gomb, mindig kéznél</text>
-            <text className="sk-note" x="250" y="380">és telefonon is</text>
-          </svg>
-          <p className="letter-sketch-cap">{sent ? "Ezt rajzolom meg rendesen." : "Így kezdődik a terve."}</p>
+          </div>
+          <p className="letter-sketch-cap">{sent ? "Ilyen formában érkezik." : "Minta egy korábbi tervből, bemutató cégnévvel."}</p>
         </div>
       </div>
     </div>

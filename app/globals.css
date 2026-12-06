@@ -17951,6 +17951,37 @@ details.admin-collapse summary:hover {
 .is-sent .sk-fill rect{opacity:.9}
 .is-sent .sk-fill rect.aqua{opacity:.45}
 .is-sent .sk-btn{fill:#fff}
+/* Mintalapok a levél mellett (2026-12): egy látványterv-PDF három oldala,
+   a valódi tervek elrendezésével — balra a képernyő, jobbra sötét hasáb. */
+.letter-sample{margin:0;display:flex;flex-direction:column;justify-content:center;min-width:0}
+.letter-sample-file{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 14px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:#4a545c}
+.letter-sample-file span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--night);font-weight:600}
+.letter-sample-file em{font-style:normal;color:#8a949b;flex:none}
+.letter-sample-stack{position:relative;aspect-ratio:16/9.3}
+.letter-sample-page{position:absolute;left:0;top:0;width:94%;margin:0;display:grid;grid-template-columns:72% 28%;
+  aspect-ratio:16/8.1;background:#fff;border-radius:3px;overflow:hidden;
+  box-shadow:0 1px 2px rgba(17,23,28,.12),0 18px 40px -18px rgba(17,23,28,.45);
+  transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.letter-sample-page.p0{z-index:3;transform:translate(0,11%) rotate(-.8deg)}
+.letter-sample-page.p1{z-index:2;transform:translate(3.2%,5.5%) rotate(.9deg)}
+.letter-sample-page.p2{z-index:1;transform:translate(6.2%,0) rotate(-.3deg)}
+.letter-sample-page.p1 figcaption>*,.letter-sample-page.p2 figcaption>*{visibility:hidden}
+.letter-sample-page.p1 .letter-sample-shot img,.letter-sample-page.p2 .letter-sample-shot img{opacity:.55}
+.letter-sheet:hover .letter-sample-page.p1{transform:translate(4%,4.5%) rotate(1.3deg)}
+.letter-sheet:hover .letter-sample-page.p2{transform:translate(7.6%,-1%) rotate(.2deg)}
+.letter-sample-shot{display:block;background:#f3f3f1;padding:7% 6%;min-width:0}
+.letter-sample-shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;border-radius:2px;
+  box-shadow:0 0 0 1px rgba(17,23,28,.08)}
+.letter-sample-page figcaption{background:#1b1d20;color:#e9e6df;padding:12% 10%;display:flex;flex-direction:column;gap:7px;min-width:0}
+.letter-sample-page figcaption b{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10px;font-weight:500;color:#d3a64b;letter-spacing:.04em}
+.letter-sample-page figcaption strong{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(13px,1.35vw,18px);line-height:1.15}
+.letter-sample-page figcaption small{font-size:clamp(10px,.85vw,12px);line-height:1.4;color:#a7a39b}
+@media (max-width:880px){
+  .letter-sample{order:-1;max-width:520px;margin:0 auto 6px;width:100%}
+  .letter-sample .letter-sketch-cap{display:none}
+}
+@media (prefers-reduced-motion:reduce){.letter-sample-page{transition:none}}
 .letter-sketch-cap{margin:6px 0 0;text-align:right;font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:15px;color:#5d6770}
 
 @media (prefers-reduced-motion:reduce){

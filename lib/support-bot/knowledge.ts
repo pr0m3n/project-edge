@@ -2,7 +2,7 @@ import "server-only";
 
 import { HOME_FAQS } from "@/lib/faq";
 import { PROVIDER } from "@/lib/legal";
-import { OFFER_EXAMPLE_TOTAL, OFFER_TIERS, offerFromLabel, offerInstallments } from "@/lib/offer";
+import { APP_OFFER, OFFER_EXAMPLE_TOTAL, OFFER_TIERS, offerFromLabel, offerInstallments } from "@/lib/offer";
 import {
   CHANGE_LEAD_REALITY,
   CHANGE_QUOTA_EXCLUDED,
@@ -62,7 +62,7 @@ ${PRICE_TAX_NOTE}
 - Havidíjas bérlést új ügyfélnek NEM kínálunk. Ha valaki havidíjas vagy bérelt weboldalt keres, mondd el, hogy egyszeri díjért készítünk oldalt, amely az övé lesz, és két részletben fizethető; a második részletet csak a kész oldal jóváhagyása után kell kifizetni.
 - Meglévő oldal újratervezése: a régi tartalmat és a régi címeket áthozom, a domain marad; az ár ugyanúgy a terjedelemtől függ, mint egy új oldalnál.
 - Ha az ügyfél maga szeretné szerkeszteni az árakat, híreket, szövegeket: szerkesztőfelületet kap (például WordPress-t saját, gyors témával).
-- Egyedi rendszer (belépés, adatbázis, jogosultságkezelés, ügyfélkapu, webalkalmazás): egyedi fejlesztés saját ajánlattal és ütemtervvel — ezt Patrik egyezteti.
+- Webalkalmazás, SaaS, egyedi szoftver (belépés, fiókok, adatbázis, előfizetéses fizetés, admin, API): ${formatHuf(APP_OFFER.from)}-tól, az első működő változattól. Az első lépés: ${APP_OFFER.firstStep} Fizetés mérföldkövenként: ${APP_OFFER.milestones.map((m) => `${m.share}% ${m.when.toLowerCase()}`).join(", ")}. ${APP_OFFER.afterHandover} Kérhető ugyanazon az ajánlatkérő levélen, „egy webalkalmazás vagy egyedi szoftver” választással; az ötletet a megjegyzésbe kell írni. Példák: LeadScope, Checky, a ProjectEdge ügyfélkapuja.
 - Gondozás az átadás után: külön díjért, ajánlat szerint. Konkrét havi összeget NE mondj.
 - Ingyenes látványterv ÉS árajánlat — ez az első lépés: a főoldal ajánlatkérő levelében kérhető (név, e-mail, a mostani weboldal címe vagy pár szó a cégről; nem kötelezően: mekkora oldal kell, mikorra, mekkora a keret). Regisztráció és kötelezettség nélkül, 24 órán belül PDF-ben érkezik: hogyan nézne ki a főoldal számítógépen és telefonon, mellette a tételes ár.
 - Árajánlat látványterv nélkül: ugyanazon a levélen a „Látványterv nélkül, csak árajánlatot kérek” kapcsolóval.

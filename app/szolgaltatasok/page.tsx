@@ -30,7 +30,7 @@ const services = [
   ["Új céges weboldal", "Egyedi, mobilra tervezett oldal a cége ajánlatára építve, nem sablonból. Szövegírással, ajánlatkérő űrlappal és keresőbarát alapokkal."],
   ["Meglévő oldal újratervezése", "A régi oldal nem akadály, hanem kiindulás: a tartalmat és a régi címeket áthozom, hogy a Google-helyezés se vesszen el. A domain marad."],
   ["Katalógus és termékoldalak", "Termékkörök, típustáblák, szűrhető katalógus és kereső, a meglévő webshophoz vagy rendszerhez kötve, ha van ilyen."],
-  ["Egyedi rendszer", "Belépés, ügyfélkapu, adatbázis, foglalás vagy automatizált folyamat, egyedi fejlesztésként, saját ajánlattal."],
+  ["Webalkalmazás, SaaS", "Belépés, felhasználói fiókok, adatbázis, előfizetéses fizetés, admin felület. 1 500 000 Ft-tól, mérföldkövenként fizetve; az első lépés egy rövid műszaki terv."],
   ["Gondozás az átadás után", "Az első 30 napban díjmentesen javítok minden technikai hibát. Utána, ha kéri, külön díjért figyelem, frissítem és mentem az oldalt."]
 ];
 
@@ -57,7 +57,7 @@ const solutions: Array<{
     stack: "Új oldal épül a helyére, a tartalmat és a régi címeket áthozom. A domain marad, az ár a terjedelemtől függ, ugyanúgy, mint egy új oldalnál."
   },
   {
-    type: "Egyedi rendszer, ügyfélkapu, admin",
+    type: "Webalkalmazás, SaaS, ügyfélkapu, admin",
     who: "Belépés, adatkezelés, kezelőfelület, foglalás vagy automatizált folyamatok kellenek.",
     stack: "Egyedi webalkalmazás adatbázissal, belépéssel és jogosultságkezeléssel. Pont ilyen a ProjectEdge saját ügyfélkapuja is."
   }
@@ -97,8 +97,8 @@ const branches: Branch[] = [
     // beszélgetés után. Ezért itt nincs ár és nincs önkiszolgáló brief,
     // csak egy kapcsolatfelvételi kiút.
     talk: {
-      title: "Ehhez saját ajánlat kell.",
-      copy: "Egy belépéssel, adatbázissal és jogosultságkezeléssel működő rendszer nagy munka, ezért mindig egyedi ajánlattal és ütemtervvel indul. Írja le, mire van szüksége, és átbeszéljük.",
+      title: "1 500 000 Ft-tól, mérföldkövenként.",
+      copy: "Az első lépés egy rövid írásos műszaki terv: mi kerül az első működő változatba, mi jön később, mennyibe kerül és mennyi idő. Fizetés: 30% indításkor, 40% a tesztváltozatnál, 30% az átadáskor. Írja le az ötletet pár sorban.",
       cta: "Írok róla"
     }
   }

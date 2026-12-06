@@ -4,6 +4,7 @@ import { WORKS } from "@/lib/works";
 import { trackEvent } from "@/lib/analytics";
 import { PRICE_TAX_NOTE, formatHuf } from "@/lib/subscriptions";
 import {
+  APP_OFFER,
   OFFER_EXAMPLE_TOTAL,
   OFFER_TIERS,
   offerFromLabel,
@@ -124,6 +125,61 @@ export function OfferPricing() {
           </article>
         ))}
       </div>
+
+      {/* Webalkalmazás / SaaS: külön sáv, nem negyedik kártya — más az első
+          lépés (műszaki terv), más a fizetés (mérföldkövek), és itt az
+          üzemeltetésnek havidíja van. */}
+      <section className={styles.app} aria-labelledby="app-offer-title">
+        <div className={styles.appHead}>
+          <p className={styles.tierScope}>Programozott rendszer</p>
+          <h3 id="app-offer-title">{APP_OFFER.name}</h3>
+          <p className={styles.appPrice}>
+            <strong>{formatHuf(APP_OFFER.from)}-tól</strong>
+            <span>az első működő változat, mérföldkövenként fizetve</span>
+          </p>
+          <p className={styles.appStep}>{APP_OFFER.firstStep}</p>
+        </div>
+        <ul className={styles.appList}>
+          {APP_OFFER.includes.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+        <ol className={styles.appMilestones} aria-label="Fizetés mérföldkövenként">
+          {APP_OFFER.milestones.map((step) => (
+            <li key={step.when}>
+              <b>{step.share}%</b>
+              <span>{step.when}</span>
+            </li>
+          ))}
+        </ol>
+        <p className={styles.appAfter}>{APP_OFFER.afterHandover}</p>
+        <div className={styles.appFoot}>
+          <p className={styles.appRefs}>
+            Ilyet építettem:{" "}
+            {APP_OFFER.examples.map((id, index) => {
+              const work = WORKS.find((item) => item.id === id);
+              if (!work) return null;
+              return (
+                <span key={id}>
+                  {index > 0 ? ", " : null}
+                  <a href={work.href} rel="noopener noreferrer" target="_blank">{work.name} ↗</a>
+                </span>
+              );
+            })}
+            {" "}és a ProjectEdge saját ügyfélkapuja.
+          </p>
+          <a
+            className={`button primary ${styles.appCta}`}
+            href="#projektbrief"
+            onClick={() => {
+              preselectTier(APP_OFFER.key);
+              trackEvent("pricing_plan_selected", { plan: APP_OFFER.key, model: "purchase" });
+            }}
+          >
+            Műszaki tervet és ajánlatot kérek
+          </a>
+        </div>
+      </section>
 
       <div className={styles.owned}>
         <div>

@@ -1,4 +1,5 @@
-import { OFFER_TIERS, offerFromLabel } from "@/lib/offer";
+import { APP_OFFER, OFFER_TIERS, offerFromLabel } from "@/lib/offer";
+import { formatHuf } from "@/lib/subscriptions";
 
 /**
  * A főoldal gyakori kérdései — EGY helyen.
@@ -16,6 +17,10 @@ export const HOME_FAQS: Array<[question: string, answer: string]> = [
   [
     "Mennyibe kerül a weboldal?",
     `Egyszeri díjért, a terjedelemtől függően. Bemutatkozó oldal ${offerFromLabel(presence)}, több aloldalas céges weboldal ${offerFromLabel(business)}, katalógus vagy egyedi funkciók ${offerFromLabel(catalog)}. A pontos árat a látványterv mellé küldött ajánlatban kapja meg, 24 órán belül. A feltüntetett összeg a végösszeg, áfa nem kerül rá.`
+  ],
+  [
+    "Webalkalmazást, SaaS-t is vállal?",
+    `Igen. Belépéssel, adatbázissal, előfizetéses fizetéssel vagy külső rendszerek bekötésével működő alkalmazás ${formatHuf(APP_OFFER.from)}-tól készül, az első működő változattól. Látványterv helyett rövid műszaki tervet küldök, a fizetés mérföldkövenként megy: 30% indításkor, 40% a tesztváltozatnál, 30% az átadáskor. Az üzemeltetésnek, mentésnek és frissítésnek átadás után havidíja van.`
   ],
   [
     "Hogyan fizetek?",

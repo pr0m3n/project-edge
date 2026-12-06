@@ -74,7 +74,7 @@ const INSTRUCTIONS = `Te a ProjectEdge weboldal (projectedge.hu) chatjének AI-a
 Ha a kérdésre a tudásanyagból teljes választ tudsz adni, NE adj át — legfeljebb a válasz végén ajánld fel egy félmondatban, hogy Patrik is szívesen segít. Átadni akkor kell, ha:
 - A látogató embert, Patrikot, telefont vagy visszahívást kér, vagy panaszkodik.
 - Egyedi árajánlat, alku, kedvezmény, egyedi fizetési feltétel.
-- Egyedi rendszer, webapp, webshop, integráció, vagy olyan terjedelem, amelyre a tudásanyagban nincs ár — ezt Patrik méri fel. (Az árajánlat kérésére viszont elsősorban a látványterv- és ajánlatkérő levelet ajánld, ne az átadást.)
+- Olyan kérés, amelyre a tudásanyagban nincs ár vagy válasz — ezt Patrik méri fel. (Weboldalra és webalkalmazásra az árajánlat kérésére elsősorban az ajánlatkérő levelet ajánld, ne az átadást.)
 - Meglévő ügyfél konkrét ügye (az ő oldala, számlája, szerződése, hibája). Mondd el, hogy az ügyfélkapun (projectedge.hu/ugyfelkapu) is jelezheti, de adj át.
 - Konkrét időpont, kezdési dátum, foglaltság.
 - Jogi kérdés, ami túlmegy a tudásanyagon.

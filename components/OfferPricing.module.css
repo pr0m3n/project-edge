@@ -322,3 +322,144 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* ── Webalkalmazás / SaaS sáv ── */
+.app {
+  background: var(--ink);
+  border-radius: 26px;
+  color: #fff;
+  display: grid;
+  gap: 22px clamp(24px, 4vw, 56px);
+  grid-template-columns: 1.05fr 1fr;
+  margin-top: 16px;
+  padding: clamp(24px, 3.4vw, 44px);
+}
+
+.appHead h3 {
+  font-size: clamp(24px, 2.4vw, 32px);
+  letter-spacing: -0.04em;
+  line-height: 1.08;
+  margin: 12px 0 0;
+}
+
+.appPrice {
+  display: grid;
+  gap: 4px;
+  margin: 18px 0 0;
+}
+
+.appPrice strong {
+  font-size: clamp(28px, 2.6vw, 34px);
+  letter-spacing: -0.05em;
+}
+
+.appPrice span,
+.appStep,
+.appAfter {
+  color: rgba(255, 255, 255, 0.66);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.appStep {
+  margin: 16px 0 0;
+}
+
+.appList {
+  align-self: start;
+  display: grid;
+  gap: 11px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.appList li {
+  font-size: 14px;
+  line-height: 1.45;
+  padding-left: 22px;
+  position: relative;
+}
+
+.appList li::before {
+  color: var(--aqua);
+  content: "✓";
+  font-weight: 900;
+  left: 0;
+  position: absolute;
+}
+
+.appMilestones {
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(3, 1fr);
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 18px 0 0;
+}
+
+.appMilestones li {
+  display: grid;
+  gap: 4px;
+  padding-right: 16px;
+}
+
+.appMilestones li + li {
+  border-left: 1px solid rgba(255, 255, 255, 0.16);
+  padding-left: 18px;
+}
+
+.appMilestones b {
+  font-size: clamp(30px, 3vw, 42px);
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+
+.appMilestones span {
+  color: rgba(255, 255, 255, 0.66);
+  font-size: 13px;
+}
+
+.appAfter {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+.appFoot {
+  align-items: center;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 28px;
+  grid-column: 1 / -1;
+  justify-content: space-between;
+  padding-top: 20px;
+}
+
+.appRefs {
+  color: rgba(255, 255, 255, 0.66);
+  font-size: 13px;
+  margin: 0;
+}
+
+.appRefs a {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.appCta {
+  background: var(--ember);
+  border-color: var(--ember);
+}
+
+@media (max-width: 760px) {
+  .app {
+    grid-template-columns: 1fr;
+  }
+
+  .appMilestones li + li {
+    padding-left: 12px;
+  }
+}

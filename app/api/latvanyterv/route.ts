@@ -60,8 +60,12 @@ export async function POST(request: Request) {
   const size = optionLabel(REQUEST_SIZE_OPTIONS, payload.size);
   const timing = optionLabel(REQUEST_TIMING_OPTIONS, payload.timing);
   const budget = optionLabel(REQUEST_BUDGET_OPTIONS, payload.budget);
-  const direct = payload.skipMockup === true;
-  const kind = direct ? "Árajánlat-kérés, látványterv nélkül" : "Ingyenes látványterv- és árajánlat-kérés";
+  const direct = payload.skipMockup === true && payload.size !== "alkalmazas";
+  // Webalkalmazásnál látványterv helyett rövid műszaki terv megy ki.
+  const isApp = payload.size === "alkalmazas";
+  const kind = isApp
+    ? "Webalkalmazás: műszaki terv és árajánlat kérése"
+    : direct ? "Árajánlat-kérés, látványterv nélkül" : "Ingyenes látványterv- és árajánlat-kérés";
 
   if (
     clean(payload.honeypot) ||
@@ -158,6 +162,21 @@ export async function POST(request: Request) {
     ...(size ? [{ label: "Terjedelem", value: size }] : []),
     { label: "Várható válasz", value: "24 órán belül" }
   ];
+
+  if (isApp) {
+    await sendProjectEdgeEmail({
+      to: email,
+      subject: "Megkaptam a kérését (webalkalmazás)",
+      eyebrow: "PROJECTEDGE · MŰSZAKI TERV",
+      preheader: `Kedves ${firstName}! 24 órán belül küldöm a műszaki tervet és az ajánlatot.`,
+      message: `Kedves ${firstName}!\n\nKöszönöm, megkaptam a kérését. 24 órán belül küldök egy rövid műszaki tervet: mi kerüljön az első működő változatba, mi jöhet később, mennyibe kerül és mennyi idő.\n\nHa az ötlethez van vázlata, mintája vagy egy alkalmazás, amely hasonlót tud, a lenti gombbal elküldheti.`,
+      link: supportResumePath(ticket.id, ticket.visitor_token),
+      linkLabel: "Beszélgetés megnyitása",
+      details: visitorDetails,
+      tags: ["Webalkalmazás", "ProjectEdge"]
+    });
+    return NextResponse.json({ ok: true });
+  }
 
   if (direct) {
     await sendProjectEdgeEmail({

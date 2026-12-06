@@ -7,7 +7,7 @@ import { BriefQuickLane } from "@/components/BriefQuickLane";
 import { MockupRequestForm } from "@/components/MockupRequestForm";
 import { PUBLIC_BRIEF_DRAFT_KEY, type BriefFormValues } from "@/lib/brief-draft";
 import { type CommercialModel } from "@/lib/subscriptions";
-import { TIER_PRESELECT_EVENT, TIER_PRESELECT_KEY, offerTierByKey, type OfferTierKey } from "@/lib/offer";
+import { TIER_PRESELECT_EVENT, TIER_PRESELECT_KEY, isRequestSize, type RequestSizeKey } from "@/lib/offer";
 import { trackEvent } from "@/lib/analytics";
 
 /**
@@ -49,7 +49,7 @@ export function BriefStage() {
   /* A régi, linkből visszatöltött briefek még ismerhetik a havidíjas modellt;
      az új kérések már mind vásárlások. */
   const [preselectedModel] = useState<CommercialModel>("purchase");
-  const [preselectedTier, setPreselectedTier] = useState<OfferTierKey | null>(null);
+  const [preselectedTier, setPreselectedTier] = useState<RequestSizeKey | null>(null);
   const stageRef = useRef<HTMLElement>(null);
   const cardRect = useRef<DOMRect | null>(null);
   const morphed = useRef(false);
@@ -154,8 +154,7 @@ export function BriefStage() {
       } catch {
         /* Az eseményben érkező választás privát módban is működik. */
       }
-      const tier = offerTierByKey(stored);
-      if (tier) setPreselectedTier(tier.key);
+      if (isRequestSize(stored)) setPreselectedTier(stored);
     }
     pickUp();
     window.addEventListener(TIER_PRESELECT_EVENT, pickUp);
