@@ -1,0 +1,1024 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Szekeres Borhotel, Mór – borhotel a pincesor mellett | ProjectEdge demó</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Kitalált borfalusi szálloda bemutató oldala a ProjectEdge-től: foglalósáv, éves ajánlat-idősáv, heti programok, szobakalkulátor és csomagoldalak.">
+<link rel="icon" href="/demo/szekeres-borhotel/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/demo/szekeres-borhotel/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/demo/szekeres-borhotel/assets/demo-bar.css">
+<style>
+:root{--ink:#1c1f1b;--mut:#5f655d;--line:#e2e3de;--zold:#2f4f3a;--zold2:#233d2c;--must:#c8862e;--must2:#a96c1c;--soft:#f3f3ef;--sotet:#17201a;--sotet2:#212c24;--sotet3:#2c392f;--fej-h:76px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{margin:0}
+body{overflow-x:clip}
+body{font-family:"Hanken Grotesk",system-ui,sans-serif;color:var(--ink);background:#fff;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+.serif{font-family:"Newsreader",Georgia,serif;font-weight:400}
+.wrap{max-width:1280px;margin:0 auto;padding:0 48px}
+h1,h2,h3{font-family:"Newsreader",Georgia,serif;font-weight:400;margin:0}
+h2{font-size:54px;line-height:1.02;margin:0 0 14px;letter-spacing:-.015em}
+h3{font-size:29px;line-height:1.1;margin:0 0 8px}
+.lead{font-size:19px;color:var(--mut);max-width:640px;margin:0}
+section{padding:96px 0;scroll-margin-top:calc(var(--demo-bar-h) + var(--fej-h))}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:999px;padding:13px 24px;font-weight:600;font-size:15.5px;border:1.5px solid transparent;cursor:pointer;background:none;color:inherit;white-space:nowrap}
+.btn.zold{background:var(--zold);color:#fff}.btn.zold:hover{background:var(--zold2)}
+.btn.ghost{border-color:currentColor}.btn.feher{background:#fff;color:var(--ink)}
+.btn:focus-visible,.szuro button:focus-visible,.ajto:focus-visible{outline:2px solid var(--must);outline-offset:3px}
+.sec-fej{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:44px}
+
+/* fejléc */
+header.fej{position:fixed;top:var(--demo-bar-h);left:0;right:0;z-index:50;transition:background .3s,box-shadow .3s;color:#fff}
+header.fej .wrap{display:flex;align-items:center;gap:34px;height:var(--fej-h)}
+.logo{display:block;line-height:1}
+.logo b{font-family:"Newsreader",serif;font-weight:400;font-size:30px;letter-spacing:-.01em;display:block}
+.logo small{font-size:11px;letter-spacing:.14em;opacity:.85;display:block;margin-top:4px;font-weight:600}
+nav.fo{display:flex;gap:28px;white-space:nowrap;font-size:15px;font-weight:500;margin-left:auto}
+nav.fo a{opacity:.92}nav.fo a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px}
+.fej-jobb{display:flex;align-items:center;gap:20px;white-space:nowrap;font-size:14.5px}
+header.fej .btn{padding:10px 20px}
+header.fej.tomor,body.aloldal header.fej{background:#fff;color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.menu-gomb{display:none;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.95);color:var(--ink);cursor:pointer;margin-left:auto}
+.menu-gomb svg{width:20px;height:20px;margin:auto}
+.mob-nav{display:none}
+
+/* nyitókép: cím az égen */
+#h-hero{position:relative;padding:0;background:#fff;color:#fff}
+#h-hero .kep{position:relative;height:min(840px,58vw);min-height:640px;overflow:hidden;background:#9fb8cf}
+#h-hero .kep img{width:100%;height:100%;object-fit:cover;object-position:center bottom}
+#h-hero .kep:after{content:"";position:absolute;inset:0 0 auto 0;height:62%;background:linear-gradient(180deg,rgba(20,40,60,.28),rgba(20,40,60,0))}
+#h-hero .egen{position:absolute;left:0;right:0;top:calc(var(--fej-h) + 64px);z-index:2}
+#h-hero .egen .wrap{display:flex;justify-content:flex-end}
+.egen-szoveg{max-width:660px}
+.hely{font-size:15px;font-weight:600;letter-spacing:.02em;display:flex;align-items:center;gap:10px}
+.hely i{width:26px;height:1.5px;background:#fff;display:inline-block}
+#h-hero h1{font-size:80px;line-height:.98;margin:14px 0 18px;letter-spacing:-.02em;text-shadow:0 2px 24px rgba(10,30,50,.3)}
+#h-hero p.al{font-size:19.5px;line-height:1.5;margin:0;max-width:560px;color:#f4f8fb;text-shadow:0 1px 14px rgba(10,30,50,.35)}
+.pin{position:absolute;display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--ink);z-index:2}
+.pin b{width:28px;height:28px;border-radius:50%;background:var(--zold);color:#fff;display:grid;place-items:center;font-size:13px;box-shadow:0 0 0 5px rgba(255,255,255,.55)}
+.pin span{background:#fff;padding:6px 12px 6px 11px;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.18);white-space:nowrap}
+.pin span em{font-style:normal;font-weight:500;color:var(--mut)}
+.foglalo{position:relative;margin:-40px auto 0;background:#fff;color:var(--ink);border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.25);display:grid;grid-template-columns:1fr 1fr .8fr 1.3fr auto;width:min(1120px,calc(100% - 96px));overflow:hidden;z-index:3}
+.foglalo .mezo{padding:14px 20px 12px;border-right:1px solid var(--line);display:flex;flex-direction:column;min-width:0}
+.foglalo label{font-size:12.5px;color:var(--mut);font-weight:600}
+.foglalo input,.foglalo select{border:0;background:none;font-size:17px;font-weight:600;padding:2px 0;width:100%;cursor:pointer;outline:none}
+.foglalo .kiir{font-size:12.5px;color:var(--mut);margin-top:1px;min-height:18px}
+.foglalo .btn{border-radius:0;padding:0 32px;font-size:16px}
+
+/* társaság szerint */
+#kivel{padding:84px 0 40px}
+.kivel-racs{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:34px}
+.ajto{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:4/4.6;color:#fff;cursor:pointer;border:0;padding:0;text-align:left;background:#ccc}
+.ajto img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.ajto:hover img{transform:scale(1.03)}
+.ajto:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.72))}
+.ajto .t{position:absolute;left:22px;right:22px;bottom:20px;z-index:2}
+.ajto h3{font-size:34px;margin:0 0 4px}
+.ajto p{margin:0;font-size:15px;opacity:.92;line-height:1.4}
+.ajto.on{outline:3px solid var(--zold);outline-offset:3px}
+.ajto .db{position:absolute;top:16px;left:16px;z-index:2;background:rgba(255,255,255,.92);color:var(--ink);font-size:13px;font-weight:600;padding:5px 11px;border-radius:999px}
+
+/* ajánlatok idősávval */
+#ajanlatok{padding-top:56px}
+.szuro{display:flex;gap:8px;flex-wrap:wrap}
+.szuro button{border:1.5px solid var(--line);border-radius:999px;padding:8px 16px;font-size:14.5px;font-weight:600;color:var(--mut);cursor:pointer;background:#fff}
+.szuro button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.sav-kulso{border:1px solid var(--line);border-radius:18px;margin-bottom:34px;background:#fff;overflow-x:auto}
+.sav{padding:24px 28px 40px;min-width:900px}
+.sav-fej{display:grid;grid-template-columns:230px repeat(12,1fr);font-size:13px;color:var(--mut);font-weight:600;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.sav-fej span:first-child{color:var(--ink)}
+.sav-fej .ev{color:var(--zold)}
+.sav-sor{display:grid;grid-template-columns:230px 1fr;align-items:center;min-height:38px;border-bottom:1px dashed #eceeea;font-size:15px;cursor:pointer}
+.sav-sor:hover .nev{color:var(--zold)}
+.sav-sor:last-of-type{border-bottom:0}
+.sav-sor .nev{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:12px}
+.sav-sor .pal{position:relative;height:38px}
+.sav-sor .pal i{position:absolute;top:10px;height:18px;border-radius:5px;background:var(--zold)}
+.sav-sor .pal i.mindig{background:#a9bba9}
+.sav-sor.halv{opacity:.25}
+.ma{position:absolute;top:-34px;bottom:-4px;width:2px;background:var(--must);z-index:3;pointer-events:none}
+.ma span{position:absolute;bottom:-22px;left:-4px;white-space:nowrap;font-size:12px;font-weight:700;color:var(--must2)}
+.sav-test{position:relative}
+.sav-test .racs{position:absolute;inset:0 0 0 230px;display:grid;grid-template-columns:repeat(12,1fr);pointer-events:none}
+.sav-test .racs span{border-left:1px solid #f0f1ee}
+.kartyak{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.csom{border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;background:#fff;transition:box-shadow .2s}
+.csom:hover{box-shadow:0 10px 30px rgba(0,0,0,.08)}
+.csom img{aspect-ratio:4/3;object-fit:cover;width:100%;background:#ddd}
+.csom .b{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}
+.csom .mikor{font-size:13px;font-weight:600;color:var(--zold)}
+.csom h3{font-size:26px;margin:6px 0 8px}
+.csom p{font-size:15px;color:var(--mut);margin:0 0 14px;line-height:1.45}
+.csom .ar{margin-top:auto;display:flex;justify-content:space-between;align-items:end;border-top:1px solid var(--line);padding-top:12px}
+.csom .ar b{font-size:20px}.csom .ar small{display:block;font-size:12.5px;color:var(--mut)}
+.csom .ar span{font-weight:600;font-size:14.5px;color:var(--zold)}
+.csom.rejt{display:none}
+.tobb{margin-top:26px;text-align:center}
+
+/* heti programok */
+#het{background:var(--sotet);color:#e7ebe6}
+#het h2{color:#fff}#het .lead{color:#aeb8af}
+#het .szuro button{background:none;border-color:#3b4a3f;color:#aeb8af}
+#het .szuro button.on{background:#fff;color:var(--ink);border-color:#fff}
+.het-racs{display:grid;grid-template-columns:repeat(7,1fr);gap:10px}
+.nap{background:var(--sotet2);border-radius:14px;padding:16px 14px 14px;min-height:360px;display:flex;flex-direction:column;gap:10px}
+.nap .nf{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #35443a;padding-bottom:10px;margin-bottom:2px}
+.nap .nf b{font-size:16px;color:#fff}.nap .nf span{font-size:13px;color:#98a499}
+.nap.ma-nap{outline:2px solid var(--must)}
+.nap.mult{opacity:.5}
+.prg{background:var(--sotet3);border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.35}
+.prg time{display:block;font-weight:700;color:var(--must);font-size:13px;margin-bottom:3px}
+.prg b{font-weight:600;color:#fff;display:block}
+.prg small{color:#a7b2a8;font-size:12.5px;display:block;margin-top:4px}
+.prg.kul{background:var(--zold)}.prg.kul time{color:#f3cf8f}.prg.kul small{color:#d4e1d6}
+.prg.szezon{opacity:.45}
+.prg.szabad{background:none;border:1px dashed #44544a;color:#98a499}
+.het-lab{display:flex;gap:26px;margin-top:22px;font-size:14px;color:#aeb8af;align-items:center;flex-wrap:wrap}
+.het-lab i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px;vertical-align:-1px}
+.het-lab .jobb{margin-left:auto}
+
+/* szobák + kalkulátor */
+.szoba-racs{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:start}
+.szoba-lista{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.szoba{border:1px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer;background:#fff;text-align:left;padding:0}
+.szoba img{aspect-ratio:16/10;object-fit:cover;width:100%;background:#ddd}
+.szoba .b{padding:14px 16px 16px}
+.szoba h3{font-size:24px;margin:0 0 4px}
+.szoba p{font-size:14px;color:var(--mut);margin:0 0 10px;line-height:1.4}
+.szoba .ar{font-size:14px}.szoba .ar b{font-size:18px}
+.szoba.on{outline:2.5px solid var(--zold);outline-offset:-1px}
+.kalk{position:sticky;top:calc(var(--demo-bar-h) + var(--fej-h) + 20px);background:var(--soft);border-radius:20px;padding:28px 28px 26px;transition:box-shadow .4s}
+.kalk.villan{box-shadow:0 0 0 3px var(--must)}
+.kalk h3{font-size:32px}
+.kalk .sor{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid #e0e1dc;font-size:15.5px}
+.kalk .sor>span{color:var(--mut)}
+.kalk input[type=date]{border:1px solid #d6d8d2;border-radius:10px;padding:6px 10px;background:#fff;font-weight:600;font-size:15px}
+.lep{display:flex;align-items:center;gap:12px;font-weight:600}
+.lep button{width:32px;height:32px;border-radius:50%;border:1.5px solid #c9ccc5;background:#fff;font-size:17px;cursor:pointer;line-height:1}
+.lep button:disabled{opacity:.35;cursor:default}
+.kapcs{display:flex;background:#fff;border-radius:999px;padding:3px;border:1px solid #e0e1dc}
+.kapcs button{padding:6px 14px;border-radius:999px;font-size:14px;font-weight:600;color:var(--mut);cursor:pointer;border:0;background:none}
+.kapcs button.on{background:var(--ink);color:#fff}
+.tetel{display:flex;justify-content:space-between;gap:16px;font-size:14.5px;color:var(--mut);padding:4px 0}
+.osszeg{display:flex;justify-content:space-between;align-items:baseline;margin:14px 0 4px;padding-top:14px;border-top:2px solid var(--ink)}
+.osszeg b{font-size:34px;font-family:"Newsreader",serif;font-weight:400}
+.kalk .megj{font-size:12.5px;color:var(--mut);margin:6px 0 18px}
+.kalk .btn{width:100%}
+.hiba{color:#9b2c1c;font-size:14px;margin:10px 0 0}
+
+/* étterem és bor */
+#gasztro{padding-top:40px}
+.gasz{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:20px}
+.gk{position:relative;border-radius:18px;overflow:hidden;min-height:500px;color:#fff;background:#333}
+.gk img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gk:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 30%,rgba(0,0,0,.8))}
+.gk .t{position:absolute;left:26px;right:26px;bottom:24px;z-index:2}
+.gk h3{font-size:36px}.gk p{font-size:15.5px;margin:0 0 12px;opacity:.93;line-height:1.45}
+.gk .tag{display:flex;gap:8px;flex-wrap:wrap}
+.gk .tag span{font-size:12.5px;font-weight:600;background:rgba(255,255,255,.18);border-radius:999px;padding:4px 10px}
+
+/* pincészet */
+#pince{background:var(--soft)}
+.mok{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.mok-kep{position:relative;height:600px}
+.mok-kep img{position:absolute;border-radius:16px;object-fit:cover;box-shadow:0 20px 40px rgba(0,0,0,.15);background:#ccc}
+.mok-kep .k1{left:0;top:0;width:78%;height:72%}
+.mok-kep .k2{right:0;bottom:0;width:50%;height:52%;border:8px solid var(--soft)}
+.tenyek{display:grid;grid-template-columns:repeat(3,1fr);margin:28px 0;border-top:1px solid #d9dbd5;border-bottom:1px solid #d9dbd5}
+.tenyek div{padding:18px 0}
+.tenyek b{font-family:"Newsreader",serif;font-weight:400;font-size:42px;line-height:1;display:block}
+.tenyek span{font-size:14px;color:var(--mut)}
+.fajtak{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px}
+.fajtak span{background:#fff;border:1px solid #dcded8;border-radius:999px;padding:6px 13px;font-size:14px}
+.mok p{color:var(--mut);margin:0 0 16px}
+
+/* cégeknek */
+.ceg{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.ceg-szamok{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:28px 0}
+.ceg-szamok div{border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.ceg-szamok b{font-family:"Newsreader",serif;font-weight:400;font-size:38px;line-height:1;display:block}
+.ceg-szamok span{font-size:14.5px;color:var(--mut)}
+.jatekok{columns:2;gap:26px;padding:0;margin:0;list-style:none}
+.jatekok li{break-inside:avoid;padding:9px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.jatekok li small{display:block;color:var(--mut);font-size:13.5px}
+.urlap{background:var(--sotet);color:#fff;border-radius:20px;padding:30px}
+.urlap h3{font-size:34px;color:#fff}
+.urlap .mezo{border-bottom:1px solid #35443a;padding:10px 0;display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:15.5px}
+.urlap .mezo>span{color:#a7b2a8;flex:none}
+.urlap input,.urlap select{background:none;border:0;color:#fff;font-weight:600;text-align:right;min-width:0;width:100%;outline:none}
+.urlap select option{color:var(--ink)}
+.urlap input::placeholder{color:#6e7c71;font-weight:500}
+.urlap .chipek{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 22px}
+.urlap .chipek button{border:1px solid #4a5a4e;border-radius:999px;padding:6px 12px;font-size:13.5px;color:#d5ddd6;background:none;cursor:pointer}
+.urlap .chipek button.on{background:#fff;color:var(--ink);border-color:#fff}
+.urlap .btn{width:100%}
+.koszi{padding:30px 0 10px}
+.koszi b{font-family:"Newsreader",serif;font-weight:400;font-size:30px;display:block;margin-bottom:8px}
+.ceg-kep{border-radius:16px;overflow:hidden;margin-top:20px;height:230px;background:#ccc}.ceg-kep img{width:100%;height:100%;object-fit:cover}
+
+/* lábléc */
+#lab{background:var(--sotet);color:#cfd6cf;padding:80px 0 40px}
+.lab-racs{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:56px}
+#lab h2{color:#fff;font-size:46px}
+.tav{list-style:none;padding:0;margin:20px 0 0}
+.tav li{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #2f3c33;font-size:15.5px}
+.tav li span{color:#97a398}
+.lab-kis{font-size:15.5px;line-height:1.75}
+.lab-kis b{color:#fff;display:block;margin-bottom:6px;font-size:13px;letter-spacing:.06em}
+.lab-kis a:hover{text-decoration:underline}
+.also{display:flex;justify-content:space-between;gap:20px;margin-top:60px;padding-top:22px;border-top:1px solid #2f3c33;font-size:13.5px;color:#8c998e}
+
+/* csomagoldal */
+.oldal{display:none}
+body.aloldal .fooldal{display:none}body.aloldal .oldal{display:block}
+#p-fent{padding:0;position:relative;min-height:600px;color:#fff;overflow:hidden;background:#3a3a34}
+#p-fent>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#p-fent:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,22,17,.85) 0%,rgba(15,22,17,.55) 48%,rgba(15,22,17,.05) 80%)}
+#p-fent .wrap{position:relative;z-index:2;padding-top:calc(var(--fej-h) + 110px);padding-bottom:70px}
+.morzsa{font-size:14px;opacity:.85}.morzsa a{text-decoration:underline;text-underline-offset:3px}
+#p-fent h1{font-size:74px;line-height:1;margin:16px 0 18px;max-width:720px;letter-spacing:-.015em}
+#p-fent p{font-size:19px;max-width:560px;margin:0 0 28px;opacity:.95}
+.gyors{display:flex;gap:34px;flex-wrap:wrap}
+.gyors div{font-size:14px;opacity:.85}.gyors b{display:block;font-size:22px;opacity:1;font-weight:600}
+.nap-racs{display:grid;grid-template-columns:1.25fr 1fr;gap:48px;align-items:start}
+.honap{border:1px solid var(--line);border-radius:18px;padding:22px 24px}
+.honap .hf{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.honap .hf b{font-family:"Newsreader",serif;font-weight:400;font-size:32px}
+.honap .lapoz{display:flex;gap:8px}
+.honap .lapoz button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600;cursor:pointer;color:var(--ink)}
+.honap .lapoz button:disabled{opacity:.35;cursor:default}
+.hnapok{display:grid;grid-template-columns:repeat(7,1fr)}.hsor{grid-column:1/-1;display:grid;grid-template-columns:repeat(7,1fr);position:relative}
+.hnapok .fej{font-size:12.5px;color:var(--mut);font-weight:600;text-align:center;padding:6px 0}
+.hnap{position:relative;height:80px;border-top:1px solid #eceeea;font-size:14px;padding:6px 8px}
+.hnap.mas{color:#c5c9c3}.hnap.mult{color:#b2b8b0}
+.hnap.ma2{font-weight:700}.hnap.ma2:before{content:"";position:absolute;left:3px;top:4px;width:26px;height:26px;border-radius:50%;border:2px solid var(--must)}
+.turnus{position:absolute;top:30px;height:24px;border-radius:7px;font-size:12.5px;font-weight:600;color:#fff;display:flex;align-items:center;padding-left:10px;white-space:nowrap;overflow:hidden;z-index:2;border:0;cursor:pointer;text-align:left}
+.turnus.hk{top:59px;height:12px;padding:0}
+.turnus.hv,.turnus.fix{background:var(--zold)}.turnus.hk{background:#7f9a62}.turnus.kiem{background:var(--must2)}.turnus.volt{background:#d9dcd6;color:#848b83;cursor:default}
+.turnus.val{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--ink)}
+.jelm{display:flex;gap:18px;font-size:13.5px;color:var(--mut);margin-top:16px;flex-wrap:wrap}
+.jelm i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.valasztott{background:var(--soft);border-radius:18px;padding:26px 28px;position:sticky;top:calc(var(--demo-bar-h) + var(--fej-h) + 20px)}
+.valasztott .mikor{font-size:14px;font-weight:600;color:var(--zold)}
+.valasztott h3{font-size:34px;margin:6px 0 4px}
+.arsor{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:10px 0;border-bottom:1px solid #e0e1dc;font-size:15.5px}
+.arsor>span:first-child{color:var(--mut)}
+.arsor.nagy{border-bottom:0;border-top:2px solid var(--ink);margin-top:8px;padding-top:14px;align-items:baseline}
+.arsor.nagy>span:first-child{color:var(--ink)}
+.arsor.nagy b{font-family:"Newsreader",serif;font-weight:400;font-size:36px}
+.valasztott .btn{width:100%}
+#p-napok{background:var(--soft)}
+.harom-nap{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.hn{background:#fff;border-radius:18px;overflow:hidden}
+.hn img{aspect-ratio:16/10;object-fit:cover;width:100%;background:#ddd}
+.hn .b{padding:20px 22px 24px}
+.hn .nn{font-size:13px;font-weight:700;color:var(--zold);letter-spacing:.06em}
+.hn h3{font-size:28px;margin:6px 0 10px}
+.hn ul{margin:0;padding:0;list-style:none}
+.hn li{display:flex;gap:12px;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+.hn li time{font-weight:700;width:62px;flex:none}
+.benne{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.benne div{padding:22px 22px 22px 0;border-bottom:1px solid var(--line)}
+.benne b{display:block;font-size:16px;margin-bottom:4px}
+.benne span{font-size:14.5px;color:var(--mut);line-height:1.45;display:block}
+.benne i{font-style:normal;font-family:"Newsreader",serif;font-size:30px;color:var(--zold);display:block;line-height:1;margin-bottom:8px}
+.tovabbi{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+
+/* foglalási kérés ablak */
+dialog.ablak{border:0;border-radius:20px;padding:0;width:min(560px,calc(100% - 32px));max-height:calc(100% - 40px);box-shadow:0 30px 80px rgba(0,0,0,.35);color:var(--ink)}
+dialog.ablak::backdrop{background:rgba(15,22,17,.55)}
+.ablak .bel{padding:28px 30px 30px}
+.ablak h3{font-size:32px}
+.ablak .osszegzo{background:var(--soft);border-radius:12px;padding:14px 16px;font-size:14.5px;margin:12px 0 18px}
+.ablak .osszegzo div{display:flex;justify-content:space-between;gap:14px;padding:3px 0}
+.ablak .osszegzo span{color:var(--mut)}
+.ablak label{display:block;font-size:13px;font-weight:600;color:var(--mut);margin:12px 0 5px}
+.ablak input,.ablak textarea{width:100%;border:1px solid #d6d8d2;border-radius:10px;padding:10px 12px;font-size:15.5px;background:#fff}
+.ablak .ket{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ablak .gombok{display:flex;gap:10px;margin-top:20px}
+.ablak .gombok .btn{flex:1}
+.ablak .x{position:absolute;right:14px;top:12px;width:38px;height:38px;border-radius:50%;border:0;background:var(--soft);font-size:22px;cursor:pointer;line-height:1}
+.ablak .kis{font-size:13px;color:var(--mut);margin:12px 0 0}
+
+/* telefon */
+@media (max-width:1100px){
+  nav.fo{gap:18px}.fej-jobb .tel{display:none}
+  .kartyak{grid-template-columns:repeat(2,1fr)}
+  .het-racs{grid-template-columns:repeat(4,1fr)}
+  .benne{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:860px){
+  :root{--fej-h:64px}
+  body{font-size:16px}
+  .wrap{padding:0 20px}
+  section{padding:64px 0}
+  h2{font-size:40px}
+  nav.fo,.fej-jobb{display:none}
+  .menu-gomb{display:grid}
+  .logo b{font-size:25px}
+  .mob-nav{position:fixed;left:0;right:0;top:calc(var(--demo-bar-h) + var(--fej-h));background:#fff;color:var(--ink);z-index:49;padding:8px 20px 22px;box-shadow:0 18px 30px rgba(0,0,0,.15);flex-direction:column}
+  .mob-nav.nyitva{display:flex}
+  .mob-nav a{padding:13px 0;border-bottom:1px solid var(--line);font-size:17px;font-weight:600}
+  .mob-nav .btn{margin-top:16px}
+  #h-hero{height:auto;min-height:0;background:#fff;color:var(--ink)}
+  #h-hero .kep{height:470px;min-height:0}
+  #h-hero .kep img{object-position:58% bottom}
+  #h-hero .egen{top:calc(var(--fej-h) + 26px)}
+  #h-hero .egen .wrap{justify-content:flex-start}
+  #h-hero h1{font-size:44px;color:#fff;margin:10px 0 0}
+  #h-hero p.al,.pin.d{display:none}
+  #pin2{left:auto!important;right:16px;top:auto!important;bottom:120px}
+  #h-hero .egen{color:#fff}
+  .hely i{background:#fff}
+  .pin{font-size:12.5px}.pin b{width:24px;height:24px;font-size:12px}
+  .foglalo{width:auto;margin:-20px 16px 0;grid-template-columns:1fr 1fr;border-radius:16px}
+  .foglalo .mezo{border-bottom:1px solid var(--line)}
+  .foglalo .mezo:nth-child(2){border-right:0}
+  .foglalo .mezo:nth-child(4){border-right:0}
+  .foglalo .btn{grid-column:1/-1;padding:16px;border-radius:0}
+  .mob-al{display:block;padding:18px 20px 0;color:var(--mut);font-size:16px}
+  #kivel{padding:44px 0 24px}
+  .kivel-racs{grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+  .ajto{aspect-ratio:auto;height:170px;border-radius:14px}
+  .ajto h3{font-size:26px}.ajto p{display:none}.ajto .t{left:14px;bottom:12px}.ajto .db{top:10px;left:10px;font-size:12px}
+  .sec-fej{display:block;margin-bottom:26px}.sec-fej .szuro{margin-top:18px}
+  .kartyak{display:flex;overflow-x:auto;gap:12px;margin-right:-20px;padding-right:20px;scroll-snap-type:x mandatory}
+  .csom{min-width:280px;scroll-snap-align:start}.csom img{aspect-ratio:16/10}
+  .szoba-racs,.szoba-lista,.gasz,.mok,.ceg,.lab-racs,.harom-nap,.nap-racs,.tovabbi{grid-template-columns:minmax(0,1fr)}
+  .btn{white-space:normal;text-align:center}
+  .kalk{padding:22px 18px}.kalk .sor{flex-wrap:wrap}
+  .benne{grid-template-columns:1fr 1fr}.benne div{padding:16px 14px 16px 0}.benne i{font-size:26px}
+  .het-racs{grid-template-columns:1fr;gap:8px}
+  .nap{min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px}.nap .nf{grid-column:1/-1;margin:0;padding-bottom:6px}.prg{font-size:13px;padding:8px 10px}
+  .het-lab{gap:8px 18px;font-size:13px}.het-lab .jobb{margin-left:0}
+  .gk{min-height:380px}
+  .mok-kep{height:360px}
+  .kalk,.valasztott{position:static}
+  .jatekok{columns:1}
+  #p-fent{min-height:540px}#p-fent .wrap{padding-top:calc(var(--fej-h) + 50px);padding-bottom:40px}
+  #p-fent h1{font-size:44px}#p-fent p{font-size:16.5px}
+  #p-fent:after{background:linear-gradient(180deg,rgba(15,22,17,.35),rgba(15,22,17,.88))}
+  .gyors{gap:16px 28px}
+  .hnap{height:62px;padding:4px}.turnus{top:26px;height:20px;font-size:0;padding:0}.turnus.hk{top:48px;height:9px}
+  .honap{padding:16px 10px}
+  .also{flex-direction:column}
+  .ablak .ket{grid-template-columns:1fr}
+}
+.mob-al{display:none}
+@media (max-width:860px){.mob-al{display:block}}
+@media (max-width:420px){
+  #h-hero h1{font-size:38px}
+  .foglalo input,.foglalo select{font-size:15.5px}
+  .foglalo .mezo{padding:12px 14px 10px}
+}
+</style>
+</head>
+<body>
+<div class="demo-bar" role="note"><div class="demo-bar-inner"><span class="demo-bar-tag">Iparági demó</span><p class="demo-bar-text"><strong>ProjectEdge demó</strong> — a Szekeres Borhotel kitalált cég, nem valós ügyfél. Borfalusi szálloda foglalósávval, éves ajánlat-idősávval, heti programokkal és szobakalkulátorral.</p><p class="demo-bar-text short"><strong>ProjectEdge demó</strong> — kitalált cég</p><a class="demo-bar-link" href="/munkak?munka=szekeres-borhotel#munka-valaszto"><span class="demo-bar-arrow" aria-hidden="true"></span><span class="demo-bar-link-long">Vissza a munkákhoz</span><span class="demo-bar-link-short">Munkák</span></a></div></div>
+
+<header class="fej" id="fej">
+  <div class="wrap">
+    <a class="logo" href="#/"><b>Szekeres</b><small>BORHOTEL · MÓR</small></a>
+    <nav class="fo"><a href="#/?s=szobak">Szobák</a><a href="#/?s=ajanlatok">Ajánlatok</a><a href="#/?s=het">Programok</a><a href="#/?s=gasztro">Étterem és bor</a><a href="#/?s=cegek">Cégeknek</a></nav>
+    <div class="fej-jobb">
+      <a class="tel" href="tel:+36225550384">+36 22 555 0384</a>
+      <a class="btn zold" href="#/?s=szobak">Foglalás</a>
+    </div>
+    <button class="menu-gomb" id="menuGomb" type="button" aria-label="Menü" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header>
+<nav class="mob-nav" id="mobNav"><a href="#/?s=szobak">Szobák és árak</a><a href="#/?s=ajanlatok">Ajánlatok</a><a href="#/?s=het">Heti programok</a><a href="#/?s=gasztro">Étterem és bor</a><a href="#/?s=cegek">Cégeknek</a><a href="tel:+36225550384">Recepció: +36 22 555 0384</a><a class="btn zold" href="#/?s=szobak">Foglalás</a></nav>
+
+<main class="fooldal">
+<section id="h-hero">
+  <div class="kep">
+    <img src="/demo/szekeres-borhotel/assets/foto/hero.webp" alt="A borhotel főépülete, mögötte a domboldali pincesor">
+    <div class="egen"><div class="wrap"><div class="egen-szoveg">
+      <div class="hely"><i></i>Mór · pincesor</div>
+      <h1>Borhotel a móri pincesor alatt</h1>
+      <p class="al">16 szoba két épületben, boltíves étterem és a család saját pincészete. Borkóstolók, pincelátogatások és túrák egész évben, csomagban kedvezőbb áron.</p>
+    </div></div></div>
+    <div class="pin d" style="left:16%;top:74%"><b>1</b><span>Főépület <em>· 6 szoba</em></span></div>
+    <div class="pin" style="left:60%;top:73%" id="pin2"><b>2</b><span>Pincesor <em>· 3 perc gyalog</em></span></div>
+  </div>
+  <form class="foglalo" id="foglalo" autocomplete="off">
+    <div class="mezo"><label for="fErk">Érkezés</label><input type="date" id="fErk" required><span class="kiir" id="fErkK"></span></div>
+    <div class="mezo"><label for="fTav">Távozás</label><input type="date" id="fTav" required><span class="kiir" id="fTavK"></span></div>
+    <div class="mezo"><label for="fFo">Vendégek</label><select id="fFo"><option value="1">1 felnőtt</option><option value="2" selected>2 felnőtt</option><option value="3">3 felnőtt</option><option value="4">4 felnőtt</option></select><span class="kiir" id="fEj"></span></div>
+    <div class="mezo"><label for="fCs">Csomag</label><select id="fCs"></select><span class="kiir" id="fCsK"></span></div>
+    <button class="btn zold" type="submit">Szabad szobák</button>
+  </form>
+  <p class="mob-al">16 szoba a főépületben és az udvari szárnyban, boltíves étterem és a család saját pincészete. Borkóstolók, pincelátogatások és túrák egész évben.</p>
+</section>
+
+<section id="kivel">
+  <div class="wrap">
+    <div class="sec-fej" style="margin-bottom:0"><div><h2>Ajánlatok társaság szerint</h2><p class="lead">Pároknak, baráti társaságoknak, családoknak és cégeknek más csomagot ajánlunk. Válassza ki, kivel érkezik, és csak az ehhez illő ajánlatokat mutatjuk.</p></div></div>
+    <div class="kivel-racs">
+      <button class="ajto" type="button" data-k="parok"><span class="db" data-db="parok"></span><img src="/demo/szekeres-borhotel/assets/foto/ajto-parok.webp" alt="Két pohár bor egy terasz asztalán, a háttérben szőlő"><div class="t"><h3>Kettesben</h3><p>Teraszos szoba a szőlőhegyre, vacsora a boltíves étteremben, fürdőbelépő.</p></div></button>
+      <button class="ajto" type="button" data-k="baratok"><span class="db" data-db="baratok"></span><img src="/demo/szekeres-borhotel/assets/foto/ajto-baratok.webp" alt="Kóstolóasztal poharakkal a pincében"><div class="t"><h3>Barátokkal</h3><p>Pincejárás a pincesoron, disznótor, biliárd és kvízest a borbárban.</p></div></button>
+      <button class="ajto" type="button" data-k="csalad"><span class="db" data-db="csalad"></span><img src="/demo/szekeres-borhotel/assets/foto/ajto-csalad.webp" alt="Családi szoba játszósarokkal"><div class="t"><h3>Családdal</h3><p>Családi szoba hálófülkével, játszósarok az étteremben, kerékpárok a recepción.</p></div></button>
+      <button class="ajto" type="button" data-k="cegek"><span class="db">Ajánlatkérés</span><img src="/demo/szekeres-borhotel/assets/foto/ajto-ceg.webp" alt="Tárgyalóterem kis csoportnak"><div class="t"><h3>Céggel</h3><p>Tréning, csapatépítés és rendezvény 16 szobával, 70 fős étteremmel.</p></div></button>
+    </div>
+  </div>
+</section>
+
+<section id="ajanlatok">
+  <div class="wrap">
+    <div class="sec-fej">
+      <div><h2>Ajánlatok egész évre</h2><p class="lead">Mikor mi foglalható a következő tizenkét hónapban. Egy sorra kattintva megnyílik a csomag oldala a turnusokkal.</p></div>
+      <div class="szuro" id="szuro"><button type="button" data-k="mind" class="on">Mindenkinek</button><button type="button" data-k="parok">Kettesben</button><button type="button" data-k="baratok">Barátokkal</button><button type="button" data-k="csalad">Családdal</button></div>
+    </div>
+    <div class="sav-kulso"><div class="sav">
+      <div class="sav-fej" id="savFej"></div>
+      <div class="sav-test" id="savTest"><div class="racs"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
+    </div></div>
+    <div class="kartyak" id="kartyak"></div>
+    <div class="tobb"><button class="btn ghost" type="button" id="tobbGomb">Összes ajánlat</button></div>
+  </div>
+</section>
+
+<section id="het">
+  <div class="wrap">
+    <div class="sec-fej">
+      <div><h2 id="hetCim">Ezen a héten a szállodában</h2><p class="lead" id="hetLead"></p></div>
+      <div class="szuro" id="hetSzuro"><button type="button" data-h="0" class="on">Ez a hét</button><button type="button" data-h="1">Jövő hét</button></div>
+    </div>
+    <div class="het-racs" id="hetRacs"></div>
+    <div class="het-lab"><span><i style="background:var(--sotet3)"></i>Heti program, bárki foglalhatja</span><span><i style="background:var(--zold)"></i>Csomagvendégeknek</span><span><i style="background:var(--sotet3);opacity:.45"></i>Szezonon kívül</span><span class="jobb">Szállóvendégeknek 20% kedvezmény a heti programokból</span></div>
+  </div>
+</section>
+
+<section id="szobak">
+  <div class="wrap">
+    <div class="sec-fej"><div><h2>Szobák és árak</h2><p class="lead">Minden szobában klíma, hűtő és tévé. Hat kétágyas szoba terasza a szőlőhegyre néz. Válasszon szobát és dátumot, a végösszeg mellette látszik.</p></div></div>
+    <div class="szoba-racs">
+      <div class="szoba-lista" id="szobaLista"></div>
+      <aside class="kalk" id="kalk" aria-live="polite"></aside>
+    </div>
+  </div>
+</section>
+
+<section id="gasztro">
+  <div class="wrap">
+    <div class="sec-fej"><div><h2>Étterem és bor</h2><p class="lead">Három hely egy épületben. A szobaárak a félpanziót nem tartalmazzák, a csomagok igen.</p></div></div>
+    <div class="gasz">
+      <div class="gk"><img src="/demo/szekeres-borhotel/assets/foto/hely-etterem.webp" alt="Boltíves étterem terített asztalokkal"><div class="t"><h3>Boltíves étterem</h3><p>A ház alatti egykori pincében. Itt van a reggeli és a félpanziós vacsora: kisebb létszámnál étlapról, nagyobbnál svédasztalról.</p><div class="tag"><span>Reggeli 7:30–10:00</span><span>Félpanzió 8&nbsp;500 Ft/fő</span><span>Rendezvény 70 főig</span></div></div></div>
+      <div class="gk"><img src="/demo/szekeres-borhotel/assets/foto/hely-bisztro.webp" alt="Udvari bisztró asztalai a lugas alatt"><div class="t"><h3>Udvari bisztró</h3><p>Május és szeptember között a lugas alatt, télen a nagyteremben. Grillételek, lángos, helyi sajtok és a ház borai.</p><div class="tag"><span>Étlapról</span><span>Asztalfoglalás</span></div></div></div>
+      <div class="gk"><img src="/demo/szekeres-borhotel/assets/foto/hely-borbar.webp" alt="Borbár biliárdasztallal"><div class="t"><h3>Borbár</h3><p>Fröccsök és borkoktélok a ház boraiból, biliárd, csocsó és társasjátékok díjmentesen.</p><div class="tag"><span>Péntek esti kvíz</span><span>Nyitva 23 óráig</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="pince">
+  <div class="wrap mok">
+    <div class="mok-kep"><img class="k1" src="/demo/szekeres-borhotel/assets/foto/pince-hordok.webp" alt="Tölgyfahordók a pincében"><img class="k2" src="/demo/szekeres-borhotel/assets/foto/pince-szolohegy.webp" alt="Szőlősorok a domboldalon"></div>
+    <div>
+      <h2>A család pincészete</h2>
+      <p>A szálloda és a pincészet egy család tulajdona. A szőlő a falu feletti déli lejtőn van, a pince a pincesor végén, négy perc gyalog a szállodától. Birtoklátogatáson a hordós pincét és a palackozót is megmutatjuk.</p>
+      <div class="tenyek"><div><b>11 ha</b><span>saját szőlő</span></div><div><b>1&nbsp;200 m²</b><span>pince a domb alatt</span></div><div><b>9</b><span>fajta, ebből 2 vörös</span></div></div>
+      <div class="fajtak"><span>Ezerjó</span><span>Tramini</span><span>Rizlingszilváni</span><span>Olaszrizling</span><span>Chardonnay</span><span>Sauvignon blanc</span><span>Királyleányka</span><span>Kékfrankos</span><span>Pinot noir</span></div>
+      <p>A borokat szállóvendégként a recepción minden nap 8 és 20 óra között megveheti, pincei áron. Hat palack felett a csomagolást is elvégezzük.</p>
+      <a class="btn ghost" href="#/?s=het" style="margin-top:8px">Birtoklátogatás: kedd, csütörtök, szombat</a>
+    </div>
+  </div>
+</section>
+
+<section id="cegek">
+  <div class="wrap ceg">
+    <div>
+      <h2>Tréning, csapatépítés, rendezvény</h2>
+      <p class="lead">Szállás, étkezés, terem és program egy helyen. Ha még nincs pontos tervük, a megadott létszám és időpont alapján összeállítjuk.</p>
+      <div class="ceg-szamok"><div><b>16</b><span>szoba két épületben, a teljes ház kivehető</span></div><div><b>70 fő</b><span>ültetve a boltíves étteremben</span></div><div><b>30 fő</b><span>a tárgyalóteremben, projektorral</span></div><div><b>3</b><span>vendéglátóhely egy épületben</span></div></div>
+      <ul class="jatekok">
+        <li>Borkóstoló verseny<small>csapatonként, vakkóstolással</small></li>
+        <li>Kvízest<small>a borbárban, saját kérdésekkel is</small></li>
+        <li>Bográcsfőzés<small>a présház udvarán</small></li>
+        <li>Szüretelés<small>szeptembertől október közepéig</small></li>
+        <li>Pinceséta<small>a pincesoron, kóstolóval</small></li>
+        <li>Kerékpártúra<small>a szőlőhegyen, kísérővel</small></li>
+      </ul>
+    </div>
+    <div>
+      <form class="urlap" id="cegUrlap">
+        <h3>Ajánlatkérés</h3>
+        <div class="mezo"><span>Létszám</span><input type="number" id="cLet" min="5" max="120" value="30" aria-label="Létszám"></div>
+        <div class="mezo"><span>Hónap</span><select id="cHo" aria-label="Hónap"></select></div>
+        <div class="mezo"><span>Éjszakák</span><select id="cEj" aria-label="Éjszakák"><option value="0">szállás nélkül</option><option value="1" selected>1 éjszaka</option><option value="2">2 éjszaka</option><option value="3">3 éjszaka</option></select></div>
+        <div class="mezo"><span>Cégnév</span><input id="cNev" placeholder="Cég neve" required></div>
+        <div class="mezo"><span>E-mail</span><input type="email" id="cMail" placeholder="nev@ceg.hu" required></div>
+        <div class="chipek" id="cChip"><button type="button" class="on">Tárgyalóterem</button><button type="button" class="on">Csapatépítő program</button><button type="button">Borvacsora</button><button type="button" class="on">Félpanzió</button><button type="button">Transzfer</button></div>
+        <button class="btn feher" type="submit">Elküldöm, egy munkanapon belül válaszolnak</button>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- csomagoldal -->
+<main class="oldal">
+<section id="p-fent">
+  <img id="pKep" src="/demo/szekeres-borhotel/assets/foto/cs-liba.webp" alt="">
+  <div class="wrap">
+    <div class="morzsa"><a href="#/?s=ajanlatok">Ajánlatok</a> › <span id="pMorzsa"></span></div>
+    <h1 id="pCim"></h1>
+    <p id="pLeir"></p>
+    <div class="gyors" id="pGyors"></div>
+  </div>
+</section>
+<section id="p-naptar">
+  <div class="wrap nap-racs">
+    <div>
+      <h2>Turnusok</h2>
+      <p class="lead" id="pTurnLead" style="margin-bottom:24px"></p>
+      <div class="honap">
+        <div class="hf"><b id="hoCim"></b><div class="lapoz"><button type="button" id="hoElo" aria-label="Előző hónap">‹</button><button type="button" id="hoKov" aria-label="Következő hónap">›</button></div></div>
+        <div class="hnapok" id="hoRacs"></div>
+        <div class="jelm" id="jelm"></div>
+      </div>
+    </div>
+    <aside class="valasztott" id="valasztott" aria-live="polite"></aside>
+  </div>
+</section>
+<section id="p-napok">
+  <div class="wrap">
+    <div class="sec-fej"><div><h2>A program napokra bontva</h2><p class="lead" id="pNapokLead"></p></div></div>
+    <div class="harom-nap" id="pNapok"></div>
+  </div>
+</section>
+<section id="p-benne">
+  <div class="wrap">
+    <div class="sec-fej"><div><h2>A csomag tartalma</h2></div></div>
+    <div class="benne" id="pBenne"></div>
+  </div>
+</section>
+<section id="p-tovabb" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-fej"><div><h2>További ajánlatok</h2></div></div>
+    <div class="tovabbi kartyak" id="pTovabb"></div>
+  </div>
+</section>
+</main>
+
+<footer id="lab">
+  <div class="wrap lab-racs">
+    <div>
+      <h2>Megközelítés</h2>
+      <p style="margin:0;color:#aeb8af">8060 Mór, Szőlőhegyi köz 4. Ingyenes parkoló a szálloda udvarán, elektromosautó-töltővel.</p>
+      <ul class="tav"><li>Vasútállomás<span>kb. 2 km, kérésre transzfer</span></li><li>A család pincészete<span>4 perc gyalog</span></li><li>Termálfürdő<span>kb. 40 km</span></li><li>Székesfehérvár<span>kb. 30 km</span></li><li>Budapest<span>kb. 1 óra autóval</span></li></ul>
+    </div>
+    <div class="lab-kis">
+      <div style="margin-bottom:22px"><b>RECEPCIÓ</b><a href="tel:+36225550384">+36 22 555 0384</a><br><a href="mailto:recepcio@szekeresborhotel.hu">recepcio@szekeresborhotel.hu</a><br>Minden nap 7 és 22 óra között</div>
+      <div><b>PINCÉSZET</b>Szőlőhegyi köz 9.<br>Borvásárlás a recepción, 8–20 óráig</div>
+    </div>
+    <div class="lab-kis">
+      <div style="margin-bottom:22px"><b>BEJELENTKEZÉS</b>Érkezés 14 órától<br>Távozás 11 óráig<br>Kutya előzetes egyeztetéssel</div>
+      <div><b>INFORMÁCIÓ</b>Foglalási feltételek<br>Adatkezelés<br>Impresszum</div>
+    </div>
+  </div>
+  <div class="wrap"><div class="also"><span>© Szekeres Borhotel, Mór</span><span>Az árak forintban, bruttó értendők.</span></div></div>
+</footer>
+
+<dialog class="ablak" id="ablak"><div class="bel" id="ablakBel"></div></dialog>
+
+<script>
+/* ---------- dátumok: minden a mai naphoz mérve ---------- */
+const MA = new Date(); MA.setHours(0,0,0,0);
+const HO = ['jan.','febr.','márc.','ápr.','máj.','jún.','júl.','aug.','szept.','okt.','nov.','dec.'];
+const HOF = ['január','február','március','április','május','június','július','augusztus','szeptember','október','november','december'];
+const NAPN = ['vasárnap','hétfő','kedd','szerda','csütörtök','péntek','szombat'];
+const NAPR = ['V','H','K','Sze','Cs','P','Szo'];
+const D = (y,m,d) => new Date(y,m-1,d);
+const add = (d,n) => { const x = new Date(d); x.setDate(x.getDate()+n); return x; };
+const azonos = (a,b) => a.getTime() === b.getTime();
+const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const isoBol = s => { const [y,m,d] = s.split('-').map(Number); return (y && m && d) ? D(y,m,d) : null; };
+const fmt = d => `${HO[d.getMonth()]} ${d.getDate()}.`;
+const fmtN = d => `${fmt(d)}, ${NAPN[d.getDay()]}`;
+const tol = (a,b) => a.getMonth()===b.getMonth() && a.getFullYear()===b.getFullYear() ? `${HO[a.getMonth()]} ${a.getDate()}–${b.getDate()}.` : `${fmt(a)} – ${fmt(b)}`;
+const ejek = (a,b) => Math.round((b-a)/864e5);
+const ft = n => Math.round(n).toLocaleString('hu-HU').replace(/\s/g,' ') + ' Ft';
+const Q = () => new URLSearchParams((location.hash.split('?')[1]) || '');
+
+/* ---------- csomagok (kitalált adatok) ---------- */
+const CSOM = [
+  {id:'marton', n:'Márton-napi hétvége', k:['parok','baratok'], kep:'cs-liba', szezon:[[10,29],[11,30]], tipus:['hv','hk'], ar:{hv:64900,hk:57900,kiem:79900}, ej:2,
+   p:'Pincejárás libafalatokkal, libavacsora élőzenével, újborkóstoló a ház pincéjében.',
+   napok:[['PÉNTEK','Érkezés és pincejárás','cs-liba',[['14:00','Érkezés, szobafoglalás'],['18:30','Pincejárás a pincesoron libafalatokkal, 8 bor 3 pincében'],['21:00','Kvízest a borbárban']]],
+          ['SZOMBAT','Birtoklátogatás, libavacsora','pince-hordok',[['10:00','Birtoklátogatás a ház pincészetében'],['délután','Szabad program, kerékpár vagy fürdő'],['18:00','Libavacsora élőzenével, újborral 21 óráig']]],
+          ['VASÁRNAP','Pihenés, hazaút','pince-szolohegy',[['reggel','Svédasztalos reggeli'],['délelőtt','Termálfürdő 15% kedvezménnyel'],['11:00','Kijelentkezés, borvásárlás a recepción']]]],
+   benne:[['2','Éjszaka félpanzióval','Két-, háromágyas vagy családi szobában.'],['8','Bor 3 pincében','Pincejárás libafalatokkal, kísérővel.'],['1','Libavacsora élőzenével','Szombat este, a hétköznapi turnusban hétfőn.'],['15%','Fürdőkedvezmény','Kupon a közeli termálfürdőbe.']]},
+  {id:'disznotor', n:'Disznótoros hétvége', k:['baratok'], kep:'cs-disznotor', szezon:[[12,4],[3,29]], tipus:['hv'], ar:{hv:66500}, ej:2,
+   p:'Disznótoros reggeli a présháznál, harmonikás vacsora, kóstoló a ház boraiból.',
+   napok:[['PÉNTEK','Érkezés','ajto-baratok',[['14:00','Érkezés, szobafoglalás'],['19:00','Vacsora a boltíves étteremben'],['21:00','Kvízest a borbárban']]],
+          ['SZOMBAT','Disznótor','cs-disznotor',[['8:00','Disznótoros reggeli a présház udvarán, forralt borral'],['11:00','Kolbásztöltés, hurka, tepertő'],['19:00','Disznótoros vacsora harmonikával, borral 22 óráig']]],
+          ['VASÁRNAP','Hazaút','hely-etterem',[['reggel','Reggeli'],['10:00','Pincelátogatás, kóstoló'],['11:00','Kijelentkezés, csomagolt kolbász hazavihető']]]],
+   benne:[['2','Éjszaka félpanzióval','Svédasztalos reggelivel.'],['1','Disznótoros reggeli','A présház udvarán, forralt borral.'],['1','Harmonikás vacsora','Szombat este, korlátlan borral 22 óráig.'],['1 kg','Kolbász hazavitelre','Szobánként, vákuumcsomagolva.']]},
+  {id:'unnepkozi', n:'Két ünnep közötti pihenés', k:['parok','csalad'], kep:'cs-kandallo', szezon:[[12,26],[12,30]], fix:[[[12,26],[12,28]],[[12,28],[12,30]]], ar:{fix:67900}, ej:2,
+   p:'Két éjszaka félpanzióval, borvacsora, fürdőbelépő és a kandallós társalgó.',
+   napok:[['1. NAP','Érkezés','cs-kandallo',[['14:00','Érkezés, forralt bor a kandallónál'],['19:00','Ötfogásos borvacsora'],['21:00','Társasjátékok a borbárban']]],
+          ['2. NAP','Fürdő','cs-furdo',[['reggel','Reggeli'],['10:00','Termálfürdő, belépővel'],['19:00','Vacsora élőzenével']]],
+          ['3. NAP','Hazaút','pince-szolohegy',[['reggel','Reggeli'],['10:00','Séta a szőlőhegyen'],['11:00','Kijelentkezés']]]],
+   benne:[['2','Éjszaka félpanzióval','Bármelyik szobatípusban.'],['1','Ötfogásos borvacsora','Az első estén.'],['1','Fürdőbelépő','Egész napos, fejenként.'],['✓','Késői kijelentkezés','Szabad szoba esetén 13 óráig.']]},
+  {id:'szilveszter', n:'Szilveszteri csomag', k:['baratok','parok'], kep:'cs-szilveszter', szezon:[[12,29],[1,2]], fix:[[[12,29],[1,1]],[[12,30],[1,2]]], ar:{fix:98500}, ej:3,
+   p:'Három éjszaka, gálavacsora italokkal, éjféli pezsgő a pincesor tetején.',
+   napok:[['ÉRKEZÉS','Borvacsora','hely-etterem',[['14:00','Érkezés'],['19:00','Borvacsora a pincészet boraival'],['21:00','Borbár']]],
+          ['SZILVESZTER','Gálavacsora','cs-szilveszter',[['19:00','Svédasztalos gálavacsora, italokkal'],['éjfél','Pezsgő a pincesor tetején'],['01:00','Zene hajnalig']]],
+          ['ÚJÉV','Lassú nap','cs-kandallo',[['11:00','Késői reggeli'],['14:00','Lencseleves'],['este','Szabad program']]]],
+   benne:[['3','Éjszaka félpanzióval','A szilveszteri vacsorával együtt.'],['1','Gálavacsora italokkal','Svédasztal, korlátlan ital 2 óráig.'],['1','Éjféli pezsgő','A pincesor tetején.'],['✓','Késői reggeli','Újév napján 11 óráig.']]},
+  {id:'furdo', n:'Wellness hétvége borkóstolóval', k:['parok'], kep:'cs-furdo', mindig:1, tipus:['hv','hk'], ar:{hv:61900,hk:55900}, ej:2,
+   p:'Két éjszaka félpanzióval, borkóstoló öt tétellel és egész napos fürdőbelépő.',
+   napok:[['1. NAP','Érkezés','hely-borbar',[['14:00','Érkezés'],['17:00','Borkóstoló öt tétellel'],['19:00','Vacsora']]],
+          ['2. NAP','Fürdőnap','cs-furdo',[['reggel','Reggeli'],['10:00','Termálfürdő, egész napos belépővel'],['19:00','Vacsora']]],
+          ['3. NAP','Hazaút','pince-szolohegy',[['reggel','Reggeli'],['10:00','Pincelátogatás'],['11:00','Kijelentkezés']]]],
+   benne:[['2','Éjszaka félpanzióval','Bármelyik szobatípusban.'],['5','Tételes borkóstoló','A ház boraiból.'],['1','Fürdőbelépő','Egész napos, fejenként.'],['✓','Parkolás','A szálloda udvarán.']]},
+  {id:'romantikus', n:'Romantikus hétvége', k:['parok'], kep:'cs-gyertya', mindig:1, tipus:['hv','hk'], ar:{hv:58500,hk:52500}, ej:2,
+   p:'Teraszos szoba a szőlőhegyre, vacsora a boltíves étteremben, reggeli a szobában.',
+   napok:[['1. NAP','Érkezés','ajto-parok',[['14:00','Érkezés, egy palack bor a szobában'],['19:00','Négyfogásos vacsora a boltíves étteremben']]],
+          ['2. NAP','Szőlőhegy','cs-kerekpar',[['9:00','Reggeli a szobában'],['10:30','Kerékpártúra térképpel'],['19:00','Vacsora']]],
+          ['3. NAP','Hazaút','pince-hordok',[['reggel','Reggeli'],['10:30','Pincelátogatás'],['11:00','Kijelentkezés']]]],
+   benne:[['2','Éjszaka félpanzióval','Teraszos kétágyas szobában.'],['1','Négyfogásos vacsora','Borpárosítással.'],['1','Palack bor','A szobában érkezéskor.'],['✓','Kerékpár','Egy napra, díjmentesen.']]},
+  {id:'csaladi', n:'Családi pihenő', k:['csalad'], kep:'ajto-csalad', mindig:1, tipus:['hv','hk'], ar:{hv:49900,hk:44900}, ej:2,
+   p:'Családi szoba hálófülkével, 6 év alatt díjmentes gyerekágy, játszósarok és kerékpár.',
+   napok:[['1. NAP','Érkezés','ajto-csalad',[['14:00','Érkezés, gyerekcsomag a szobában'],['18:00','Gyerekmenü a vacsoránál']]],
+          ['2. NAP','Kirándulás','cs-kerekpar',[['reggel','Reggeli'],['10:00','Kerékpár gyerekülésekkel'],['délután','Fürdő vagy állatsimogató a szomszéd faluban']]],
+          ['3. NAP','Hazaút','hely-bisztro',[['reggel','Reggeli'],['10:00','Játszósarok, udvar'],['11:00','Kijelentkezés']]]],
+   benne:[['2','Éjszaka félpanzióval','Családi kuckós szobában.'],['0 Ft','6 év alatt','Pótágy és étkezés díjmentes.'],['✓','Kerékpárok','Gyerekülésekkel, egy napra.'],['✓','Játszósarok','Az étteremben és az udvaron.']]},
+  {id:'bortura', n:'Bortúra hétvége', k:['baratok','parok'], kep:'cs-kerekpar', szezon:[[4,3],[10,31]], tipus:['hv'], ar:{hv:64500}, ej:2,
+   p:'Vezetett túra a szőlőhegyen, kóstoló három pincében, transzfer a szomszéd falvak pincéihez.',
+   napok:[['PÉNTEK','Érkezés','hely-bisztro',[['14:00','Érkezés'],['19:00','Vacsora az udvari bisztróban']]],
+          ['SZOMBAT','Túra','cs-kerekpar',[['9:30','Vezetett túra a szőlőhegyen, 9 km'],['13:00','Ebéd egy présháznál'],['16:00','Kóstoló három pincében']]],
+          ['VASÁRNAP','Hazaút','pince-hordok',[['reggel','Reggeli'],['10:00','Birtoklátogatás'],['11:00','Kijelentkezés']]]],
+   benne:[['2','Éjszaka félpanzióval','Bármelyik szobatípusban.'],['9 km','Vezetett túra','Túravezetővel, ebéddel.'],['3','Pince kóstolóval','Transzferrel.'],['✓','Kerékpár','Egy napra, díjmentesen.']]},
+  {id:'szuret', n:'Szüreti hétvége', k:['baratok','csalad'], kep:'cs-szuret', szezon:[[9,5],[10,18]], tipus:['hv'], ar:{hv:69900}, ej:2,
+   p:'Fél nap szüret a ház szőlőjében, préselés, mustkóstoló és szüreti vacsora.',
+   napok:[['PÉNTEK','Érkezés','hely-bisztro',[['14:00','Érkezés'],['19:00','Vacsora']]],
+          ['SZOMBAT','Szüret','cs-szuret',[['9:00','Szüret a ház szőlőjében, eszközökkel'],['13:00','Préselés, mustkóstoló'],['19:00','Szüreti vacsora zenével']]],
+          ['VASÁRNAP','Hazaút','pince-hordok',[['reggel','Reggeli'],['10:00','Pincelátogatás'],['11:00','Kijelentkezés, egy palack bor ajándékba']]]],
+   benne:[['2','Éjszaka félpanzióval','Bármelyik szobatípusban.'],['½','Nap szüret','Eszközökkel, kísérővel.'],['1','Szüreti vacsora','Szombat este, zenével.'],['1','Palack bor','Szobánként, hazavitelre.']]},
+];
+const TIPN = {hv:'péntek–vasárnap', hk:'vasárnap–kedd', kiem:'kiemelt hétvége', fix:'turnus'};
+
+/* szezonok és turnusok egy időablakban */
+function szakaszok(c, tol_, ig){
+  if (c.mindig) return [[tol_, ig]];
+  const ki = [];
+  for (let y = tol_.getFullYear()-1; y <= ig.getFullYear()+1; y++){
+    const s = D(y, ...c.szezon[0]); let e = D(y, ...c.szezon[1]); if (e < s) e = D(y+1, ...c.szezon[1]);
+    if (e >= tol_ && s <= ig) ki.push([s, e]);
+  }
+  return ki;
+}
+function turnusok(c, tol_, ig){
+  const ki = [];
+  szakaszok(c, add(tol_,-40), add(ig,40)).forEach(([s,e]) => {
+    if (c.fix){
+      c.fix.forEach(([a,b]) => { const y = s.getFullYear(); let st = D(y,...a); if (st < s) st = D(y+1,...a); let en = D(st.getFullYear(),...b); if (en < st) en = D(st.getFullYear()+1,...b);
+        if (st >= s && st <= e) ki.push({s:st, e:en, t:'fix', ar:c.ar.fix}); });
+      return;
+    }
+    for (let d = new Date(s); d <= e; d = add(d,1)){
+      if (d.getDay()===5 && c.tipus.includes('hv')){
+        const kiem = c.ar.kiem && d.getMonth()===10 && d.getDate()>=7 && d.getDate()<=13;
+        ki.push({s:new Date(d), e:add(d,2), t:kiem?'kiem':'hv', ar:kiem?c.ar.kiem:c.ar.hv});
+      }
+      if (d.getDay()===0 && c.tipus.includes('hk')) ki.push({s:new Date(d), e:add(d,2), t:'hk', ar:c.ar.hk});
+    }
+  });
+  const uniq = {}; return ki.filter(t => { const k = iso(t.s)+t.t; if (uniq[k]) return false; uniq[k]=1; return t.e >= tol_ && t.s <= ig; }).sort((a,b)=>a.s-b.s);
+}
+const kovetkezo = c => turnusok(c, MA, add(MA,400)).find(t => t.s >= MA);
+function mikorSzoveg(c){
+  if (c.mindig) return 'egész évben, bármelyik hétvégén vagy hétköznap';
+  const sz = szakaszok(c, MA, add(MA,400)).find(([s,e]) => e >= MA);
+  if (!sz) return '';
+  const s = sz[0] < MA ? MA : sz[0];
+  return (sz[0] <= MA ? 'most foglalható, ' : '') + tol(s, sz[1]);
+}
+function minAr(c){ return Math.min(...Object.values(c.ar)); }
+
+/* ---------- nyitókép: foglalósáv ---------- */
+const fErk = document.getElementById('fErk'), fTav = document.getElementById('fTav'), fFo = document.getElementById('fFo'), fCs = document.getElementById('fCs');
+let kovPentek = add(MA, 1); while (kovPentek.getDay() !== 5) kovPentek = add(kovPentek, 1);
+fErk.min = iso(MA); fTav.min = iso(add(MA,1));
+fErk.value = iso(kovPentek); fTav.value = iso(add(kovPentek,2));
+function foglaloFrissit(valtozott){
+  let e = isoBol(fErk.value) || kovPentek; if (e < MA) e = MA;
+  let t = isoBol(fTav.value) || add(e,2);
+  if (t <= e || valtozott === 'erk' && ejek(e,t) > 14) t = add(e, 2);
+  fErk.value = iso(e); fTav.value = iso(t); fTav.min = iso(add(e,1));
+  document.getElementById('fErkK').textContent = NAPN[e.getDay()];
+  document.getElementById('fTavK').textContent = NAPN[t.getDay()];
+  document.getElementById('fEj').textContent = ejek(e,t) + ' éjszaka';
+  const elozo = fCs.value;
+  const opc = [['', 'Csak szállás']];
+  CSOM.forEach(c => { const tr = turnusok(c, e, add(e,1)).find(x => azonos(x.s, e)); if (tr) opc.push([c.id, c.n]); });
+  fCs.innerHTML = opc.map(([v,n]) => `<option value="${v}">${n}</option>`).join('');
+  if (opc.some(o => o[0]===elozo)) fCs.value = elozo;
+  const db = opc.length - 1;
+  document.getElementById('fCsK').textContent = db ? `${db} csomag indul ezen a napon` : 'ezen a napon nem indul csomag';
+}
+fErk.addEventListener('change', () => foglaloFrissit('erk'));
+fTav.addEventListener('change', () => foglaloFrissit('tav'));
+foglaloFrissit();
+document.getElementById('foglalo').addEventListener('submit', ev => {
+  ev.preventDefault();
+  const e = isoBol(fErk.value), t = isoBol(fTav.value), fo = +fFo.value;
+  if (fCs.value){ location.hash = `#/csomag/${fCs.value}?t=${iso(e)}&fo=${fo}`; return; }
+  K.erk = e; K.tav = t; K.fo = Math.min(fo, SZOBA.find(s => s.id===K.szoba).fo);
+  if (fo > 2 && K.szoba === 'ketagyas'){ K.szoba = fo > 3 ? 'csaladi' : 'haromagyas'; K.fo = fo; }
+  kalk();
+  document.getElementById('szobak').scrollIntoView({behavior:'smooth'});
+  const k = document.getElementById('kalk'); k.classList.add('villan'); setTimeout(() => k.classList.remove('villan'), 1600);
+});
+
+/* ---------- társaság szerint + idősáv + kártyák ---------- */
+let szuroK = 'mind', mindLatszik = false;
+document.querySelectorAll('[data-db]').forEach(el => { const n = CSOM.filter(c => c.k.includes(el.dataset.db)).length; el.textContent = n + ' ajánlat'; });
+const ABL0 = D(MA.getFullYear(), MA.getMonth()+1, 1), ABL1 = add(D(MA.getFullYear(), MA.getMonth()+13, 1), -1);
+const hoPoz = d => { const m = (d.getFullYear()-ABL0.getFullYear())*12 + d.getMonth() - ABL0.getMonth(); const dim = new Date(d.getFullYear(), d.getMonth()+1, 0).getDate(); return m + (d.getDate()-1)/dim; };
+document.getElementById('savFej').innerHTML = `<span>${ABL0.getFullYear()}. ${HOF[ABL0.getMonth()]} – ${ABL1.getFullYear()}. ${HOF[ABL1.getMonth()]}</span>` +
+  Array.from({length:12}, (_,i) => { const d = D(ABL0.getFullYear(), ABL0.getMonth()+1+i, 1); return `<span class="${d.getMonth()===0||i===0?'ev':''}">${d.getMonth()===0?d.getFullYear()+' ':''}${HO[d.getMonth()]}</span>`; }).join('');
+const savTest = document.getElementById('savTest');
+const rendezett = [...CSOM].sort((a,b) => { const ka = kovetkezo(a), kb = kovetkezo(b); if (a.mindig !== b.mindig) return a.mindig ? 1 : -1; return (ka?ka.s:Infinity) - (kb?kb.s:Infinity); });
+rendezett.forEach(c => {
+  const s = document.createElement('div'); s.className = 'sav-sor'; s.dataset.k = c.k.join(' '); s.tabIndex = 0; s.setAttribute('role','link');
+  s.innerHTML = `<div class="nev">${c.n}</div><div class="pal">` + szakaszok(c, ABL0, ABL1).map(([a,b]) => {
+    const x = Math.max(0, hoPoz(a)), y = Math.min(12, hoPoz(b) + 1/30);
+    return `<i class="${c.mindig?'mindig':''}" style="left:${x/12*100}%;width:${Math.max(.6,(y-x)/12*100)}%" title="${c.mindig?'egész évben':tol(a,b)}"></i>`;
+  }).join('') + `</div>`;
+  s.onclick = () => location.hash = '#/csomag/' + c.id;
+  s.onkeydown = e => { if (e.key==='Enter') s.onclick(); };
+  savTest.appendChild(s);
+});
+savTest.insertAdjacentHTML('beforeend', `<span class="ma" style="left:calc(230px + (100% - 230px) * ${hoPoz(MA)/12})"><span>ma, ${fmt(MA)}</span></span>`);
+function kartya(c){
+  const kov = kovetkezo(c);
+  return `<a class="csom" data-k="${c.k.join(' ')}" href="#/csomag/${c.id}"><img src="/demo/szekeres-borhotel/assets/foto/${c.kep}.webp" alt="" loading="lazy"><div class="b"><div class="mikor">${mikorSzoveg(c)}</div><h3>${c.n}</h3><p>${c.p}</p><div class="ar"><div><b>${ft(minAr(c))}-tól</b><small>/fő, ${c.ej} éj, félpanzióval${kov && !c.mindig ? ' · legközelebb ' + fmt(kov.s) : ''}</small></div><span>Részletek →</span></div></div></a>`;
+}
+document.getElementById('kartyak').innerHTML = rendezett.map(kartya).join('');
+function szur(k){
+  szuroK = k;
+  document.querySelectorAll('#szuro button').forEach(s => s.classList.toggle('on', s.dataset.k===k));
+  document.querySelectorAll('.ajto').forEach(s => s.classList.toggle('on', s.dataset.k===k));
+  document.querySelectorAll('.sav-sor').forEach(s => s.classList.toggle('halv', k!=='mind' && !s.dataset.k.includes(k)));
+  let n = 0, ossz = 0;
+  document.querySelectorAll('#kartyak .csom').forEach(s => { const ok = k==='mind' || s.dataset.k.includes(k); if (ok) ossz++; const lat = ok && (mindLatszik || n < 4); if (lat) n++; s.classList.toggle('rejt', !lat); });
+  const g = document.getElementById('tobbGomb'); g.parentNode.style.display = ossz > 4 ? '' : 'none';
+  g.textContent = mindLatszik ? 'Kevesebb ajánlat' : `Összes ajánlat (${ossz})`;
+}
+document.querySelectorAll('#szuro button').forEach(s => s.onclick = () => szur(s.dataset.k));
+document.getElementById('tobbGomb').onclick = () => { mindLatszik = !mindLatszik; szur(szuroK); };
+document.querySelectorAll('.ajto').forEach(a => a.onclick = () => {
+  if (a.dataset.k === 'cegek'){ document.getElementById('cegek').scrollIntoView({behavior:'smooth'}); return; }
+  szur(a.dataset.k); document.getElementById('ajanlatok').scrollIntoView({behavior:'smooth'});
+});
+szur('mind');
+
+/* ---------- heti programok ---------- */
+const HETI = {
+  1:[['17:00','Borkóstoló, 5 tétel','A ház borai a pincében · 5 200 Ft']],
+  2:[['10:30','Birtoklátogatás','Hordós pince és palackozó · 2 800 Ft']],
+  3:[null,'Szabad nap','Kerékpár a recepción, termálfürdő 15% kedvezménnyel'],
+  4:[['10:30','Birtoklátogatás','2 800 Ft'],['17:00','Borkóstoló, 5 tétel','5 200 Ft']],
+  5:[['20:30','Kvízest','A borbárban · díjmentes']],
+  6:[['10:00','Birtoklátogatás','2 800 Ft'],['17:00','Borkóstoló, 5 tétel','5 200 Ft'],['21:00','Késő esti kóstoló','Rosé és fröccs a borbárban · 3 900 Ft']],
+  0:[['9:30','Vezetett túra a szőlőhegyen','9 km · 2 500 Ft','tura']],
+};
+const ESEM = { // csomagvendégeknek, napra lebontva
+  marton:{5:['18:30','Pincejárás libafalatokkal','8 bor 3 pincében'],6:['18:00','Libavacsora élőzenével','újborral 21 óráig'],1:['18:00','Libavacsora élőzenével','hétköznapi turnus']},
+  disznotor:{6:['8:00','Disznótoros reggeli','a présház udvarán']},
+  unnepkozi:{x:['19:00','Ötfogásos borvacsora','Két ünnep között csomag']},
+  szilveszter:{dec31:['19:00','Szilveszteri gálavacsora','éjféli pezsgő a pincesoron']},
+  bortura:{6:['9:30','Bortúra három pincével','túravezetővel, transzferrel']},
+  szuret:{6:['9:00','Szüret a ház szőlőjében','préselés, mustkóstoló']},
+};
+let hetEltol = 0;
+function het(){
+  let hetfo = add(MA, -((MA.getDay()+6)%7)); hetfo = add(hetfo, hetEltol*7);
+  const vas = add(hetfo, 6);
+  document.getElementById('hetCim').textContent = hetEltol ? 'Jövő héten a szállodában' : 'Ezen a héten a szállodában';
+  const futo = CSOM.filter(c => !c.mindig && turnusok(c, hetfo, vas).length);
+  document.getElementById('hetLead').textContent = `${tol(hetfo, vas)} A heti borkóstolók és birtoklátogatások mellett` + (futo.length ? ` most fut: ${futo.map(c=>c.n.toLowerCase()).join(', ')}.` : ' most nincs csomagprogram.');
+  document.getElementById('hetRacs').innerHTML = Array.from({length:7}, (_,i) => {
+    const d = add(hetfo, i), wd = d.getDay();
+    const el = [], perc = t => { const m = /^(\d+):(\d+)/.exec(t||''); return m ? +m[1]*60 + +m[2] : 9999; };
+    const tesz = (t, html) => el.push([perc(t), html]);
+    (HETI[wd]||[]).forEach(x => {
+      if (!Array.isArray(x)) return;
+      const tura = x[3]==='tura', ben = d.getMonth()>=3 && d.getMonth()<=9;
+      tesz(x[0], `<div class="prg ${tura && !ben ? 'szezon':''}"><time>${x[0]}</time><b>${x[1]}</b><small>${tura && !ben ? 'vasárnaponként, ápr. – okt.' : x[2]}</small></div>`);
+    });
+    if (HETI[wd] && HETI[wd][0] === null) tesz(null, `<div class="prg szabad"><b style="color:#d3dbd4">${HETI[wd][1]}</b><small>${HETI[wd][2]}</small></div>`);
+    const kul = e => tesz(e[0], `<div class="prg kul"><time>${e[0]}</time><b>${e[1]}</b><small>${e[2]}</small></div>`);
+    CSOM.forEach(c => { const es = ESEM[c.id]; if (!es) return;
+      const tr = turnusok(c, add(d,-3), add(d,3)).filter(t => d >= t.s && d < t.e);
+      if (!tr.length) return;
+      if (es.dec31){ if (d.getMonth()===11 && d.getDate()===31) kul(es.dec31); }
+      else if (es.x && azonos(d, tr[0].s)) kul(es.x);
+      else if (es[wd] && tr.some(t => t.t !== 'hk' || wd === 1)) kul(es[wd]);
+    });
+    const prg = el.sort((x,y) => x[0]-y[0]).map(x => x[1]).join('');
+    const ma = azonos(d, MA);
+    return `<div class="nap ${ma?'ma-nap':''} ${d<MA?'mult':''}"><div class="nf"><b>${NAPN[wd][0].toUpperCase()+NAPN[wd].slice(1)}</b><span>${fmt(d)}${ma?' · ma':''}</span></div>${prg}</div>`;
+  }).join('');
+  document.querySelectorAll('#hetSzuro button').forEach(b => b.classList.toggle('on', +b.dataset.h===hetEltol));
+}
+document.querySelectorAll('#hetSzuro button').forEach(b => b.onclick = () => { hetEltol = +b.dataset.h; het(); });
+het();
+
+/* ---------- szobák + kalkulátor ---------- */
+const SZOBA = [
+  {id:'ketagyas', n:'Kétágyas', kep:'szoba-ketagyas', p:'Franciaágy vagy két külön ágy, zuhany. Hat szoba teraszos, a szőlőhegyre néz.', hv:[41900,37900], hk:[35900,32500], fo:2, terasz:1},
+  {id:'haromagyas', n:'Háromágyas', kep:'szoba-haromagyas', p:'Franciaágy és egy külön ágy, zuhanyfülke. Az udvarra néz.', hv:[58900,53000], hk:[50900,45900], fo:3},
+  {id:'csaladi', n:'Családi kuckós', kep:'szoba-csaladi', p:'Kétágyas szoba hálófülkével két nagyobb vagy három kisebb gyereknek.', hv:[63900,57500], hk:[55500,49900], fo:4},
+  {id:'egyagyas', n:'Egyágyas', kep:'szoba-egyagyas', p:'Kisebb szoba egy főre, íróasztallal. Üzleti utakra is.', hv:[32900,29500], hk:[28500,25500], fo:1},
+];
+const FP = 8500, IFA = 500, TERASZ = 4500;
+const kiemelt = d => (d.getMonth()===11 && d.getDate()>=27) || (d.getMonth()===0 && d.getDate()===1) || (d.getMonth()===7 && d.getDate()<=20);
+const K = {szoba:'ketagyas', erk:kovPentek, tav:add(kovPentek,2), fo:2, fp:true, terasz:false};
+document.getElementById('szobaLista').innerHTML = SZOBA.map(s => `<button type="button" class="szoba" data-id="${s.id}"><img src="/demo/szekeres-borhotel/assets/foto/${s.kep}.webp" alt="${s.n} szoba" loading="lazy"><div class="b"><h3>${s.n}</h3><p>${s.p}</p><div class="ar"><b>${ft(s.hk[1])}</b>-tól / éj · max. ${s.fo} fő</div></div></button>`).join('');
+document.querySelectorAll('.szoba').forEach(e => e.onclick = () => { K.szoba = e.dataset.id; K.fo = Math.min(Math.max(K.fo,1), SZOBA.find(s=>s.id===K.szoba).fo); kalk(); });
+function szamol(){
+  const s = SZOBA.find(x => x.id===K.szoba), n = ejek(K.erk, K.tav), sav = n > 1 ? 1 : 0;
+  let hv = 0, hk = 0, hvAr = 0, hkAr = 0, kiem = 0;
+  for (let d = new Date(K.erk); d < K.tav; d = add(d,1)){
+    const vege = d.getDay()===5 || d.getDay()===6, ar = (vege ? s.hv : s.hk)[sav];
+    if (vege){ hv++; hvAr += ar; } else { hk++; hkAr += ar; }
+    if (kiemelt(d)) kiem += ar * .15;
+  }
+  const fp = K.fp ? FP*K.fo*n : 0, ifa = IFA*K.fo*n, ter = (K.terasz && s.terasz) ? TERASZ*n : 0;
+  return {s, n, hv, hk, hvAr, hkAr, kiem, fp, ifa, ter, ossz: hvAr+hkAr+kiem+fp+ifa+ter};
+}
+function kalk(){
+  const r = szamol(), s = r.s;
+  document.querySelectorAll('.szoba').forEach(e => e.classList.toggle('on', e.dataset.id===K.szoba));
+  const hiba = r.n < 1 ? 'A távozás legyen az érkezés után.' : r.n > 14 ? 'Tizennégy éjszakánál hosszabb tartózkodásra kérjen ajánlatot.' : '';
+  document.getElementById('kalk').innerHTML = `<h3>${s.n} szoba</h3>
+    <div class="sor"><span>Érkezés</span><input type="date" id="kErk" value="${iso(K.erk)}" min="${iso(MA)}" aria-label="Érkezés"></div>
+    <div class="sor"><span>Távozás</span><input type="date" id="kTav" value="${iso(K.tav)}" min="${iso(add(K.erk,1))}" aria-label="Távozás"></div>
+    <div class="sor"><span>Felnőttek</span><div class="lep"><button type="button" data-a="fo-" ${K.fo<=1?'disabled':''} aria-label="Kevesebb">−</button>${K.fo}<button type="button" data-a="fo+" ${K.fo>=s.fo?'disabled':''} aria-label="Több">+</button></div></div>
+    <div class="sor"><span>Ellátás</span><div class="kapcs"><button type="button" class="${K.fp?'on':''}" data-a="fp1">Félpanzió</button><button type="button" class="${K.fp?'':'on'}" data-a="fp0">Csak reggeli</button></div></div>
+    ${s.terasz?`<div class="sor"><span>Teraszos szoba</span><div class="kapcs"><button type="button" class="${K.terasz?'on':''}" data-a="t1">Kérem</button><button type="button" class="${K.terasz?'':'on'}" data-a="t0">Mindegy</button></div></div>`:''}
+    ${hiba ? `<p class="hiba">${hiba}</p>` : `<div style="margin-top:14px">
+    ${r.hv?`<div class="tetel"><span>Péntek, szombat éj: ${r.hv} × ${ft(r.hvAr/r.hv)}</span><span>${ft(r.hvAr)}</span></div>`:''}
+    ${r.hk?`<div class="tetel"><span>Vasárnap–csütörtök éj: ${r.hk} × ${ft(r.hkAr/r.hk)}</span><span>${ft(r.hkAr)}</span></div>`:''}
+    ${r.kiem?`<div class="tetel"><span>Kiemelt időszak, +15%</span><span>${ft(r.kiem)}</span></div>`:''}
+    ${r.fp?`<div class="tetel"><span>Félpanzió, ${K.fo} fő × ${r.n} éj</span><span>${ft(r.fp)}</span></div>`:''}
+    ${r.ter?`<div class="tetel"><span>Terasz a szőlőhegyre, ${r.n} éj</span><span>${ft(r.ter)}</span></div>`:''}
+    <div class="tetel"><span>Idegenforgalmi adó, ${K.fo} fő × ${r.n} éj</span><span>${ft(r.ifa)}</span></div></div>
+    <div class="osszeg"><span>Összesen, ${r.n} éjszaka</span><b>${ft(r.ossz)}</b></div>`}
+    <p class="megj">${r.n===1?'Két éjszakától kedvezőbb az éjszakánkénti ár. ':''}A péntek és szombat éjszaka hétvégi áras. Dec. 27. – jan. 1. és aug. 1–20. között +15%. Csomagban a programokkal együtt gyakran kedvezőbb.</p>
+    <button class="btn zold" type="button" id="kFogl" ${hiba?'disabled style="opacity:.5"':''}>Foglalási kérés ezekkel az adatokkal</button>`;
+  document.getElementById('kErk').onchange = e => { const d = isoBol(e.target.value); if (!d) return; K.erk = d < MA ? MA : d; if (K.tav <= K.erk) K.tav = add(K.erk, 2); kalk(); };
+  document.getElementById('kTav').onchange = e => { const d = isoBol(e.target.value); if (!d) return; K.tav = d; kalk(); };
+  document.querySelectorAll('#kalk [data-a]').forEach(b => b.onclick = () => { const a = b.dataset.a;
+    if (a==='fo-') K.fo = Math.max(1,K.fo-1); if (a==='fo+') K.fo = Math.min(s.fo,K.fo+1);
+    if (a==='fp1') K.fp = true; if (a==='fp0') K.fp = false; if (a==='t1') K.terasz = true; if (a==='t0') K.terasz = false; kalk(); });
+  const fg = document.getElementById('kFogl');
+  if (!hiba) fg.onclick = () => ablakNyit('Foglalási kérés', [['Szoba', s.n + (K.terasz && s.terasz ? ', teraszos' : '')],['Érkezés', fmtN(K.erk)],['Távozás', fmtN(K.tav)],['Vendégek', K.fo + ' felnőtt'],['Ellátás', K.fp ? 'félpanzió' : 'reggeli'],['Végösszeg', ft(r.ossz)]]);
+}
+kalk();
+
+/* ---------- cégeknek ---------- */
+document.getElementById('cHo').innerHTML = Array.from({length:12}, (_,i) => { const d = D(MA.getFullYear(), MA.getMonth()+2+i, 1); return `<option>${d.getFullYear()}. ${HOF[d.getMonth()]}</option>`; }).join('');
+document.querySelectorAll('#cChip button').forEach(b => b.onclick = () => b.classList.toggle('on'));
+document.getElementById('cegUrlap').addEventListener('submit', e => {
+  e.preventDefault();
+  const f = e.target, let_ = document.getElementById('cLet').value, ho = document.getElementById('cHo').value, nev = document.getElementById('cNev').value;
+  f.innerHTML = `<h3>Ajánlatkérés</h3><div class="koszi"><b>Köszönjük, megkaptuk.</b><p style="color:#cfd6cf;margin:0 0 18px">${nev.replace(/[<>&]/g,'')} részére ${let_} főre, ${ho.toLowerCase()} hónapra egy munkanapon belül küldünk ajánlatot a megadott e-mail-címre.</p><button class="btn feher" type="button" onclick="location.reload()">Új ajánlatkérés</button></div>`;
+});
+
+/* ---------- foglalási kérés ablak ---------- */
+const ablak = document.getElementById('ablak');
+function ablakNyit(cim, sorok){
+  document.getElementById('ablakBel').innerHTML = `<button class="x" type="button" aria-label="Bezárás" onclick="ablak.close()">×</button>
+    <h3>${cim}</h3><p style="margin:0;color:var(--mut);font-size:15px">A recepció egy munkanapon belül visszaigazolja a szabad szobát és a végösszeget. A foglalás a visszaigazolás és az előleg után érvényes.</p>
+    <div class="osszegzo">${sorok.map(([a,b]) => `<div><span>${a}</span><b>${b}</b></div>`).join('')}</div>
+    <form id="ablakUrlap"><div class="ket"><div><label for="aNev">Név</label><input id="aNev" required autocomplete="name"></div><div><label for="aTel">Telefon</label><input id="aTel" type="tel" required autocomplete="tel"></div></div>
+    <label for="aMail">E-mail</label><input id="aMail" type="email" required autocomplete="email">
+    <label for="aMegj">Megjegyzés</label><textarea id="aMegj" rows="2" placeholder="Például ételérzékenység, érkezés ideje"></textarea>
+    <div class="gombok"><button class="btn ghost" type="button" onclick="ablak.close()">Mégse</button><button class="btn zold" type="submit">Kérés elküldése</button></div></form>`;
+  document.getElementById('ablakUrlap').onsubmit = e => { e.preventDefault();
+    const mail = document.getElementById('aMail').value.replace(/[<>&]/g,'');
+    document.getElementById('ablakBel').innerHTML = `<button class="x" type="button" aria-label="Bezárás" onclick="ablak.close()">×</button><h3>Köszönjük, megkaptuk.</h3><p style="color:var(--mut)">A foglalási kérés összefoglalóját elküldtük a(z) ${mail} címre. A recepció egy munkanapon belül válaszol a visszaigazolással és az előleg részleteivel.</p><div class="osszegzo">${sorok.map(([a,b]) => `<div><span>${a}</span><b>${b}</b></div>`).join('')}</div><button class="btn zold" type="button" style="width:100%" onclick="ablak.close()">Rendben</button>`; };
+  ablak.showModal();
+}
+ablak.addEventListener('click', e => { if (e.target === ablak) ablak.close(); });
+
+/* ---------- csomagoldal ---------- */
+const P = {c:null, ho:null, val:null, fo:2, terasz:false, hossz:0, honapok:[]};
+const HOSSZ = 19500;
+function csomagOldal(id){
+  const c = CSOM.find(x => x.id===id) || CSOM[0], q = Q();
+  P.c = c; P.fo = Math.min(4, Math.max(1, +q.get('fo') || 2)); P.terasz = false; P.hossz = 0;
+  const ig = add(MA, c.mindig ? 120 : 400);
+  const tr = turnusok(c, add(MA,-60), ig);
+  const jovo = tr.filter(t => t.s >= MA);
+  const kert = q.get('t') ? isoBol(q.get('t')) : null;
+  P.val = (kert && jovo.find(t => azonos(t.s, kert))) || jovo[0] || null;
+  const hok = {}; jovo.forEach(t => hok[t.s.getFullYear()*12+t.s.getMonth()] = 1);
+  P.honapok = Object.keys(hok).map(Number).sort((a,b)=>a-b);
+  P.ho = P.val ? P.val.s.getFullYear()*12 + P.val.s.getMonth() : MA.getFullYear()*12 + MA.getMonth();
+  document.getElementById('pKep').src = `/demo/szekeres-borhotel/assets/foto/${c.kep}.webp`;
+  document.getElementById('pMorzsa').textContent = c.n;
+  document.getElementById('pCim').textContent = c.n;
+  document.getElementById('pLeir').textContent = c.p;
+  document.title = `${c.n} – Szekeres Borhotel | ProjectEdge demó`;
+  const sz = szakaszok(c, MA, add(MA,400)).find(([s,e]) => e >= MA);
+  document.getElementById('pGyors').innerHTML = `<div><b>${c.ej} éjszaka</b>${c.fix ? 'fix turnusokban' : c.tipus.map(t=>TIPN[t]).join(' vagy ')}</div><div><b>${ft(minAr(c))}/fő-től</b>félpanzióval, programokkal</div><div><b>${c.mindig ? 'egész évben' : !sz ? '' : sz[0] > MA ? tol(sz[0], sz[1]) : fmt(sz[1]).slice(0,-1) + '-ig'}</b>${c.mindig || !sz || sz[0] <= MA ? 'foglalható' : 'a következő szezon'}</div>`;
+  const reszek = [];
+  if (c.tipus && c.tipus.includes('hv')) reszek.push(`hétvégén péntektől vasárnapig ${ft(c.ar.hv)}/fő`);
+  if (c.tipus && c.tipus.includes('hk')) reszek.push(`hétköznap vasárnaptól keddig ${ft(c.ar.hk)}/fő`);
+  if (c.fix) reszek.push(`fix turnusokban ${ft(c.ar.fix)}/fő`);
+  document.getElementById('pTurnLead').textContent = 'Az ár ' + reszek.join(', ') + '.' + (c.ar.kiem ? ` A november 11-hez legközelebbi hétvége kiemelt, ${ft(c.ar.kiem)}/fő.` : '') + ' Kattintson egy csíkra a naptárban.';
+  document.getElementById('jelm').innerHTML = (c.tipus||[]).map(t => `<span><i style="background:${t==='hv'?'var(--zold)':'#7f9a62'}"></i>${t==='hv'?'Péntek–vasárnap':'Vasárnap–kedd'}</span>`).join('') + (c.fix?'<span><i style="background:var(--zold)"></i>Turnus</span>':'') + (c.ar.kiem?'<span><i style="background:var(--must2)"></i>Kiemelt hétvége</span>':'') + '<span><i style="background:#d9dcd6"></i>Lezajlott</span>';
+  document.getElementById('pNapokLead').textContent = c.fix ? 'Mindkét turnus azonos programmal.' : (c.tipus.includes('hk') ? 'A hétvégi turnus. Hétköznap ugyanez vasárnaptól keddig.' : 'A péntektől vasárnapig tartó turnus.');
+  document.getElementById('pNapok').innerHTML = c.napok.map(([nn, cim, kep, sorok]) => `<div class="hn"><img src="/demo/szekeres-borhotel/assets/foto/${kep}.webp" alt="" loading="lazy"><div class="b"><div class="nn">${nn}</div><h3>${cim}</h3><ul>${sorok.map(([t,x]) => `<li><time>${t}</time>${x}</li>`).join('')}</ul></div></div>`).join('');
+  document.getElementById('pBenne').innerHTML = c.benne.map(([i,b,s]) => `<div><i>${i}</i><b>${b}</b><span>${s}</span></div>`).join('') + `<div><i>+</i><b>Nincs benne</b><span>Az idegenforgalmi adó (${ft(IFA)}/fő/éj) és a 10% szervizdíj.</span></div><div><i>✓</i><b>Parkolás, wifi</b><span>A szálloda udvarán, díjmentesen.</span></div><div><i>✓</i><b>Borbár</b><span>Biliárd, csocsó és társasjátékok.</span></div><div><i>✓</i><b>Lemondás</b><span>Az érkezés előtt 7 napig díjmentes.</span></div>`;
+  document.getElementById('pTovabb').innerHTML = rendezett.filter(x => x.id!==c.id).slice(0,3).map(kartya).join('');
+  naptar(); valasztott();
+}
+function naptar(){
+  const c = P.c, y = Math.floor(P.ho/12), m = P.ho%12;
+  document.getElementById('hoCim').textContent = `${y}. ${HOF[m]}`;
+  const elso = D(y, m+1, 1), kezd = add(elso, -((elso.getDay()+6)%7));
+  const tr = turnusok(c, add(kezd,-3), add(kezd,45));
+  const cellak = Array.from({length:42}, (_,i) => add(kezd,i));
+  const sorDb = cellak[35].getMonth() === m ? 6 : 5;
+  let h = ['H','K','Sze','Cs','P','Szo','V'].map(x => `<div class="fej">${x}</div>`).join('');
+  for (let w = 0; w < sorDb; w++){
+    const het_ = cellak.slice(w*7, w*7+7);
+    let sor = het_.map(d => `<div class="hnap ${d.getMonth()!==m?'mas':''} ${d<MA&&d.getMonth()===m?'mult':''} ${azonos(d,MA)?'ma2':''}">${d.getDate()}</div>`).join('');
+    tr.forEach((t,i) => {
+      const a0 = Math.round((t.s - het_[0])/864e5), b0 = Math.round((t.e - het_[0])/864e5);
+      const a = Math.max(a0, 0), b = Math.min(b0, 6); if (a > b) return;
+      const volt = t.s < MA, val = P.val && azonos(t.s, P.val.s) && t.t === P.val.t;
+      const cimke = a === a0 ? (volt ? 'Lezajlott' : t.t==='hk' ? '' : (t.t==='kiem' ? 'Kiemelt · ' : '') + ft(t.ar).replace(' Ft','') + ' Ft/fő' + (val?' · kiválasztva':'')) : '';
+      sor += `<button type="button" class="turnus ${volt?'volt':t.t} ${val?'val':''}" ${volt?'disabled':''} data-t="${iso(t.s)}" data-tt="${t.t}" style="left:calc(${a/7*100}% + 3px);width:calc(${(b-a+1)/7*100}% - 6px)" aria-label="${tol(t.s,t.e)}, ${TIPN[t.t]}">${cimke}</button>`;
+    });
+    h += `<div class="hsor">${sor}</div>`;
+  }
+  const r = document.getElementById('hoRacs'); r.innerHTML = h;
+  r.querySelectorAll('.turnus:not(.volt)').forEach(b => b.onclick = () => { P.val = tr.find(t => iso(t.s)===b.dataset.t && t.t===b.dataset.tt); naptar(); valasztott(); });
+  const i = P.honapok.indexOf(P.ho);
+  document.getElementById('hoElo').disabled = !(P.honapok.length && P.ho > P.honapok[0]);
+  document.getElementById('hoKov').disabled = !(P.honapok.length && P.ho < P.honapok[P.honapok.length-1]);
+}
+document.getElementById('hoElo').onclick = () => { const e = P.honapok.filter(x => x < P.ho); if (e.length){ P.ho = e[e.length-1]; naptar(); } };
+document.getElementById('hoKov').onclick = () => { const k = P.honapok.find(x => x > P.ho); if (k !== undefined){ P.ho = k; naptar(); } };
+function valasztott(){
+  const el = document.getElementById('valasztott'), c = P.c, t = P.val;
+  if (!t){ el.innerHTML = `<div class="mikor">Nincs szabad turnus</div><h3>A következő szezon később nyílik</h3><p style="color:var(--mut)">Kérjen értesítést a recepción, vagy válasszon másik ajánlatot.</p><a class="btn zold" href="#/?s=ajanlatok">Ajánlatok</a>`; return; }
+  const n = ejek(t.s, t.e) + P.hossz, alap = t.ar * P.fo, hossz = HOSSZ * P.fo * P.hossz, ifa = IFA * P.fo * n, ter = P.terasz ? TERASZ * n : 0, ossz = alap + hossz + ifa + ter;
+  const tav = add(t.e, P.hossz);
+  el.innerHTML = `<div class="mikor">Kiválasztva · ${TIPN[t.t]}</div><h3>${tol(t.s, tav)}</h3>
+    <p style="color:var(--mut);font-size:15px;margin:0 0 10px">${fmtN(t.s)} – ${fmtN(tav)}, félpanzióval</p>
+    <div class="arsor"><span>Felnőttek</span><div class="lep"><button type="button" data-a="fo-" ${P.fo<=1?'disabled':''} aria-label="Kevesebb">−</button>${P.fo}<button type="button" data-a="fo+" ${P.fo>=4?'disabled':''} aria-label="Több">+</button></div></div>
+    <div class="arsor"><span>Hosszabbítás</span><div class="lep"><button type="button" data-a="h-" ${P.hossz<=0?'disabled':''} aria-label="Kevesebb éjszaka">−</button>+${P.hossz} éj<button type="button" data-a="h+" ${P.hossz>=2?'disabled':''} aria-label="Több éjszaka">+</button></div></div>
+    <div class="arsor"><span>Teraszos szoba</span><div class="kapcs"><button type="button" class="${P.terasz?'on':''}" data-a="t1">Kérem</button><button type="button" class="${P.terasz?'':'on'}" data-a="t0">Mindegy</button></div></div>
+    <div class="arsor"><span>Csomagár, ${P.fo} fő × ${ft(t.ar)}</span><span>${ft(alap)}</span></div>
+    ${P.hossz?`<div class="arsor"><span>Hosszabbítás, ${P.fo} fő × ${P.hossz} éj</span><span>${ft(hossz)}</span></div>`:''}
+    ${ter?`<div class="arsor"><span>Terasz, ${n} éj</span><span>${ft(ter)}</span></div>`:''}
+    <div class="arsor"><span>Idegenforgalmi adó, ${P.fo} fő × ${n} éj</span><span>${ft(ifa)}</span></div>
+    <div class="arsor nagy"><span>Összesen</span><b>${ft(ossz)}</b></div>
+    <p style="font-size:13px;color:var(--mut);margin:6px 0 18px">Az étteremben felszolgált ételekre és italokra 10% szervizdíj kerül.</p>
+    <button class="btn zold" type="button" id="pFogl">Ezt a turnust foglalom</button>`;
+  el.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { const a = b.dataset.a;
+    if (a==='fo-') P.fo = Math.max(1,P.fo-1); if (a==='fo+') P.fo = Math.min(4,P.fo+1);
+    if (a==='h-') P.hossz = Math.max(0,P.hossz-1); if (a==='h+') P.hossz = Math.min(2,P.hossz+1);
+    if (a==='t1') P.terasz = true; if (a==='t0') P.terasz = false; valasztott(); });
+  document.getElementById('pFogl').onclick = () => ablakNyit('Foglalási kérés', [['Csomag', c.n],['Érkezés', fmtN(t.s)],['Távozás', fmtN(tav)],['Vendégek', P.fo + ' felnőtt'],['Szoba', P.terasz ? 'teraszos kétágyas' : 'a recepció javasolja'],['Végösszeg', ft(ossz)]]);
+}
+
+/* ---------- útvonal, fejléc, menü ---------- */
+const fej = document.getElementById('fej'), mobNav = document.getElementById('mobNav'), menuGomb = document.getElementById('menuGomb');
+function menu(nyit){ mobNav.classList.toggle('nyitva', nyit); menuGomb.setAttribute('aria-expanded', nyit); }
+menuGomb.onclick = () => menu(!mobNav.classList.contains('nyitva'));
+mobNav.addEventListener('click', e => { if (e.target.closest('a')) menu(false); });
+function fejFrissit(){ fej.classList.toggle('tomor', scrollY > 40); }
+let elozoOldal = null;
+function ut(){
+  const h = location.hash || '#/', path = h.slice(1).split('?')[0], parts = path.split('/').filter(Boolean);
+  const csom = parts[0] === 'csomag';
+  document.body.classList.toggle('aloldal', csom);
+  if (csom){ csomagOldal(parts[1]); scrollTo({top:0, behavior:'instant'}); }
+  else {
+    document.title = 'Szekeres Borhotel, Mór – borhotel a pincesor mellett | ProjectEdge demó';
+    const s = Q().get('s');
+    if (s){ const el = document.getElementById(s); if (el) requestAnimationFrame(() => el.scrollIntoView({behavior: elozoOldal === 'fo' ? 'smooth' : 'instant'})); }
+    else if (elozoOldal === 'csomag') scrollTo({top:0, behavior:'instant'});
+  }
+  elozoOldal = csom ? 'csomag' : 'fo';
+  fejFrissit();
+}
+document.addEventListener('click', e => { const a = e.target.closest('a[href^="#/?s="]'); if (a && location.hash === a.getAttribute('href')){ e.preventDefault(); const el = document.getElementById(a.getAttribute('href').split('s=')[1]); if (el) el.scrollIntoView({behavior:'smooth'}); } });
+addEventListener('hashchange', ut); addEventListener('scroll', fejFrissit, {passive:true}); ut();
+</script>
+</body>
+</html>

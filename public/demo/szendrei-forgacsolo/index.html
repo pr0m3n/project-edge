@@ -1,0 +1,767 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Szendrei Forgácsoló Kft. – CNC forgácsolás rajz alapján | ProjectEdge demó</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Kitalált forgácsoló üzem bemutató oldala a ProjectEdge-től: műszaki rajzlap nyitókép, gyártási kísérőlap, anyagjelölés-átbélyegzés és méretellenőrző a géppark munkatereivel.">
+<link rel="icon" href="/demo/szendrei-forgacsolo/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/demo/szendrei-forgacsolo/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/demo/szendrei-forgacsolo/assets/demo-bar.css">
+<style>
+:root{--paper:#fff;--sheet:#f4f5f6;--ink:#15181c;--line:#23272d;--mute:#5b636d;--rule:#d3d8dd;--rule2:#e6e9ec;--brand:#0f5a63;--brand2:#13707b;--dark:#16191d;--dark2:#22262b;--ok:#2f7a4f;--hd:76px;
+--f:"Barlow",system-ui,sans-serif;--fc:"Barlow Semi Condensed","Barlow",sans-serif;--fm:"IBM Plex Mono",ui-monospace,monospace}
+*{box-sizing:border-box}
+html,body{margin:0}
+html{overflow-x:hidden}
+body{overflow-x:clip;font-family:var(--f);color:var(--ink);background:var(--paper);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block;height:auto}a{color:inherit}
+[hidden]{display:none!important}
+.demo-bar a{text-decoration:none}
+.wrap{max-width:1280px;margin:0 auto;padding:0 40px}
+h1,h2,h3,h4{font-family:var(--fc);font-weight:600;letter-spacing:-.005em;line-height:1.08;margin:0}
+h2{font-size:44px}h3{font-size:23px}
+.lead{font-size:19px;color:var(--mute);max-width:660px;margin:14px 0 0}
+.mono{font-family:var(--fm)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:var(--fc);font-weight:600;font-size:18px;padding:13px 22px;border-radius:2px;text-decoration:none;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer;white-space:nowrap}
+.btn.p{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn.sm{font-size:16px;padding:8px 14px}
+.btn svg{width:18px;height:18px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--brand2);outline-offset:2px}
+section{padding:96px 0;scroll-margin-top:calc(var(--demo-bar-h,0px) + var(--hd))}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:44px}
+.sec-head>a{font-family:var(--fc);font-weight:600;font-size:18px;text-decoration:none;border-bottom:1.5px solid currentColor;padding-bottom:2px;white-space:nowrap}
+
+/* fejléc */
+header.top{position:sticky;top:var(--demo-bar-h,0px);z-index:40;background:rgba(255,255,255,.97);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule)}
+.hd{display:flex;align-items:center;gap:36px;height:var(--hd)}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo svg{width:40px;height:40px;flex:none}
+.logo b{display:block;font-family:var(--fc);font-weight:700;font-size:22px;letter-spacing:.04em;line-height:1}
+.logo small{display:block;font-family:var(--fm);font-size:10.5px;color:var(--mute);letter-spacing:.06em;text-transform:uppercase;margin-top:3px}
+.hd nav{display:flex;gap:28px;margin-left:auto;font-family:var(--fc);font-weight:600;font-size:18px}
+.hd nav a{text-decoration:none;color:var(--ink);padding:6px 0;border-bottom:2px solid transparent}
+.hd nav a.on{border-color:var(--brand)}
+.hd .tel{font-family:var(--fm);font-size:15px;color:var(--mute);text-decoration:none;white-space:nowrap}
+.hd .btn{padding:10px 18px;font-size:17px}
+.burger{display:none;margin-left:auto;align-items:center;gap:10px;font-family:var(--fc);font-weight:600;font-size:16px;background:none;border:1px solid var(--rule);padding:7px 12px;cursor:pointer;color:var(--ink)}
+.burger i{display:block;width:20px;height:2px;background:var(--ink);box-shadow:0 -6px 0 var(--ink),0 6px 0 var(--ink)}
+.mnav{display:none}
+
+/* nyitókép: rajzlap */
+.hero{padding:34px 0 64px;background:var(--sheet)}
+.sheet{position:relative;background:#fff;border:1.5px solid var(--line);padding:26px}
+.sheet:before{content:"";position:absolute;inset:10px;border:.75px solid var(--line);pointer-events:none}
+.zones{position:absolute;font-family:var(--fm);font-size:11px;color:var(--mute);display:flex;justify-content:space-around}
+.zones.t{top:-1px;left:10px;right:10px;height:10px;line-height:10px}.zones.b{bottom:-1px;left:10px;right:10px;height:10px;line-height:10px}
+.zones.l{left:-1px;top:10px;bottom:10px;width:10px;flex-direction:column;align-items:center}.zones.r{right:-1px;top:10px;bottom:10px;width:10px;flex-direction:column;align-items:center}
+.hero-grid{display:grid;grid-template-columns:430px 1fr;gap:20px;position:relative}
+.hero-txt{padding:30px 10px 26px 22px;display:flex;flex-direction:column}
+.hero h1{font-size:60px;line-height:1.02}
+.hero-txt p{font-size:19px;color:#333a42;margin:20px 0 0}
+.hero-txt .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.facts{margin-top:auto;padding-top:34px;display:grid;border-top:1px solid var(--rule)}
+.facts div{display:grid;grid-template-columns:96px 1fr;gap:14px;padding:11px 0;border-bottom:1px solid var(--rule2);font-size:15.5px}
+.facts b{font-family:var(--fm);font-weight:500;font-size:14px;color:var(--brand)}
+.draw{position:relative;min-height:640px}
+.draw svg{width:100%;height:auto;display:block}
+.tb{position:absolute;right:0;bottom:0;width:470px;border:1.5px solid var(--line);background:#fff;display:grid;grid-template-columns:1fr 1fr 1fr;font-size:13px}
+.tb>div{border-right:.75px solid var(--line);border-bottom:.75px solid var(--line);padding:5px 8px 6px;min-height:42px}
+.tb>div:nth-child(3n){border-right:0}
+.tb small{display:block;font-family:var(--fm);font-size:10px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.tb b{font-weight:600;font-family:var(--fc);font-size:16px;line-height:1.15}
+.tb .w2{grid-column:span 2}.tb .w3{grid-column:span 3}
+.tb .cn{display:flex;align-items:center;gap:10px}.tb .cn svg{width:30px;height:30px;flex:none}
+.tb .last{border-bottom:0}
+.draw svg.d-mob{display:none}
+
+/* iparágak */
+.ind{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.ic{border:1px solid var(--rule);background:#fff;display:flex;flex-direction:column}
+.ic .ph{aspect-ratio:4/3;overflow:hidden;background:linear-gradient(#f7f8f9,#e9ecef);border-bottom:1px solid var(--rule)}
+.ic .ph img{width:100%;height:100%;object-fit:cover}
+.ic .bd{padding:20px 20px 22px;display:flex;flex-direction:column;flex:1}
+.ic h3{font-size:24px}
+.ic ul{margin:12px 0 0;padding:0;list-style:none;font-size:16px}.ic li{padding:5px 0;border-bottom:1px solid var(--rule2)}
+.ic .who{margin-top:auto;padding-top:16px;font-size:14px;color:var(--mute)}.ic .who b{display:block;font-family:var(--fm);font-weight:500;font-size:11.5px;color:var(--ink);text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px}
+.mat{margin-top:34px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.mat span{font-family:var(--fm);font-size:14px;border:1px solid var(--rule);padding:7px 12px;background:var(--sheet)}
+.mat em{font-style:normal;color:var(--mute);margin-right:6px}
+
+/* kísérőlap */
+.route-sec{background:var(--sheet)}
+.jobsel{display:flex;gap:0;border:1px solid var(--line);margin-bottom:18px;width:max-content;max-width:100%;overflow-x:auto}
+.jobsel button{font-family:var(--fc);font-weight:600;font-size:17px;padding:10px 18px;border:0;border-right:1px solid var(--line);background:#fff;cursor:pointer;white-space:nowrap;color:var(--ink)}
+.jobsel button:last-child{border-right:0}
+.jobsel button.on{background:var(--ink);color:#fff}
+.route{background:#fff;border:1.5px solid var(--line)}
+.route .rh{display:grid;grid-template-columns:2.2fr 1.4fr 1fr 1fr 1fr;border-bottom:1.5px solid var(--line)}
+.route .rh div{padding:10px 14px;border-right:.75px solid var(--line)}.route .rh div:last-child{border-right:0}
+.route small{display:block;font-family:var(--fm);font-size:10.5px;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
+.route .rh b{font-family:var(--fc);font-size:19px;font-weight:600}
+.route .rh .t b{font-size:22px}
+.rr{display:grid;grid-template-columns:76px 1fr 280px 92px;align-items:center;border-bottom:.75px solid var(--rule)}
+.rr:last-child{border-bottom:0}
+.rr>*{padding:12px 14px}
+.rr .n{font-family:var(--fm);font-weight:600;font-size:17px;color:var(--brand)}
+.rr h4{font-size:21px}.rr p{margin:3px 0 0;font-size:15.5px;color:var(--mute)}
+.rr .g{font-family:var(--fm);font-size:13.5px;color:#39414a}
+.rr .ok{justify-self:center;text-align:center;line-height:1.1;font-family:var(--fm);font-size:12px;color:var(--ok);border:1.5px solid var(--ok);border-radius:50%;width:54px;height:54px;display:flex;align-items:center;justify-content:center;transform:rotate(-12deg);font-weight:600;opacity:.85;padding:0}
+.rr .ok.p{color:var(--mute);border-color:var(--rule);border-style:dashed;transform:none;font-weight:400}
+.rhead{display:grid;grid-template-columns:76px 1fr 280px 92px;background:var(--sheet);border-bottom:.75px solid var(--line);font-family:var(--fm);font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
+.rhead>*{padding:7px 14px}
+.route-note{margin-top:22px;font-size:16px;color:#39414a;max-width:760px}
+
+/* jelölés */
+.mark{background:var(--dark);color:#e7eaed}
+.mark-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:60px;align-items:center}
+.mark h2{color:#fff}.mark .lead{color:#aab2ba}
+.mark-img{position:relative;padding:5% 0 3%}
+.mark-img img{-webkit-mask-image:radial-gradient(ellipse 62% 60% at 50% 46%,#000 70%,transparent 100%);mask-image:radial-gradient(ellipse 62% 60% at 50% 46%,#000 70%,transparent 100%)}
+.co{position:absolute;font-family:var(--fm);font-size:13px;color:#fff;white-space:nowrap}
+.co span{display:block;background:var(--dark2);border:1px solid #3a4048;padding:6px 10px}
+.co span b{display:block;font-size:11px;color:#9aa3ad;font-weight:400}
+.mark ol{list-style:none;margin:30px 0 0;padding:0;counter-reset:m}
+.mark li{display:grid;grid-template-columns:46px 1fr;padding:15px 0;border-top:1px solid #30353b;font-size:16.5px;color:#c9cfd5}
+.mark li:before{counter-increment:m;content:"0" counter(m);font-family:var(--fm);color:#7fc6cf}
+.mark .cert{margin-top:26px;font-size:14.5px;color:#9aa3ad}
+
+/* géppark */
+.mlist{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:start}
+.mtable{border-top:1.5px solid var(--line)}
+.mrow{display:grid;grid-template-columns:1fr 210px 44px;gap:16px;padding:14px 0;border-bottom:1px solid var(--rule);align-items:baseline}
+.mrow b{font-family:var(--fc);font-weight:600;font-size:20px}.mrow span{font-size:14.5px;color:var(--mute);display:block}
+.mrow .d{font-family:var(--fm);font-size:14px;text-align:right;color:var(--ink)}.mrow .q{font-family:var(--fm);font-size:13px;color:var(--mute);text-align:right}
+.quick{border:1.5px solid var(--line);padding:24px;background:var(--sheet)}
+.quick h3{font-size:24px}
+.quick p{font-size:15.5px;color:var(--mute);margin:8px 0 16px}
+
+/* rólunk */
+.about{background:var(--sheet)}
+.about-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:70px}
+.about p{font-size:18px;color:#333a42}
+.tl{border-left:1.5px solid var(--line);margin:6px 0 0 8px}
+.tl div{position:relative;padding:0 0 26px 30px}
+.tl div:before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;background:#fff;border:1.5px solid var(--line);border-radius:50%}
+.tl div:last-child{padding-bottom:0}.tl div:last-child:before{background:var(--brand);border-color:var(--brand)}
+.tl b{font-family:var(--fm);font-weight:600;color:var(--brand);font-size:15px}.tl h4{margin:2px 0 4px;font-size:21px}.tl p{margin:0;font-size:16px;color:var(--mute)}
+
+/* ajánlatkérés */
+.rfq-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:56px;margin-top:40px}
+.form{border:1.5px solid var(--line);padding:30px;background:#fff}
+.drop{border:1.5px dashed #9aa2ab;background:var(--sheet);padding:22px;display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;cursor:pointer;position:relative}
+.drop input{position:absolute;width:1px;height:1px;opacity:0}
+.drop .ico{width:54px;height:66px;border:1.5px solid var(--line);background:#fff;position:relative;font-family:var(--fm);font-size:11px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px}
+.drop b{font-family:var(--fc);font-size:20px;display:block}.drop span{font-size:14.5px;color:var(--mute)}
+.files{margin-top:10px}
+.file{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--rule);padding:9px 12px;margin-top:6px;font-family:var(--fm);font-size:13.5px}
+.file span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.file i{font-style:normal;color:var(--ok);flex:none}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px;margin-top:22px}
+.fg .w{grid-column:span 2}
+.f{display:block;font-size:14px;font-weight:600}
+.f input,.f select,.f textarea{display:block;width:100%;margin-top:6px;border:1px solid #b8bfc7;border-radius:0;padding:11px 12px;font:400 16px var(--f);min-height:46px;background:#fff;color:var(--ink)}
+.f textarea{min-height:80px;resize:vertical}
+.seg{display:flex;margin-top:6px;border:1px solid #b8bfc7}
+.seg button{flex:1;text-align:center;padding:10px 6px;font:500 15px var(--f);border:0;border-right:1px solid #b8bfc7;background:#fff;cursor:pointer;color:var(--ink)}
+.seg button:last-child{border-right:0}.seg button.on{background:var(--ink);color:#fff}
+.chk{display:flex;gap:20px;flex-wrap:wrap;margin-top:8px;font-size:15.5px;font-weight:400}
+.chk label{display:flex;align-items:center;gap:8px;cursor:pointer}
+.chk input{width:17px;height:17px;accent-color:var(--ink);margin:0}
+.form .btn{margin-top:24px;width:100%}
+.form .note{font-size:14px;color:var(--mute);margin-top:12px;text-align:center}
+.ferr{color:#a93b26;font-size:14.5px;margin:12px 0 0;text-align:center}
+.thanks{border:1.5px solid var(--line);border-left:5px solid var(--ok);padding:28px;background:#fff}
+.thanks h3{font-size:26px}.thanks p{color:#39414a;margin:10px 0 0}
+.who{display:grid;border-top:1.5px solid var(--line)}
+.person{padding:20px 0;border-bottom:1px solid var(--rule)}
+.person b{font-family:var(--fc);font-size:23px;font-weight:600;display:block}.person span{color:var(--mute);font-size:15.5px}
+.person a{display:block;font-family:var(--fm);font-size:16px;text-decoration:none;margin-top:6px}
+.site{background:var(--sheet);padding:18px;margin-top:26px}.site small{font-family:var(--fm);font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}.site b{display:block;font-family:var(--fc);font-size:20px;margin-top:4px}.site p{margin:4px 0 0;font-size:15.5px}
+
+footer{background:var(--dark);color:#aab2ba;padding:56px 0 40px;font-size:15px}
+.ft{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:40px}
+.ft h5{margin:0 0 10px;font-family:var(--fc);font-size:17px;color:#fff;font-weight:600}
+.ft p{margin:0 0 6px}
+.ft a{text-decoration:none}
+.ft .logo b{color:#fff}.ft .logo small{color:#8d96a0}
+.fb{margin-top:40px;padding-top:22px;border-top:1px solid #30353b}
+
+/* GÉPPARK OLDAL */
+.crumb{font-family:var(--fm);font-size:13px;color:var(--mute);margin-bottom:14px}.crumb a{text-decoration:none}
+.page-hero{padding:46px 0 70px;background:var(--sheet)}
+.fit{display:grid;grid-template-columns:380px 1fr;margin-top:34px;background:#fff;border:1.5px solid var(--line)}
+.fit-in{padding:26px;border-right:1px solid var(--rule)}
+.fit-in h3{font-size:24px}
+.tabs{display:flex;margin:16px 0 20px;border:1px solid var(--line)}
+.tabs button{flex:1;text-align:center;padding:10px;font:600 17px var(--fc);border:0;background:#fff;cursor:pointer;color:var(--ink)}
+.tabs button.on{background:var(--ink);color:#fff}
+.num{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.num.three{grid-template-columns:1fr 1fr 1fr}
+.num label{font-size:14px;font-weight:600}
+.num .in{display:flex;align-items:center;border:1px solid #b8bfc7;margin-top:6px;background:#fff}
+.num input{width:100%;min-width:0;border:0;padding:10px 4px 10px 12px;font:500 22px var(--fm);background:none;color:var(--ink)}
+.num input::-webkit-inner-spin-button,.num input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.num input{-moz-appearance:textfield;appearance:textfield}
+.num .in em{font-style:normal;font-size:14px;color:var(--mute);padding-right:10px}
+.res{margin-top:22px;border-top:1px solid var(--rule)}
+.res div{display:grid;grid-template-columns:20px 1fr auto;gap:10px;padding:10px 0;border-bottom:1px solid var(--rule2);font-size:15.5px;align-items:center}
+.res i{width:14px;height:14px;border-radius:50%;border:1.5px solid #9aa2ab}.res .y i{background:var(--ok);border-color:var(--ok)}
+.res small{font-family:var(--fm);font-size:12.5px;color:var(--mute)}
+.res .n span{color:#8a929b}
+.verdict{margin-top:16px;font-size:16px;font-weight:600}
+.verdict a{color:var(--brand)}
+.fit-out{padding:22px 26px;min-width:0}
+.fit-out svg{width:100%;height:auto}
+.fit-cap{font-size:14.5px;color:var(--mute);margin-top:8px}
+.mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.mc{border:1px solid var(--rule);background:#fff;padding:20px 22px}
+.mc b{font-family:var(--fc);font-size:22px;font-weight:600;display:block;line-height:1.15}
+.mc .k{font-family:var(--fm);font-size:13px;color:var(--mute)}
+.mc dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:14px 0 0;font-size:15px;border-top:1px solid var(--rule2);padding-top:12px}.mc dt{color:var(--mute)}.mc dd{margin:0;font-family:var(--fm);font-size:14px;text-align:right}
+.trad{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.other{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.other span{border:1px solid var(--rule);padding:8px 13px;font-size:15.5px;background:#fff}
+
+/* MUNKÁK */
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:28px}
+.chips button{border:1px solid var(--line);padding:8px 15px;font:600 16px var(--fc);background:#fff;cursor:pointer;color:var(--ink)}
+.chips button.on{background:var(--ink);color:#fff}
+.chips em{font-style:normal;font-family:var(--fm);font-size:12px;opacity:.65;margin-left:6px}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+.gal figure{margin:0;background:#fff;border:1px solid var(--rule);display:flex;flex-direction:column}
+.gal .ph{aspect-ratio:4/3;background:linear-gradient(#f7f8f9,#e9ecef);border-bottom:1px solid var(--rule)}
+.gal .ph img{width:100%;height:100%;object-fit:cover}
+.gal figcaption{padding:14px 16px 16px;font-size:15px;line-height:1.4;display:flex;flex-direction:column;flex:1}
+.gal figcaption small{display:block;font-family:var(--fm);font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.gal figcaption b{font-family:var(--fc);font-size:21px;font-weight:600}
+.gal dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:10px 0 14px;font-size:14px}.gal dt{color:var(--mute)}.gal dd{margin:0;font-family:var(--fm);font-size:13px;text-align:right}
+.gal .btn{margin-top:auto;align-self:flex-start}
+
+.view{display:none}.view.on{display:block}
+
+/* TELEFON */
+@media (max-width:1100px){
+  .hd nav{gap:18px}.hd .tel{display:none}
+  .hero-grid{grid-template-columns:360px 1fr}
+  .hero h1{font-size:48px}
+  .tb{width:420px}
+}
+@media (max-width:760px){
+  :root{--hd:62px}
+  body{font-size:16px}.wrap{padding:0 16px}
+  h2{font-size:32px}section{padding:60px 0}
+  .hd{gap:12px}.logo svg{width:34px;height:34px}.logo b{font-size:19px}
+  .hd nav,.hd .tel,.hd .btn{display:none}
+  .burger{display:flex}
+  .mnav{display:block;position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--rule);box-shadow:0 10px 24px rgba(0,0,0,.08);padding:6px 16px 16px}
+  .mnav[hidden]{display:none}
+  .mnav a{display:block;padding:12px 0;border-bottom:1px solid var(--rule2);text-decoration:none;font-family:var(--fc);font-weight:600;font-size:19px}
+  .mnav .btn{margin-top:14px;width:100%;color:#fff}
+  .hero{padding:14px 0 40px}
+  .sheet{padding:16px 14px}
+  .hero-grid{grid-template-columns:1fr;gap:0}
+  .hero-txt{display:contents}
+  .draw{min-height:0;order:1;margin:0 -4px;display:flex;flex-direction:column}
+  .tb{position:static;width:auto;order:2;margin-top:10px;grid-template-columns:1fr 1fr}
+  .tb>div:nth-child(3n){border-right:.75px solid var(--line)}.tb>div:nth-child(2n){border-right:0}
+  .tb .w3,.tb .w2{grid-column:span 2;border-right:0!important}
+  .tb .hide-m{display:none}
+  .hero h1{order:0;font-size:34px;margin:4px 0 6px}
+  .hero-txt p{order:4;font-size:17px;margin-top:18px}
+  .hero-txt .acts{order:5}.hero-txt .acts .btn{flex:1}
+  .facts{order:6}
+  .facts div{grid-template-columns:84px 1fr}
+  .draw svg.d-desk{display:none}.draw svg.d-mob{display:block}
+  .sec-head{flex-direction:column;align-items:flex-start;gap:14px;margin-bottom:30px}
+  .ind{grid-template-columns:1fr}
+  .route .rh{grid-template-columns:1fr 1fr}.route .rh div:first-child{grid-column:span 2}
+  .route .rh div{border-bottom:.75px solid var(--rule)}
+  .rhead{display:none}
+  .rr{grid-template-columns:48px 1fr 58px}.rr .g{display:none}.rr>*{padding:12px 8px}
+  .rr .ok{width:48px;height:48px;font-size:11px}
+  .rr h4{font-size:19px}
+  .mark-grid,.mlist,.about-grid,.rfq-grid,.trad,.fit{grid-template-columns:1fr}
+  .mark-grid{gap:30px}
+  .co{font-size:11px}.co span{padding:4px 7px}.co span b{font-size:10px}
+  .mrow{grid-template-columns:1fr auto;gap:2px 12px}.mrow .q{display:none}
+  .ft{grid-template-columns:1fr;gap:24px}
+  .mgrid{grid-template-columns:1fr}
+  .gal{grid-template-columns:1fr;gap:14px}
+  .fit-in{border-right:0;border-bottom:1px solid var(--rule);padding:20px 16px}
+  .fit-out{padding:16px 10px}
+  .num input{font-size:19px}
+  .form{padding:20px 16px}
+  .drop{grid-template-columns:1fr}.drop .ico{display:none}
+  .fg{grid-template-columns:1fr}.fg .w{grid-column:auto}
+  .seg button{font-size:14px;padding:10px 2px}
+  .jobsel button{font-size:15.5px;padding:9px 12px}
+}
+</style>
+</head>
+<body>
+<div class="demo-bar" role="note"><div class="demo-bar-inner"><span class="demo-bar-tag">Iparági demó</span><p class="demo-bar-text"><strong>ProjectEdge demó</strong> — a Szendrei Forgácsoló Kft. kitalált cég, nem valós ügyfél. Forgácsoló üzem oldala rajzlap-nyitóképpel és méretellenőrzővel.</p><p class="demo-bar-text short"><strong>ProjectEdge demó</strong> — kitalált cég</p><a class="demo-bar-link" href="/munkak?munka=szendrei-forgacsolo#munka-valaszto"><span class="demo-bar-arrow" aria-hidden="true"></span><span class="demo-bar-link-long">Vissza a munkákhoz</span><span class="demo-bar-link-short">Munkák</span></a></div></div>
+
+<header class="top"><div class="wrap hd">
+  <a class="logo" href="#/" aria-label="Szendrei Forgácsoló Kft., kezdőlap">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" fill="#0f5a63"/><text x="20" y="27" text-anchor="middle" font-family="Barlow Semi Condensed,Arial Narrow,sans-serif" font-weight="700" font-size="19" letter-spacing=".5" fill="#fff">SZ</text><path d="M8 31.5h24" stroke="#fff" stroke-width="1.4"/></svg>
+    <span><b>SZENDREI</b><small>Forgácsoló Kft.</small></span>
+  </a>
+  <nav><a href="#/" data-n="/">Gyártás</a><a href="#/geppark" data-n="/geppark">Géppark</a><a href="#/munkak" data-n="/munkak">Munkák</a><a href="#/?s=rolunk" data-n="rolunk">Rólunk</a></nav>
+  <a class="tel" href="tel:+36885550318">+36 88 555 0318</a>
+  <a class="btn p" href="#/?s=ajanlat">Ajánlatkérés</a>
+  <button class="burger" type="button" aria-expanded="false" aria-controls="mnav">Menü <i></i></button>
+  <div class="mnav" id="mnav" hidden>
+    <a href="#/">Gyártás</a><a href="#/geppark">Géppark és méretellenőrző</a><a href="#/munkak">Munkák</a><a href="#/?s=rolunk">Rólunk</a><a href="tel:+36885550318">+36 88 555 0318</a>
+    <a class="btn p" href="#/?s=ajanlat">Ajánlatkérés</a>
+  </div>
+</div></header>
+
+<!-- ===================== KEZDŐOLDAL ===================== -->
+<main class="view" id="v-home">
+<section class="hero" id="s-hero"><div class="wrap">
+  <div class="sheet">
+    <div class="zones t"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div>
+    <div class="zones b"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div>
+    <div class="zones l"><span>A</span><span>B</span><span>C</span><span>D</span></div>
+    <div class="zones r"><span>A</span><span>B</span><span>C</span><span>D</span></div>
+    <div class="hero-grid">
+      <div class="hero-txt">
+        <h1>Esztergált és mart alkatrészek rajz alapján</h1>
+        <p>CNC esztergálás, CNC marás és hagyományos forgácsolás egy darabtól több ezres sorozatig. Rozsdamentes, saválló, nagyszilárdságú és szerkezeti acélból, anyagbizonylattal.</p>
+        <div class="acts"><a class="btn p" href="#/?s=ajanlat"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 13V3M5.5 7.5 10 3l4.5 4.5M3 13v4h14v-4"/></svg>Rajz küldése</a><a class="btn" href="#/geppark">Géppark</a></div>
+        <div class="facts">
+          <div><b>1998</b><span>óta gyártunk alkatrészeket Várpalotán</span></div>
+          <div><b>ISO 9001</b><span>szerinti minőségirányítás</span></div>
+          <div><b>EN 10204</b><span>3.1-es anyagjelölés átbélyegzése, jóváhagyott eljárással</span></div>
+        </div>
+      </div>
+      <div class="draw">
+        <svg class="d-desk" id="drw" viewBox="-112 -112 352 232" role="img" aria-label="DN50 PN40 karima műszaki rajza: elölnézet félig rajzként, félig kész darabként, mellette A–A metszet"></svg>
+        <svg class="d-mob" id="drw-m" viewBox="-98 -100 196 206" role="img" aria-label="DN50 PN40 karima elölnézete, félig rajz, félig kész darab"></svg>
+        <div class="tb">
+          <div class="w2"><small>Megnevezés</small><b>Hegesztőtoldatos karima DN50 PN40</b></div>
+          <div><small>Szabvány</small><b>EN 1092-1 / 11</b></div>
+          <div><small>Anyag</small><b>1.4404 (316L)</b></div>
+          <div><small>Bizonylat</small><b>EN 10204 3.1</b></div>
+          <div><small>Darabszám</small><b>1 – 5 000</b></div>
+          <div class="hide-m"><small>Méretarány</small><b>1 : 2</b></div>
+          <div class="hide-m"><small>Rajzszám</small><b>SZF-050-11</b></div>
+          <div class="hide-m"><small>Lap</small><b>1 / 1</b></div>
+          <div class="w3 cn last"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" fill="#0f5a63"/><text x="20" y="27" text-anchor="middle" font-family="Barlow Semi Condensed,Arial Narrow,sans-serif" font-weight="700" font-size="19" letter-spacing=".5" fill="#fff">SZ</text><path d="M8 31.5h24" stroke="#fff" stroke-width="1.4"/></svg><span><b>Szendrei Forgácsoló Kft.</b><br><span style="font-size:13px;color:var(--mute)">Várpalota · alkatrészgyártás és forgácsolás</span></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="gyartas"><div class="wrap">
+  <div class="sec-head"><div><h2>Mit gyártunk</h2><p class="lead">Megrendelőink főleg az olaj-, gáz- és vegyiparból, a kohászatból, az energetikából, az élelmiszeriparból és a gépgyártásból jönnek. Egyedi darabot, kis sorozatot és nagy darabszámot is vállalunk.</p></div><a href="#/munkak">Mintadarabok</a></div>
+  <div class="ind">
+    <div class="ic"><div class="ph"><img src="/demo/szendrei-forgacsolo/assets/kep/part-csonk.webp" width="800" height="600" loading="lazy" alt="Rozsdamentes menetes csőcsonk"></div><div class="bd"><h3>Olaj-, gáz- és vegyipar</h3><ul><li>Karimák, csatlakozók, szelepházak</li><li>Egyedi kötőelemek, csőszerelvények</li><li>NPT és kúpos menetek nyomástartó rendszerekhez</li></ul><div class="who"><b>Jellemző anyag</b>1.4404, 1.4571, nagyszilárdságú acél</div></div></div>
+    <div class="ic"><div class="ph"><img src="/demo/szendrei-forgacsolo/assets/kep/part-persely.webp" width="800" height="600" loading="lazy" alt="Rozsdamentes peremes persely"></div><div class="bd"><h3>Élelmiszeripar</h3><ul><li>Rozsdamentes karimák, hüvelyek</li><li>Csőelágazások, perselyek</li><li>Szállítószalag-alkatrészek, görgők</li></ul><div class="who"><b>Jellemző anyag</b>1.4301, 1.4404, élelmiszeripari műanyagok</div></div></div>
+    <div class="ic"><div class="ph"><img src="/demo/szendrei-forgacsolo/assets/kep/part-gorgo.webp" width="800" height="600" loading="lazy" alt="Acél görgő két beszúrással"></div><div class="bd"><h3>Kohászat és energetika</h3><ul><li>Nagyszilárdságú kötőelemek</li><li>Görgők és kopóalkatrészek</li><li>Tartalék alkatrészek, felújítás</li></ul><div class="who"><b>Jellemző anyag</b>C45, 42CrMo4, kopásálló acélok</div></div></div>
+    <div class="ic"><div class="ph"><img src="/demo/szendrei-forgacsolo/assets/kep/part-tengely.webp" width="800" height="600" loading="lazy" alt="Lépcsős acél tengely"></div><div class="bd"><h3>Gépgyártás</h3><ul><li>Készülékek, befogók, szerszámelemek</li><li>Tengelyek, csapok, görgőpálya-elemek</li><li>Mezőgazdasági gépek pótalkatrészei</li></ul><div class="who"><b>Jellemző anyag</b>szerkezeti acél, alumínium, sárgaréz</div></div></div>
+  </div>
+  <div class="mat"><em>Anyagok:</em><span>Rozsdamentes acél</span><span>Saválló acél</span><span>Nagyszilárdságú acél</span><span>Szerkezeti acél</span><span>Alumínium</span><span>Más anyag egyeztetés szerint</span></div>
+</div></section>
+
+<section class="route-sec" id="folyamat"><div class="wrap">
+  <div class="sec-head"><div><h2>Rajztól a szállításig</h2><p class="lead">Az alapanyagot mi szerezzük be, a hő- és felületkezelést partnereinkkel végeztetjük el, és a kész darabot a bizonylatokkal együtt szállítjuk. Egy kapcsolattartóval egyeztet végig.</p></div></div>
+  <div class="jobsel" id="jobsel" role="tablist" aria-label="Minta kísérőlap"></div>
+  <div class="route" id="route"></div>
+  <p class="route-note">A kísérőlap minta. Minden megrendeléshez készül egy ilyen lap: a műveletek sorrendje, a gép és az ellenőrzés eredménye a darabbal együtt halad az üzemben, és a szállítmánnyal együtt megkapja.</p>
+</div></section>
+
+<section class="mark" id="jeloles"><div class="wrap mark-grid">
+  <div class="mark-img">
+    <img src="/demo/szendrei-forgacsolo/assets/kep/karima.webp" width="1040" height="930" alt="Rozsdamentes karima a homlokán beütött anyagjelöléssel">
+    <div class="co" style="right:4%;top:0"><span><b>Méret, nyomásfokozat, anyag</b>DN50 · PN40 · 1.4404</span></div>
+    <div class="co" style="left:2%;bottom:4%"><span><b>Bizonylat · adagszám · gyártójel</b>3.1 · 31562 · SZF</span></div>
+  </div>
+  <div>
+    <h2>Anyagjelölés átbélyegzése</h2>
+    <p class="lead">Ha egy bizonylatos rúdból sok alkatrész készül, a kész darabokon már nem látszik, melyik adagból valók. Az eredeti jelölést minden kész darabra átbélyegezzük, így a 3.1-es bizonylat a beépítés után is visszakereshető.</p>
+    <ol>
+      <li>A beérkező anyagot a bizonylat alapján azonosítjuk és nyilvántartásba vesszük.</li>
+      <li>Darabolás és megmunkálás közben a jelölés követi az anyagot.</li>
+      <li>A kész darabra beütjük az anyagminőséget, az adagszámot és a gyártójelünket.</li>
+    </ol>
+    <p class="cert">A 2014/68/EU nyomástartó irányelv és az AD 2000 HP0 szerint, független tanúsító szervezet által jóváhagyott eljárással.</p>
+  </div>
+</div></section>
+
+<section id="geppark-elo"><div class="wrap">
+  <div class="sec-head"><div><h2>Géppark</h2><p class="lead">CNC esztergák, 5 tengelyes megmunkálóközpont és hagyományos gépek. A táblázatban a legnagyobb megmunkálható méretek szerepelnek.</p></div><a href="#/geppark">Méretellenőrző</a></div>
+  <div class="mlist">
+    <div class="mtable" id="mtable"></div>
+    <form class="quick" id="quick">
+      <h3>Méretellenőrző</h3>
+      <p>Adja meg egy esztergált darab átmérőjét és hosszát. A részletes eszköz a Géppark oldalon marásra is működik.</p>
+      <div class="num"><label>Átmérő<span class="in"><input id="qd" type="number" min="1" value="160" inputmode="decimal"><em>mm</em></span></label><label>Hossz<span class="in"><input id="ql" type="number" min="1" value="420" inputmode="decimal"><em>mm</em></span></label></div>
+      <div class="verdict" id="qv"></div>
+      <a class="btn sm" style="margin-top:16px" id="qgo" href="#/geppark">Megnézem a rajzon</a>
+    </form>
+  </div>
+</div></section>
+
+<section class="about" id="rolunk"><div class="wrap about-grid">
+  <div>
+    <h2>Rólunk</h2>
+    <p style="margin-top:18px">1998-ban négy fővel, egy bérelt műhelyben kezdtük: gépi forgácsolás, alkatrészgyártás, kisebb lakatosmunkák. Ma 34 munkatárssal, saját csarnokban dolgozunk, két műszakban.</p>
+    <p>A visszatérő megrendelőink többsége sorozatot rendel: ugyanazt a darabot évekig, csereszabatosan, a megadott határidőre.</p>
+  </div>
+  <div class="tl">
+    <div><b>1998</b><h4>Bérelt műhely, négy fővel</h4><p>Gépi forgácsolás, alkatrészgyártás, lakatosmunkák.</p></div>
+    <div><b>2006</b><h4>ISO 9001 minőségirányítás</h4><p>Azóta ebben a rendszerben dolgozunk.</p></div>
+    <div><b>2012</b><h4>Anyagjelölés átbélyegzése</h4><p>Jogosultság a 2.1, 2.2 és 3.1 bizonylatos anyagok jelölésének átvitelére.</p></div>
+    <div><b>2019</b><h4>Saját csarnok Várpalotán</h4><p>5 tengelyes megmunkálóközpont és rúdadagolós CNC eszterga.</p></div>
+  </div>
+</div></section>
+
+<section id="ajanlat"><div class="wrap">
+  <h2>Ajánlatkérés</h2>
+  <p class="lead">Küldje el a rajzot, és írja meg, hány darab kell, milyen anyagból és mikorra. Ha nincs rajza, egy minta fotója vagy a fő méretek is elegendők az induláshoz.</p>
+  <div class="rfq-grid">
+    <div>
+      <form class="form" id="rfq" novalidate>
+        <label class="drop" for="file"><input type="file" id="file" multiple><span class="ico">PDF</span><span><b>Rajz csatolása</b><span>PDF, DWG, DXF, STEP vagy fotó, akár több fájl</span></span></label>
+        <div class="files" id="files"></div>
+        <div class="fg">
+          <label class="f w">Megnevezés<input name="megn" id="megn" placeholder="Például: hegesztőtoldatos karima DN50 PN40"></label>
+          <label class="f">Darabszám<input name="db" type="number" min="1" value="120" inputmode="numeric"></label>
+          <label class="f">Határidő<input name="mikor" id="mikor" type="date"></label>
+          <label class="f w">Anyag<select name="anyag" id="anyag"><option>1.4404 rozsdamentes acél</option><option>1.4301 rozsdamentes acél</option><option>1.4571 saválló acél</option><option>42CrMo4 nagyszilárdságú acél</option><option>C45 szerkezeti acél</option><option>Alumínium</option><option>Egyéb, a megjegyzésben</option></select></label>
+          <div class="f w">Anyagbizonylat<div class="seg" id="biz"><button type="button">Nem kell</button><button type="button">2.2</button><button type="button" class="on">3.1</button><button type="button">Nem tudom</button></div></div>
+          <div class="f w">Utókezelés<div class="chk"><label><input type="checkbox" name="hok"> Hőkezelés</label><label><input type="checkbox" name="felulet" checked> Felületkezelés</label><label><input type="checkbox" name="szall" checked> Szállítás</label></div></div>
+          <label class="f">Név<input name="nev" required placeholder="Teljes név"></label>
+          <label class="f">Cég<input name="ceg" placeholder="Cégnév"></label>
+          <label class="f">E-mail<input name="email" type="email" required placeholder="nev@ceg.hu"></label>
+          <label class="f">Telefon<input name="tel" placeholder="nem kötelező"></label>
+          <label class="f w">Megjegyzés<textarea name="megj" placeholder="Tűrések, felületi érdesség, csomagolás"></textarea></label>
+        </div>
+        <button class="btn p" type="submit">Ajánlatot kérek</button>
+        <p class="ferr" id="ferr" hidden>Kérjük, adja meg a nevét és egy érvényes e-mail-címet.</p>
+        <p class="note">A rajzot bizalmasan kezeljük, és csak az ajánlathoz használjuk.</p>
+      </form>
+      <div class="thanks" id="thanks" hidden><h3>Köszönjük, megkaptuk</h3><p id="tmsg"></p><button class="btn sm" type="button" id="again" style="margin-top:18px">Új ajánlatkérés</button></div>
+    </div>
+    <div>
+      <div class="who">
+        <div class="person"><b>Pintér Ottó</b><span>ügyvezető · ajánlatok, megrendelések</span><a href="tel:+36885550318">+36 88 555 0318</a></div>
+        <div class="person"><b>Szekeres Dóra</b><span>gyártástervezés · határidők, kísérőlapok</span><a href="tel:+36885550319">+36 88 555 0319</a></div>
+        <div class="person"><span>E-mail</span><a href="mailto:ajanlat@szendreiforgacsolo.hu">ajanlat@szendreiforgacsolo.hu</a></div>
+      </div>
+      <div class="site"><small>Üzem és iroda</small><b>Várpalota</b><p>8100 Várpalota, Ipari park, Esztergályos utca 6.</p><p style="color:var(--mute)">Hétfő–péntek 6:00–22:00, két műszakban</p></div>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<!-- ===================== GÉPPARK ===================== -->
+<main class="view" id="v-geppark">
+<section class="page-hero" id="g-hero"><div class="wrap">
+  <div class="crumb"><a href="#/">Kezdőlap</a> / Géppark</div>
+  <h1 style="font-size:54px">Géppark</h1>
+  <p class="lead">Adja meg a darab méretét, és megmutatjuk, melyik gépünkön készülhet. A rajzon a gépek munkaterét és az Ön darabját azonos léptékben látja.</p>
+  <div class="fit">
+    <div class="fit-in">
+      <h3>Méretellenőrző</h3>
+      <div class="tabs" role="tablist"><button type="button" class="on" data-mode="e">Esztergált</button><button type="button" data-mode="m">Mart</button></div>
+      <div class="num" id="numE"><label>Átmérő<span class="in"><input id="fd" type="number" min="1" value="160" inputmode="decimal"><em>mm</em></span></label><label>Hossz<span class="in"><input id="fl" type="number" min="1" value="420" inputmode="decimal"><em>mm</em></span></label></div>
+      <div class="num three" id="numM" hidden><label>X<span class="in"><input id="mx" type="number" min="1" value="620" inputmode="decimal"><em>mm</em></span></label><label>Y<span class="in"><input id="my" type="number" min="1" value="280" inputmode="decimal"><em>mm</em></span></label><label>Z<span class="in"><input id="mz" type="number" min="1" value="120" inputmode="decimal"><em>mm</em></span></label></div>
+      <div class="res" id="fitres"></div>
+      <div class="verdict" id="fitv"></div>
+    </div>
+    <div class="fit-out"><svg id="fitsvg" viewBox="0 60 860 360" role="img" aria-label="A gépek munkatere és a megadott darab azonos léptékben"></svg><div class="fit-cap" id="fitcap"></div></div>
+  </div>
+</div></section>
+
+<section id="g-cnc"><div class="wrap">
+  <div class="sec-head"><div><h2>CNC gépek</h2><p class="lead">Egyedi darabhoz és sorozathoz. A rúdadagolós esztergán a kisebb darabok rúdanyagból, felügyelet nélkül, éjszaka is készülnek.</p></div></div>
+  <div class="mgrid" id="mgrid"></div>
+</div></section>
+
+<section id="g-hagy" style="background:var(--sheet)"><div class="wrap trad">
+  <div>
+    <h2>Hagyományos gépek</h2>
+    <p class="lead">A nagy átmérőjű és hosszú darabokhoz, felújításokhoz és gyors, egyedi javításokhoz.</p>
+  </div>
+  <div>
+    <div class="mtable">
+      <div class="mrow"><div><b>Csúcseszterga</b></div><span class="d">Ø630 × 2000 mm</span><span class="q">2 db</span></div>
+      <div class="mrow"><div><b>Konzolos marógép</b></div><span class="d">750 × 310 × 300 mm</span><span class="q">2 db</span></div>
+      <div class="mrow"><div><b>Oszlopos fúrógép</b></div><span class="d">Ø3 – 50 mm</span><span class="q">3 db</span></div>
+      <div class="mrow"><div><b>Karos menetfúró</b></div><span class="d">M6 – M27</span><span class="q">1 db</span></div>
+      <div class="mrow"><div><b>Szalagfűrész</b></div><span class="d">Ø350 mm-ig</span><span class="q">2 db</span></div>
+    </div>
+    <h3 style="margin-top:30px">Kiszolgáló berendezések</h3>
+    <div class="other"><span>2 db 2,5 t-s targonca</span><span>Homokszóró</span><span>3D mérőkar</span><span>Csavarkompresszor</span><span>Sorjázó állomás</span></div>
+  </div>
+</div></section>
+</main>
+
+<!-- ===================== MUNKÁK ===================== -->
+<main class="view" id="v-munkak">
+<section class="page-hero" id="w-hero" style="padding-bottom:90px"><div class="wrap">
+  <div class="crumb"><a href="#/">Kezdőlap</a> / Munkák</div>
+  <h1 style="font-size:54px">Mintadarabok</h1>
+  <p class="lead">Jellemző alkatrészek a gyártásunkból. Szűrhet iparág szerint; ha hasonló darabra van szüksége, a „Hasonlót kérek” gomb kitölti az ajánlatkérő űrlap első mezőit.</p>
+  <div class="chips" id="chips"></div>
+  <div class="gal" id="gal"></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="ft">
+    <div><a class="logo" href="#/"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" fill="#0f5a63"/><text x="20" y="27" text-anchor="middle" font-family="Barlow Semi Condensed,Arial Narrow,sans-serif" font-weight="700" font-size="19" letter-spacing=".5" fill="#fff">SZ</text><path d="M8 31.5h24" stroke="#fff" stroke-width="1.4"/></svg><span><b>SZENDREI</b><small>Forgácsoló Kft.</small></span></a><p style="margin-top:16px">Alkatrészgyártás és forgácsolás 1998 óta.</p></div>
+    <div><h5>Üzem</h5><p>8100 Várpalota<br>Esztergályos utca 6.</p></div>
+    <div><h5>Oldalak</h5><p><a href="#/">Gyártás</a></p><p><a href="#/geppark">Géppark</a></p><p><a href="#/munkak">Munkák</a></p></div>
+    <div><h5>Elérhetőség</h5><p>+36 88 555 0318</p><p>ajanlat@szendreiforgacsolo.hu</p></div>
+  </div>
+  <div class="fb">© <span id="yr"></span> Szendrei Forgácsoló Kft. · Adatkezelés · Impresszum</div>
+</div></footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+$('yr').textContent = new Date().getFullYear();
+
+/* ---------- rajz ---------- */
+const NS = 'http://www.w3.org/2000/svg';
+function el(p, n, a, t) { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (t != null) e.textContent = t; p.appendChild(e); return e; }
+// a karima fél profilja (r, z) mm-ben – ugyanaz, mint a Blender-jelenetben
+const PROF = [[27.25,0],[28.6,0],[30.15,2.7],[30.15,6],[37.5,25.6],[39.5,26],[82,26],[82.5,26.5],[82.5,45.5],[82,46],[51,46],[51,48],[28.25,48],[27.25,47]];
+function arrow(g, x1, y1, x2, y2, txt, o = {}) {
+  const L = el(g, 'g', {}); const dx = x2 - x1, dy = y2 - y1, l = Math.hypot(dx, dy), ux = dx / l, uy = dy / l, a = 2.6, w = .9;
+  el(L, 'line', { x1, y1, x2, y2, class: 'th' });
+  el(L, 'path', { d: `M${x1},${y1} l${ux * a - uy * w},${uy * a + ux * w} l${uy * 2 * w},${-ux * 2 * w}z`, class: 'ar' });
+  el(L, 'path', { d: `M${x2},${y2} l${-ux * a - uy * w},${-uy * a + ux * w} l${uy * 2 * w},${-ux * 2 * w}z`, class: 'ar' });
+  const mx = (x1 + x2) / 2 + (o.dx || 0), my = (y1 + y2) / 2 + (o.dy || 0), ang = Math.abs(dy) > Math.abs(dx) ? -90 : 0;
+  el(L, 'text', { x: mx, y: my, class: 'dim', transform: `rotate(${ang} ${mx} ${my})`, 'text-anchor': 'middle' }, txt);
+}
+const ext = (g, x1, y1, x2, y2) => el(g, 'line', { x1, y1, x2, y2, class: 'th' });
+function drawing(svg, mob) {
+  const sfx = mob ? 'm' : '';
+  el(svg, 'style', {}, `.vl{fill:none;stroke:#15181c;stroke-width:.55;stroke-linejoin:round}.th{fill:none;stroke:#15181c;stroke-width:.22}.ar{fill:#15181c}.cl{fill:none;stroke:#0f5a63;stroke-width:.25;stroke-dasharray:7 1.6 1 1.6}.hid{fill:none;stroke:#15181c;stroke-width:.3;stroke-dasharray:2.2 1.2}.dim{font:${mob ? 5.6 : 5.2}px "IBM Plex Mono",monospace;fill:#15181c}.cap{font:600 ${mob ? 5 : 4.4}px "Barlow Semi Condensed",sans-serif;fill:#5b636d;letter-spacing:.3px}`);
+  const d = el(svg, 'defs', {});
+  const pt = el(d, 'pattern', { id: 'hat' + sfx, width: 2.4, height: 2.4, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' }); el(pt, 'line', { x1: 0, y1: 0, x2: 0, y2: 2.4, stroke: '#15181c', 'stroke-width': .22 });
+  const cp = el(d, 'clipPath', { id: 'jobb' + sfx }); el(cp, 'rect', { x: 0, y: -90, width: 90, height: 180 });
+  const cpl = el(d, 'clipPath', { id: 'bal' + sfx }); el(cpl, 'rect', { x: -90, y: -90, width: 90, height: 180 });
+  const L = el(svg, 'g', { 'clip-path': `url(#bal${sfx})` });
+  [82.5, 51, 27.25].forEach(r => el(L, 'circle', { cx: 0, cy: 0, r, class: 'vl' }));
+  el(L, 'circle', { cx: 0, cy: 0, r: 28.25, class: 'th' });
+  el(L, 'circle', { cx: 0, cy: 0, r: 37.5, class: 'hid' });
+  for (const a of [135, 225]) { const x = 62.5 * Math.cos(a * Math.PI / 180), y = -62.5 * Math.sin(a * Math.PI / 180); el(L, 'circle', { cx: x, cy: y, r: 9, class: 'vl' });
+    el(L, 'line', { x1: x - 12, y1: y, x2: x + 12, y2: y, class: 'cl' }); el(L, 'line', { x1: x, y1: y - 12, x2: x, y2: y + 12, class: 'cl' }); }
+  el(svg, 'image', { href: '/demo/szendrei-forgacsolo/assets/kep/karima-elol.webp', x: -85, y: -85, width: 170, height: 170, style: 'filter:brightness(1.1) contrast(1.05)', 'clip-path': `url(#jobb${sfx})` });
+  el(svg, 'line', { x1: 0, y1: -96, x2: 0, y2: 96, stroke: '#15181c', 'stroke-width': .35 });
+  el(svg, 'line', { x1: -92, y1: 0, x2: mob ? 92 : 20, y2: 0, class: 'cl' });
+  el(svg, 'circle', { cx: 0, cy: 0, r: 62.5, class: 'cl', 'clip-path': `url(#bal${sfx})` });
+  const D = el(svg, 'g', {});
+  el(D, 'line', { x1: -62.5 * Math.cos(Math.PI / 4) - 6, y1: -62.5 * Math.sin(Math.PI / 4) - 6, x2: -78, y2: -86, class: 'th' });
+  el(D, 'line', { x1: -78, y1: -86, x2: mob ? -36 : -46, y2: -86, class: 'th' });
+  el(D, 'text', { x: -77, y: -87.6, class: 'dim' }, '4× Ø18');
+  el(D, 'text', { x: -77, y: mob ? -80.4 : -81.2, class: 'dim' }, 'Ø125 osztókör');
+  if (mob) { arrow(D, -82.5, 93, 82.5, 93, 'Ø165', { dy: -1.6 }); ext(D, -82.5, 4, -82.5, 96); ext(D, 82.5, 4, 82.5, 96); }
+  el(svg, 'text', { x: -45, y: mob ? 104 : -100, class: 'cap', 'text-anchor': 'middle' }, 'RAJZ');
+  el(svg, 'text', { x: 45, y: mob ? 104 : -100, class: 'cap', 'text-anchor': 'middle' }, 'KÉSZ DARAB');
+  if (mob) return;
+  const X0 = 120, X = z => X0 + 48 - z, S = el(svg, 'g', {});
+  const half = PROF.map(([r, z]) => [X(z), -r]), low = PROF.map(([r, z]) => [X(z), r]);
+  for (const pts of [half, low]) { el(S, 'polygon', { points: pts.map(p => p.join(',')).join(' '), fill: 'url(#hat)', stroke: 'none' }); el(S, 'polygon', { points: pts.map(p => p.join(',')).join(' '), class: 'vl' }); }
+  el(S, 'line', { x1: X(48), y1: -27.25, x2: X(0), y2: -27.25, class: 'vl' }); el(S, 'line', { x1: X(48), y1: 27.25, x2: X(0), y2: 27.25, class: 'vl' });
+  el(S, 'line', { x1: X(26), y1: -82.5, x2: X(26), y2: -39.5, class: 'th' });
+  for (const s of [-1, 1]) { const yc = s * 62.5 * Math.SQRT1_2; el(S, 'line', { x1: X(46), y1: yc - 9, x2: X(26), y2: yc - 9, class: 'hid' }); el(S, 'line', { x1: X(46), y1: yc + 9, x2: X(26), y2: yc + 9, class: 'hid' }); }
+  el(S, 'line', { x1: X(52), y1: 0, x2: X(-6), y2: 0, class: 'cl' });
+  el(svg, 'text', { x: X(24), y: -100, class: 'cap', 'text-anchor': 'middle' }, 'A–A METSZET');
+  const M = el(svg, 'g', {});
+  ext(M, X(46) - 1, -82.5, X(46) - 14, -82.5); ext(M, X(46) - 1, 82.5, X(46) - 14, 82.5); arrow(M, X(46) - 11, -82.5, X(46) - 11, 82.5, 'Ø165', { dx: -1.6 });
+  ext(M, X(48) - 1, -51, X(48) - 5, -51); ext(M, X(48) - 1, 51, X(48) - 5, 51); arrow(M, X(48) - 3.5, -51, X(48) - 3.5, 51, 'Ø102', { dx: -1.6, dy: -14 });
+  ext(M, X(26) + 1, -37.5, X(-24), -37.5); ext(M, X(26) + 1, 37.5, X(-24), 37.5); arrow(M, X(-22), -37.5, X(-22), 37.5, 'Ø75', { dx: -1.6, dy: 20 });
+  ext(M, X(0) + 1, -30.15, X(-14), -30.15); ext(M, X(0) + 1, 30.15, X(-14), 30.15); arrow(M, X(-12), -30.15, X(-12), 30.15, 'Ø60,3', { dx: -1.6, dy: -12 });
+  ext(M, X(0) + 1, -27.25, X(-5), -27.25); ext(M, X(0) + 1, 27.25, X(-5), 27.25); arrow(M, X(-3.5), -27.25, X(-3.5), 27.25, 'Ø54,5', { dx: -1.6, dy: 12 });
+  ext(M, X(48), 27.25, X(48), 104); ext(M, X(0), 31, X(0), 104); arrow(M, X(48), 102, X(0), 102, '48', { dy: -1.6 });
+  ext(M, X(46), 83, X(46), 95); ext(M, X(26), 83, X(26), 95); arrow(M, X(46), 93, X(26), 93, '20', { dy: -1.6 });
+}
+drawing($('drw'), false);
+drawing($('drw-m'), true);
+
+/* ---------- kísérőlapok ---------- */
+const JOBS = [
+  { t:'Karima DN50 PN40', rsz:'SZF-050-11', a:'1.4404', db:'120 db', b:'3.1', ops:[
+    ['010','Alapanyag beszerzése','Kovácsolt tárcsa a kért anyagbizonylattal.','Beszerzés','OK'],
+    ['020','Darabolás','Nem kell, kovácsolt nyersdarab.','—','ha kell'],
+    ['030','CNC esztergálás','Homlok, tömítőléc, furat és toldat két befogásban.','CNC eszterga, 1000 mm-es ágy','OK'],
+    ['040','Fúrás','4 × Ø18 furat a Ø125 osztókörön.','5 tengelyes megmunkálóközpont','OK'],
+    ['050','Anyagjelölés átbélyegzése','Anyagminőség, adagszám, gyártójel minden darabra.','Jóváhagyott eljárás','OK'],
+    ['060','Felületkezelés','Pácolás, passziválás partnercégnél.','Partner','OK'],
+    ['070','Ellenőrzés, csomagolás, szállítás','Méretellenőrzés, a bizonylatok a szállítmánnyal.','3D mérőkar, saját szállítás','OK']]},
+  { t:'Lépcsős tengely Ø50', rsz:'SZF-212-04', a:'42CrMo4', db:'40 db', b:'2.2', ops:[
+    ['010','Alapanyag beszerzése','Nemesített rúdanyag, Ø55.','Beszerzés','OK'],
+    ['020','Darabolás','205 mm-es darabokra.','Szalagfűrész','OK'],
+    ['030','CNC esztergálás','Lépcsők, letörések, beszúrások.','CNC eszterga, 1000 mm-es ágy','OK'],
+    ['040','Retesznút marása','14 mm széles nút a Ø40-es csapon.','Függőleges megmunkálóközpont','OK'],
+    ['050','Indukciós edzés','A csapágyhelyeken, partnercégnél.','Partner','ha kell'],
+    ['060','Köszörülés','Ø35 k6 csapágyhely.','Partner','ha kell'],
+    ['070','Ellenőrzés, csomagolás, szállítás','Méretjegyzőkönyv, olajozva, ládában.','3D mérőkar','OK']]},
+  { t:'Peremes persely', rsz:'SZF-087-02', a:'1.4301', db:'2 000 db', b:'3.1', ops:[
+    ['010','Alapanyag beszerzése','Rúdanyag Ø72, 3.1-es bizonylattal.','Beszerzés','OK'],
+    ['020','Rúdadagolás','Rúdból, felügyelet nélkül, két műszakban.','CNC eszterga, rúdadagolóval','OK'],
+    ['030','CNC esztergálás','Perem, furat, letörések egy befogásban.','CNC eszterga, rúdadagolóval','OK'],
+    ['040','Sorjázás','Furat és perem éleinek sorjázása.','Sorjázó állomás','OK'],
+    ['050','Anyagjelölés átbélyegzése','Adagszám a peremen.','Jóváhagyott eljárás','OK'],
+    ['060','Felületkezelés','Nem kell.','—','ha kell'],
+    ['070','Ellenőrzés, csomagolás, szállítás','Mintavételes ellenőrzés, dobozolva.','Saját szállítás','OK']]},
+];
+let JOB = 0;
+function drawJob() {
+  const j = JOBS[JOB];
+  $('jobsel').innerHTML = JOBS.map((x, i) => `<button type="button" role="tab" aria-selected="${i === JOB}" class="${i === JOB ? 'on' : ''}" data-job="${i}">${x.t}</button>`).join('');
+  $('route').innerHTML = `<div class="rh"><div class="t"><small>Gyártási kísérőlap · minta</small><b>${j.t}</b></div><div><small>Rajzszám</small><b>${j.rsz}</b></div><div><small>Anyag</small><b>${j.a}</b></div><div><small>Darabszám</small><b>${j.db}</b></div><div><small>Bizonylat</small><b>${j.b}</b></div></div>
+    <div class="rhead"><span>Műv.</span><span>Művelet</span><span>Gép, eszköz</span><span style="text-align:center">Ell.</span></div>` +
+    j.ops.map(([n, h, p, g, ok]) => `<div class="rr"><span class="n">${n}</span><div><h4>${h}</h4><p>${p}</p></div><span class="g">${g}</span><span class="ok${ok === 'OK' ? '' : ' p'}">${ok}</span></div>`).join('');
+}
+drawJob();
+
+/* ---------- gépek ---------- */
+const LATHES = [
+  ['CNC eszterga, 1000 mm-es ágy', 220, 1000, 2], ['CNC eszterga, rúdadagolóval', 220, 600, 1], ['CNC eszterga, rúdból', 65, 400, 1], ['Csúcseszterga, hagyományos', 630, 2000, 2]
+];
+const MILLS = [
+  ['5 tengelyes megmunkálóközpont', 1000, 500, 550, 1], ['Függőleges megmunkálóközpont', 800, 450, 500, 1], ['CNC fúrógép', 750, 350, 200, 1], ['Konzolos marógép, hagyományos', 750, 310, 300, 2]
+];
+$('mtable').innerHTML = [
+  ...LATHES.slice(0, 2).map(([n, d, l, q]) => `<div class="mrow"><div><b>${n}</b><span>CNC eszterga</span></div><span class="d">Ø${d} × ${l} mm</span><span class="q">${q} db</span></div>`),
+  `<div class="mrow"><div><b>Rúdadagoló</b><span>a rúdadagolós esztergán, éjszakai gyártáshoz</span></div><span class="d">rúd Ø65 mm-ig</span><span class="q">1 db</span></div>`,
+  ...MILLS.slice(0, 3).map(([n, x, y, z, q]) => `<div class="mrow"><div><b>${n}</b><span>${n.includes('fúró') ? 'helyzetfúrás Ø0,5–15 mm' : 'CNC marás'}</span></div><span class="d">${x} × ${y} × ${z} mm</span><span class="q">${q} db</span></div>`),
+  `<div class="mrow"><div><b>Hagyományos gépek</b><span>esztergák, marógépek, fúrógépek</span></div><span class="d">Ø630 × 2000 mm</span><span class="q"></span></div>`
+].join('');
+$('mgrid').innerHTML = [
+  ...MILLS.slice(0, 3).map(([n, x, y, z, q]) => `<div class="mc"><b>${n}</b><span class="k">CNC marás, fúrás</span><dl><dt>Munkatér</dt><dd>${x} × ${y} × ${z} mm</dd><dt>Gépek száma</dt><dd>${q}</dd></dl></div>`),
+  ...LATHES.slice(0, 3).map(([n, d, l, q]) => `<div class="mc"><b>${n}</b><span class="k">CNC esztergálás</span><dl><dt>Legnagyobb darab</dt><dd>Ø${d} × ${l} mm</dd><dt>Gépek száma</dt><dd>${q}</dd></dl></div>`)
+].join('');
+const fitsE = (d, l) => LATHES.map(([n, md, ml]) => [n, d <= md && l <= ml, `Ø${md} × ${ml}`]);
+const fitsM = (x, y, z) => { const p = [x, y, z].sort((a, b) => b - a); return MILLS.map(([n, mx, my, mz]) => { const m = [mx, my, mz].sort((a, b) => b - a); return [n, p[0] <= m[0] && p[1] <= m[1] && p[2] <= m[2], `${mx} × ${my} × ${mz}`]; }); };
+const pos = v => Math.max(0, +v || 0);
+
+/* gyors ellenőrzés a kezdőlapon */
+function quick() {
+  const d = pos($('qd').value), l = pos($('ql').value), ok = fitsE(d, l).filter(f => f[1]);
+  $('qv').innerHTML = !d || !l ? 'Adja meg a két méretet.' : ok.length ? `Ezeken a gépeken készülhet: ${ok.map(f => f[0]).join(', ')}.` : 'Ekkora darabhoz egyik esztergánk sem elég nagy. Küldje el a rajzot, és megírjuk, melyik partnerünk tudja elkészíteni.';
+  $('qgo').href = `#/geppark?d=${d}&l=${l}`;
+}
+$('qd').addEventListener('input', quick); $('ql').addEventListener('input', quick); quick();
+
+/* befér-e rajz */
+let MODE = 'e';
+function fit() {
+  const s = $('fitsvg'); s.innerHTML = '';
+  el(s, 'style', {}, '.gr{stroke:#eceef0;stroke-width:1}.en{fill:#f6f7f8;stroke:#8f98a2;stroke-width:1.2}.en2{fill:#eaf3f4;stroke:#0f5a63;stroke-width:1.4}.cut{stroke:#0f5a63;stroke-width:1.2;stroke-dasharray:5 4}.pt{fill:rgba(15,90,99,.22);stroke:#0f5a63;stroke-width:2}.pt.no{fill:rgba(169,59,38,.18);stroke:#a93b26}.ax{stroke:#0f5a63;stroke-width:1;stroke-dasharray:14 4 2 4}.t{font:13px "IBM Plex Mono",monospace;fill:#39414a}.tb{font:600 16px "Barlow Semi Condensed",sans-serif;fill:#15181c}.ch{fill:#2b3036}');
+  let rows, any;
+  if (MODE === 'e') {
+    const D = pos($('fd').value), Lp = pos($('fl').value);
+    rows = fitsE(D, Lp); any = rows.some(r => r[1]);
+    const k = .37, x0 = 92, ay = 235, X = mm => x0 + mm * k, R = mm => mm * k / 2;
+    for (let x = 0; x <= 2000; x += 100) el(s, 'line', { x1: X(x), y1: ay - R(630) - 6, x2: X(x), y2: ay + R(630) + 6, class: 'gr' });
+    for (let y = -300; y <= 300; y += 100) el(s, 'line', { x1: X(0), y1: ay + y * k, x2: X(2000), y2: ay + y * k, class: 'gr' });
+    el(s, 'rect', { x: X(0), y: ay - R(630), width: 2000 * k, height: 630 * k, class: 'en' });
+    el(s, 'text', { x: X(2000) - 10, y: ay - R(630) + 22, class: 'tb', 'text-anchor': 'end' }, 'Csúcseszterga · Ø630 × 2000');
+    el(s, 'rect', { x: X(0), y: ay - R(220), width: 1000 * k, height: 220 * k, class: 'en2' });
+    for (const [l, t, dy, an] of [[600, 'rúdadagolóval · 600', 34, 'end'], [1000, '1000 · CNC eszterga', 58, 'start']]) {
+      el(s, 'line', { x1: X(l), y1: ay - R(220), x2: X(l), y2: ay + R(220) + dy + 2, class: 'cut' });
+      el(s, 'text', { x: X(l) + (an == 'end' ? -6 : 6), y: ay + R(220) + dy, class: 't', 'text-anchor': an }, t);
+    }
+    el(s, 'text', { x: X(1000) + 10, y: ay - R(220) + 16, class: 'tb', fill: '#0f5a63' }, 'CNC esztergák · Ø220');
+    el(s, 'rect', { x: x0 - 44, y: ay - 62, width: 36, height: 124, class: 'ch', rx: 3 });
+    el(s, 'rect', { x: x0 - 10, y: ay - Math.min(R(D), 120) - 14, width: 12, height: 14, class: 'ch' }); el(s, 'rect', { x: x0 - 10, y: ay + Math.min(R(D), 120), width: 12, height: 14, class: 'ch' });
+    el(s, 'text', { x: x0 - 26, y: ay + 84, class: 't', 'text-anchor': 'middle' }, 'tokmány');
+    el(s, 'line', { x1: x0 - 60, y1: ay, x2: X(2000) + 16, y2: ay, class: 'ax' });
+    const dd = Math.min(D, 820), ll = Math.min(Lp, 2050);
+    el(s, 'rect', { x: X(0), y: ay - R(dd), width: ll * k, height: dd * k, class: 'pt' + (any ? '' : ' no') });
+    el(s, 'text', { x: X(0) + 4, y: Math.max(76, ay - R(dd) - 10), class: 'tb', fill: any ? '#0f5a63' : '#a93b26' }, `Az Ön darabja · Ø${D} × ${Lp}`);
+    $('fitcap').textContent = 'Oldalnézet a tokmány felől: a keretek a befogható legnagyobb darabok (átmérő × hossz), a színes téglalap a megadott darab. Minden azonos léptékű, egy rács 100 mm.';
+  } else {
+    const x = pos($('mx').value), y = pos($('my').value), z = pos($('mz').value);
+    rows = fitsM(x, y, z); any = rows.some(r => r[1]);
+    const k = .62, x0 = 60, y0 = 90, X = mm => x0 + mm * k, Y = mm => y0 + mm * k;
+    for (let i = 0; i <= 1000; i += 100) el(s, 'line', { x1: X(i), y1: Y(0), x2: X(i), y2: Y(500), class: 'gr' });
+    for (let j = 0; j <= 500; j += 100) el(s, 'line', { x1: X(0), y1: Y(j), x2: X(1000), y2: Y(j), class: 'gr' });
+    MILLS.forEach(([n, mx, my], i) => {
+      el(s, 'rect', { x: X(0), y: Y(0), width: mx * k, height: my * k, class: i ? 'en' : 'en2', fill: 'none', 'fill-opacity': i ? 0 : 1 });
+      el(s, 'text', { x: X(mx) - 8, y: Y(my) - 8, class: 't', 'text-anchor': 'end' }, `${n.split(',')[0]} · ${mx} × ${my}`);
+    });
+    const p = [x, y, z].sort((a, b) => b - a);
+    el(s, 'rect', { x: X(0), y: Y(0), width: Math.min(p[0], 1350) * k, height: Math.min(p[1], 520) * k, class: 'pt' + (any ? '' : ' no') });
+    el(s, 'text', { x: X(0) + 8, y: Y(0) + 22, class: 'tb', fill: any ? '#0f5a63' : '#a93b26' }, `Az Ön darabja · ${x} × ${y} × ${z}`);
+    $('fitcap').textContent = 'Felülnézet az asztalra: a keretek a gépek X × Y munkaterei, a színes téglalap a megadott darab (a legnagyobb két mérete). A Z irányt a lista ellenőrzi. Egy rács 100 mm.';
+  }
+  $('fitres').innerHTML = rows.map(([n, y, t]) => `<div class="${y ? 'y' : 'n'}"><i></i><span>${n}</span><small>${t}</small></div>`).join('');
+  $('fitv').innerHTML = any ? `Elkészíthető. <a href="#/?s=ajanlat">Ajánlatot kérek erre a darabra</a>` : 'Ekkora darabhoz nincs elég nagy gépünk. Küldje el a rajzot, és megírjuk, melyik partnerünk tudja elkészíteni.';
+}
+['fd', 'fl', 'mx', 'my', 'mz'].forEach(id => $(id).addEventListener('input', fit));
+
+/* ---------- mintadarabok ---------- */
+const CAT = { o:'Olaj-, gáz- és vegyipar', e:'Élelmiszeripar', k:'Kohászat és energetika', g:'Gépgyártás' };
+const WORK = [
+  ['karima', 'o', 'Hegesztőtoldatos karima DN50 PN40', '1.4404', '3.1, átbélyegezve', 'sorozat, 120 db'],
+  ['csonk', 'o', 'Menetes csőcsonk Ø60,3', '1.4404', 'kúpos menet mindkét végén', 'sorozat, 300 db'],
+  ['persely', 'e', 'Peremes persely Ø70 / Ø35', '1.4301', 'rúdból, rúdadagolón', 'nagy sorozat, 2 000 db'],
+  ['szukito', 'e', 'Koncentrikus szűkítő Ø76,1 → Ø42,4', 'alumínium próbadarab', 'egy befogásban', 'egyedi, 4 db'],
+  ['gorgo', 'k', 'Görgő Ø90 × 70, két beszúrással', 'C45', 'cserealkatrész', 'kis sorozat, 24 db'],
+  ['tengely', 'g', 'Lépcsős tengely Ø50 × 200', '42CrMo4', 'nemesített anyagból', 'kis sorozat, 40 db'],
+];
+let CF = '';
+function drawWorks() {
+  $('chips').innerHTML = `<button class="${CF ? '' : 'on'}" data-c="">Mind<em>${WORK.length}</em></button>` + Object.entries(CAT).map(([k, v]) => `<button class="${CF === k ? 'on' : ''}" data-c="${k}">${v}<em>${WORK.filter(w => w[1] == k).length}</em></button>`).join('');
+  $('gal').innerHTML = WORK.filter(w => !CF || w[1] === CF).map(([img, c, t, a, m, db], i) => `<figure><div class="ph"><img src="/demo/szendrei-forgacsolo/assets/kep/${img === 'karima' ? 'karima-kartya' : 'part-' + img}.webp" width="800" height="600" loading="lazy" alt="${esc(t)}"></div><figcaption><small>${CAT[c]}</small><b>${t}</b><dl><dt>Anyag</dt><dd>${a}</dd><dt>Megjegyzés</dt><dd>${m}</dd><dt>Darabszám</dt><dd>${db}</dd></dl><button class="btn sm" type="button" data-like="${WORK.indexOf(WORK.find(w => w[0] === img))}">Hasonlót kérek</button></figcaption></figure>`).join('');
+}
+drawWorks();
+
+/* ---------- űrlap ---------- */
+const due = new Date(); due.setDate(due.getDate() + 30);
+const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+$('mikor').value = iso(due); $('mikor').min = iso(new Date());
+$('file').addEventListener('change', e => { $('files').innerHTML = [...e.target.files].map(f => `<div class="file"><span>${esc(f.name)} · ${Math.max(1, Math.round(f.size / 1024))} kB</span><i>csatolva</i></div>`).join(''); });
+$('rfq').addEventListener('submit', e => {
+  e.preventDefault(); const f = e.target, ok = f.nev.value.trim() && f.email.value.trim() && f.email.checkValidity();
+  $('ferr').hidden = !!ok; if (!ok) return;
+  const when = new Date(f.mikor.value || due).toLocaleDateString('hu-HU', { year:'numeric', month:'long', day:'numeric' });
+  $('tmsg').textContent = `${f.megn.value.trim() || 'Az alkatrész'}, ${f.db.value || '?'} db, ${f.anyag.value}, határidő: ${when.replace(/\.$/, '')}. Két munkanapon belül válaszolunk a(z) ${f.email.value.trim()} címre. (Ez egy bemutató oldal, az űrlap nem küld adatot sehova.)`;
+  f.hidden = true; $('thanks').hidden = false;
+});
+$('again').addEventListener('click', () => { $('rfq').reset(); $('mikor').value = iso(due); $('files').innerHTML = ''; $('rfq').hidden = false; $('thanks').hidden = true; });
+
+/* ---------- útvonal ---------- */
+function route() {
+  const h = location.hash.replace(/^#/, '') || '/', [p, q] = h.split('?'), path = p || '/', qs = new URLSearchParams(q || '');
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('on'));
+  const id = path.startsWith('/geppark') ? 'v-geppark' : path.startsWith('/munkak') ? 'v-munkak' : 'v-home';
+  $(id).classList.add('on');
+  const s = qs.get('s');
+  document.querySelectorAll('.hd nav a').forEach(a => a.classList.toggle('on', s ? a.dataset.n === s : a.dataset.n === path));
+  $('mnav').hidden = true; document.querySelector('.burger').setAttribute('aria-expanded', 'false');
+  if (id === 'v-geppark') { if (qs.get('d')) { setMode('e'); $('fd').value = qs.get('d'); $('fl').value = qs.get('l') || $('fl').value; } fit(); }
+  const off = () => (document.querySelector('.demo-bar')?.offsetHeight || 0) + document.querySelector('header.top').offsetHeight;
+  if (s && $(s)) setTimeout(() => scrollTo({ top: $(s).getBoundingClientRect().top + scrollY - off(), behavior: 'instant' }), 0); else scrollTo({ top: 0, behavior: 'instant' });
+}
+function setMode(m) { MODE = m; document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.mode === m)); $('numE').hidden = m !== 'e'; $('numM').hidden = m !== 'm'; }
+addEventListener('hashchange', route); route();
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.classList.contains('burger')) { const m = $('mnav'); m.hidden = !m.hidden; b.setAttribute('aria-expanded', String(!m.hidden)); }
+  else if (b.dataset.job) { JOB = +b.dataset.job; drawJob(); }
+  else if (b.dataset.mode) { setMode(b.dataset.mode); fit(); }
+  else if (b.dataset.c != null && b.closest('#chips')) { CF = b.dataset.c; drawWorks(); }
+  else if (b.dataset.like) {
+    const w = WORK[+b.dataset.like]; location.hash = '#/?s=ajanlat';
+    $('megn').value = `Hasonló: ${w[2]}`;
+    const o = [...$('anyag').options].find(o => o.text.toLowerCase().startsWith(w[3].split(' ')[0].toLowerCase())); $('anyag').value = o ? o.text : 'Egyéb, a megjegyzésben';
+    setTimeout(() => $('megn').focus({ preventScroll: true }), 50);
+  }
+  else if (b.closest('#biz')) { document.querySelectorAll('#biz button').forEach(x => x.classList.toggle('on', x === b)); }
+});
+</script>
+</body>
+</html>

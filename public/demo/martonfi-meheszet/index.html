@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mártonfi Méhészet – méz és mézcsomagolás | ProjectEdge demó</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Kitalált méhészet és mézcsomagoló üzem bemutató oldala a ProjectEdge-től.">
+<link rel="icon" href="/demo/martonfi-meheszet/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/demo/martonfi-meheszet/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/demo/martonfi-meheszet/assets/demo-bar.css">
+<style>
+:root{--ink:#1c241e;--mut:#5f665e;--line:#e3ded2;--soft:#f6f2e8;--cream:#efe7d3;--green:#21392a;--green2:#2e4c38;--honey:#c08419;--dark:#1b261f;--w:1240px;
+  --serif:"Literata",Georgia,serif;--sans:"Public Sans",system-ui,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+html,body{margin:0;overflow-x:hidden}
+body{font-family:var(--sans);color:var(--ink);background:#fff;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3{font-family:var(--serif);letter-spacing:-.015em;line-height:1.08;margin:0;font-weight:700}
+h1{font-size:56px}h2{font-size:40px}h3{font-size:22px;font-weight:600}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 40px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:6px;background:var(--green);color:#fff;text-decoration:none;font-weight:600;border:0;cursor:pointer;font-size:16px}
+.btn:hover{background:var(--green2)}.btn.ghost{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}.btn.ghost:hover{background:var(--soft)}
+.lead{font-size:19px;color:var(--mut);max-width:660px}
+section{padding:92px 0;scroll-margin-top:calc(var(--demo-bar-h,0px) + 80px)}
+
+/* fejléc */
+header{position:sticky;top:var(--demo-bar-h,0px);z-index:20;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:34px;height:76px}
+.logo{display:flex;flex-direction:column;text-decoration:none;line-height:1}
+.logo b{font-family:var(--serif);font-weight:700;font-size:23px;letter-spacing:.22em;color:var(--green)}
+.logo small{font-size:12px;color:var(--mut);margin-top:6px;letter-spacing:.02em}
+nav{display:flex;gap:26px;margin-left:auto;font-size:15.5px;font-weight:500}
+nav a{text-decoration:none;padding:6px 0;border-bottom:2px solid transparent;white-space:nowrap}nav a.on{border-color:var(--honey)}nav a:hover{border-color:var(--line)}
+.tel{font-weight:600;text-decoration:none;white-space:nowrap;padding:10px 16px;border-radius:6px;border:1.5px solid var(--line);font-size:15px}
+.burger{display:none}
+
+/* nyitókép */
+#h-hero{padding:52px 0 0;overflow:hidden;background:var(--soft)}
+.hh{display:grid;grid-template-columns:1.25fr .75fr;gap:56px;align-items:end}
+.hh .lead{margin:20px 0 0}
+.doors{display:grid;gap:12px}
+.door{display:flex;align-items:center;gap:16px;padding:12px 18px 12px 12px;border-radius:10px;border:1.5px solid var(--line);text-decoration:none;background:#fff;transition:border-color .2s}
+.door:hover{border-color:var(--ink)}
+.door .im{width:64px;height:64px;border-radius:6px;background:var(--soft);flex:none;overflow:hidden}
+.door .im img{width:100%;height:100%;object-fit:contain}
+.door b{display:block;font-size:17px}.door span{font-size:14.5px;color:var(--mut);line-height:1.35;display:block}.door i{margin-left:auto;font-style:normal;font-size:20px}
+.stage{position:relative;margin:22px auto 0;max-width:1300px}
+.stage img{width:100%;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.pin{position:absolute;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;pointer-events:none}
+.pin .t{background:#fff;border-radius:8px;padding:8px 12px 9px;box-shadow:0 6px 20px rgba(30,30,20,.12);font-size:14px;line-height:1.3;white-space:nowrap}
+.pin .t b{display:block;font-size:14.5px}.pin .t span{color:var(--mut)}.pin .t em{font-style:normal;font-weight:700;color:var(--green)}
+.pin .ln{width:1.5px;height:24px;background:var(--ink);opacity:.5}.pin .dot{width:9px;height:9px;border-radius:50%;background:var(--ink);margin-top:-1px}
+.pin.low{transform:translate(-50%,0);flex-direction:column-reverse}
+.pin .n{display:none}
+.mlist,.mdoors,.mline{display:none}
+
+/* két út */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:40px}
+.card{border-radius:12px;overflow:hidden;background:var(--soft);display:grid;grid-template-columns:200px 1fr}
+.card .im{background:var(--cream);display:grid;place-items:center;padding:14px}
+.card .im img{width:100%;height:auto}
+.card .c{padding:30px 30px 28px}.card h3{font-size:26px;margin-bottom:10px}
+.card ul{margin:14px 0 22px;padding:0;list-style:none}.card li{padding:7px 0;border-top:1px solid var(--line);font-size:16px}
+
+/* kiszerelések */
+.ticks{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:44px;border-top:2px solid var(--ink)}
+.tk{padding-top:18px}
+.tk .w{font-family:var(--serif);font-size:34px;font-weight:700}
+.tk .im{aspect-ratio:1/1;background:var(--soft);border-radius:10px;margin:12px 0 14px;display:grid;place-items:center;overflow:hidden}
+.tk .im img{width:92%;height:92%;object-fit:contain}
+.tk .k{font-weight:600;margin:0 0 4px}.tk p{margin:0;font-size:15px;color:var(--mut);line-height:1.45}
+
+/* fajták: színskála */
+.pf{margin-top:40px;border:1.5px solid var(--line);border-radius:12px;padding:26px 28px 18px}
+.pf .scale{display:grid;grid-template-columns:230px 1fr;gap:20px;align-items:end}
+.pf .grad{height:22px;border-radius:4px;background:linear-gradient(90deg,#f7f0c6 0%,#f1df86 12%,#eccb58 24%,#e0a83a 36%,#c9842a 60%,#995a1c 81%,#5c3311 100%)}
+.pf .ax{position:relative;height:20px;font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums}
+.pf .ax span{position:absolute;transform:translateX(-50%);top:4px}
+.pf .row{display:grid;grid-template-columns:230px 1fr;gap:20px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.pf .row b{font-size:16.5px}.pf .row small{display:block;font-size:14px;color:var(--mut);line-height:1.4;margin-top:2px}
+.pf .tr{position:relative;height:28px;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 14.2857%)}
+.pf .tr i{position:absolute;top:4px;height:20px;border-radius:3px;box-shadow:inset 0 0 0 1.5px rgba(28,36,30,.55)}
+.pf .tr em{position:absolute;top:5px;font-style:normal;font-size:12.5px;color:var(--mut);white-space:nowrap;font-variant-numeric:tabular-nums}
+.pf .note{font-size:13.5px;color:var(--mut);margin-top:10px}
+
+/* üzem */
+.dark{background:var(--dark);color:#ece6d8}.dark .lead{color:#b9b6a8}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);margin-top:44px;border-top:1px solid #3d4a40}
+.st{padding:24px 22px 8px 0}.st+.st{padding-left:22px;border-left:1px solid #3d4a40}
+.st .nr{font-family:var(--serif);font-size:15px;color:#d9a441;font-weight:600}
+.st h3{color:#fff;margin:10px 0 8px;font-size:21px}.st p{margin:0;font-size:15px;color:#b9b6a8}
+.uz{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:54px;align-items:center}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#3d4a40;border-radius:10px;overflow:hidden}
+.facts div{background:var(--dark);padding:22px}.facts b{display:block;font-family:var(--serif);font-size:34px;color:#fff}.facts span{font-size:14.5px;color:#b9b6a8}
+
+/* pergetési naptár */
+.cal{margin-top:40px;border:1.5px solid var(--line);border-radius:12px;padding:24px 28px 20px;position:relative}
+.cal .mo{display:grid;grid-template-columns:200px repeat(12,1fr);font-size:13px;color:var(--mut);text-align:center}
+.cal .mo span:first-child{text-align:left}
+.cal .r{display:grid;grid-template-columns:200px 1fr;align-items:center;padding:11px 0;border-top:1px solid var(--line)}
+.cal .r b{font-size:16px}
+.cal .bar{position:relative;height:24px;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 8.3333%)}
+.cal .bar i{position:absolute;top:3px;height:18px;border-radius:3px;background:var(--honey)}
+.cal .bar i.pk{background:var(--green)}
+.cal .today{position:absolute;top:0;bottom:0;width:0;border-left:2px solid #b2361d}
+.cal .today span{position:absolute;top:-22px;left:-1px;transform:translateX(-50%);font-size:12px;font-weight:700;color:#b2361d;white-space:nowrap}
+.cal .calg{position:relative}
+.calnote{margin-top:16px;font-size:16px}
+.calnote b{color:var(--green)}
+
+/* kapcsolat */
+#kapcsolat{background:var(--soft)}
+.kp{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px}
+.who{margin-top:26px;display:grid;gap:14px}.who div{display:flex;gap:14px;align-items:baseline;font-size:18px}.who span{width:110px;flex:none;font-size:14.5px;color:var(--mut)}
+.form{background:#fff;border-radius:12px;padding:30px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form label{font-size:13.5px;color:var(--mut);font-weight:500;display:grid;gap:5px}.form .f2{grid-column:1/-1}
+.form input,.form select,.form textarea{border:1.5px solid var(--line);border-radius:6px;padding:11px 12px;background:#fff;width:100%;min-width:0}
+.form textarea{min-height:92px;resize:vertical}
+.seg{display:flex;flex-wrap:wrap;gap:8px}.seg button{border:1.5px solid var(--line);background:#fff;border-radius:6px;padding:8px 14px;font-size:14.5px;cursor:pointer}.seg button.on{border-color:var(--ink);background:var(--ink);color:#fff}
+.ok{display:none;grid-column:1/-1;background:var(--soft);border-left:4px solid var(--green);padding:14px 16px;border-radius:0 6px 6px 0;font-size:15.5px}
+.ok.on{display:block}
+footer{background:var(--dark);color:#b9b6a8;padding:40px 0;font-size:14.5px}
+.ft{display:flex;gap:40px;align-items:flex-start;flex-wrap:wrap}.ft b{color:#fff}
+
+/* aloldalak */
+.crumb{font-size:14.5px;color:var(--mut);margin-bottom:16px}.crumb a{text-decoration:none}.crumb a:hover{text-decoration:underline}
+.sub-h{padding:46px 0 40px;border-bottom:1px solid var(--line)}
+.sub-h .row{display:grid;grid-template-columns:1.2fr .8fr;gap:50px;align-items:end}
+.sub-h h1{font-size:50px}
+
+/* vendéglátás */
+.vg{display:grid;grid-template-columns:1fr 1fr;gap:28px;padding:44px 0 80px}
+.box{border:1.5px solid var(--line);border-radius:12px;padding:30px}
+.box h2{font-size:30px;margin-bottom:6px}.box .lead{font-size:16.5px}
+.types{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:22px 0}
+.types button{border:1.5px solid var(--line);border-radius:8px;background:#fff;padding:12px;text-align:left;cursor:pointer;font-size:14.5px;line-height:1.3;color:var(--mut)}
+.types button b{display:block;font-size:15.5px;color:var(--ink)}.types button.on{border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}
+.rng{margin:16px 0}.rng .top{display:flex;justify-content:space-between;font-size:15.5px}.rng output{font-weight:700}
+input[type=range]{width:100%;accent-color:var(--green)}
+.res{margin-top:22px;border-radius:10px;background:var(--dark);color:#fff;padding:22px 24px;display:grid;grid-template-columns:auto 1fr;gap:18px 24px;align-items:center}
+.res .big{font-family:var(--serif);font-size:42px;font-weight:700;line-height:1;white-space:nowrap}
+.res .big small{display:block;font-family:var(--sans);font-size:14px;font-weight:500;color:#b9b6a8;margin-top:8px;white-space:normal}
+.res ul{margin:0;padding:0;list-style:none;font-size:15px;color:#ddd8ca}.res li{padding:3px 0}.res li b{color:#fff}
+.boxes{display:flex;gap:4px;flex-wrap:wrap;grid-column:1/-1}.boxes i{width:22px;height:16px;border-radius:2px;background:#d9a441}.boxes i.h{width:18px;height:20px;border-radius:2px 2px 5px 5px;background:#ece6d8}
+.boxes small{width:100%;font-size:13px;color:#b9b6a8;margin-top:4px}
+.vk{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:34px}
+.vk div{border-top:3px solid var(--ink);padding-top:14px}.vk b{display:block;font-size:19px}.vk span{font-size:15px;color:var(--mut)}
+.faq{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:40px}.faq h3{font-size:19px;margin-bottom:6px}.faq p{margin:0;font-size:15.5px;color:var(--mut)}
+
+/* otthonra */
+.filt{display:flex;gap:8px;flex-wrap:wrap}
+.om{display:grid;grid-template-columns:1fr 380px;gap:30px;padding-top:30px;padding-bottom:80px;align-items:start}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
+.pr{border:1.5px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;display:flex;flex-direction:column;transition:opacity .2s}
+.pr.dim{display:none}
+.pr .im{aspect-ratio:1/1;background:var(--soft);display:grid;place-items:center}
+.pr .im img{width:94%;height:94%;object-fit:contain}
+.pr .c{padding:14px 16px 16px;display:flex;flex-direction:column;flex:1}
+.pr .kd{font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums}.pr h3{font-size:18px;margin:4px 0 2px}.pr .sz{font-size:14.5px;color:var(--mut)}
+.pr .bt{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:14px}
+.pr .ar{font-weight:700;font-size:18px;white-space:nowrap}
+.qty{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:6px}.qty button{width:34px;height:34px;border:0;background:none;cursor:pointer;font-size:18px}.qty span{min-width:24px;text-align:center;font-weight:600}
+.add{border:0;background:var(--ink);color:#fff;border-radius:6px;padding:8px 14px;font-weight:600;cursor:pointer;font-size:14.5px}
+.pr.in{border-color:var(--ink)}
+.lap{position:sticky;top:calc(var(--demo-bar-h,0px) + 96px);border-radius:12px;background:var(--soft);padding:26px}
+.lap h2{font-size:28px}.lap .hint{font-size:14px;color:var(--mut);margin:6px 0 16px}
+.li{display:grid;grid-template-columns:44px 1fr auto;gap:4px 10px;padding:10px 0;border-top:1px solid var(--line);font-size:15px;align-items:center}
+.li .kc{font-size:13px;color:var(--mut)}.li .s{text-align:right;font-weight:600;white-space:nowrap}
+.empty{font-size:15px;color:var(--mut);padding:12px 0;border-top:1px solid var(--line)}
+.sum{border-top:2px solid var(--ink);margin-top:6px;padding-top:12px;font-size:15.5px}.sum div{display:flex;justify-content:space-between;padding:3px 0}.sum .tot{font-size:21px;font-weight:700;padding-top:8px}
+.ship{margin:14px 0;font-size:14.5px}.ship .tr{height:8px;border-radius:4px;background:#e2ddd0;overflow:hidden;margin:8px 0 6px}.ship .tr i{display:block;height:100%;background:var(--honey)}
+.pay{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}.pay button{border:1.5px solid #d6d0c2;background:#fff;border-radius:8px;padding:10px;font-size:14px;text-align:left;cursor:pointer;line-height:1.3}.pay button.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}.pay small{display:block;color:var(--mut)}
+.lapf{display:grid;gap:8px;margin-top:14px}
+.lapf input{border:1.5px solid #d6d0c2;border-radius:6px;padding:10px 12px;background:#fff;width:100%;font-size:15px}
+.alt{font-size:14px;color:var(--mut);margin-top:12px;text-align:center}
+.tud{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding-bottom:90px}
+.tud .card{grid-template-columns:180px 1fr}
+
+@media (max-width:980px){
+ nav{gap:16px;font-size:14.5px}.tel{display:none}
+ .om{grid-template-columns:1fr}.lap{position:static}
+}
+@media (max-width:820px){
+ body{font-size:16px}.wrap{padding:0 16px}section{padding:60px 0}
+ h1{font-size:36px}h2{font-size:30px}
+ nav{display:none}.hd{height:62px}
+ .burger{display:flex;margin-left:auto;height:40px;padding:0 14px;border-radius:6px;border:1.5px solid var(--line);background:#fff;align-items:center;gap:8px;font-weight:600;font-size:15px;cursor:pointer}
+ header.open nav{display:flex;flex-direction:column;gap:0;position:absolute;left:0;right:0;top:62px;background:#fff;border-bottom:1px solid var(--line);padding:6px 16px 12px}
+ header.open nav a{padding:12px 0;border-bottom:1px solid var(--line)}
+ .logo b{font-size:19px}
+ #h-hero{padding:22px 0 28px}.hh{grid-template-columns:1fr;gap:0}.hh .lead,.hh .doors{display:none}.mline{display:block;margin:10px 0 0;color:var(--mut);font-size:16px}
+ .mdoors{display:grid;margin-top:18px}
+ .stage{margin:6px 0 0;overflow:hidden}.stage img{-webkit-mask:none;mask:none}
+ .pin .t,.pin .ln,.pin .dot{display:none}.pin,.pin.low{transform:translate(-50%,-50%)}
+ .pin .n{display:flex;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;font-size:13px;font-weight:700;align-items:center;justify-content:center;box-shadow:0 0 0 3px #fff}
+ .mlist{display:block;margin:4px 0 0;padding:0;list-style:none;font-size:15px}
+ .mlist li{display:grid;grid-template-columns:26px 1fr auto;gap:10px;padding:9px 0;border-top:1px solid var(--line);align-items:center}
+ .mlist li i{font-style:normal;width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+ .mlist li b{font-weight:600}.mlist li span{color:var(--mut);font-size:13.5px;display:block}.mlist li em{font-style:normal;font-weight:700;color:var(--green);white-space:nowrap}
+ .two,.uz,.kp,.vg,.tud,.faq{grid-template-columns:1fr}
+ .card,.tud .card{grid-template-columns:1fr}.card .im{height:210px}.card .im img{width:100%;height:100%;object-fit:contain}
+ .ticks{grid-template-columns:1fr 1fr;gap:16px}.steps{grid-template-columns:1fr}.st+.st{border-left:0;padding-left:0;border-top:1px solid #3d4a40}
+ .pf{padding:18px 16px 14px}.pf .scale,.pf .row{grid-template-columns:1fr;gap:8px}.pf .scale>span{display:none}
+ .cal{padding:18px 14px 16px}.cal .mo{grid-template-columns:repeat(12,1fr);font-size:10.5px}.cal .mo span:first-child{display:none}.cal .r{grid-template-columns:1fr;gap:6px}
+ .pr .bt{flex-wrap:wrap}.pr .add{width:100%}.pr .c{padding:12px}.pr h3{font-size:16.5px}
+ .sub-h .row{grid-template-columns:1fr;gap:14px}.sub-h h1{font-size:34px}.grid{grid-template-columns:1fr 1fr;gap:12px}
+ .types{grid-template-columns:1fr 1fr}.res{grid-template-columns:1fr}.box{padding:20px}.vk{grid-template-columns:1fr 1fr}.form{grid-template-columns:1fr;padding:20px}
+ .res .big{font-size:36px}
+}
+</style>
+</head>
+<body>
+<div class="demo-bar" role="note"><div class="demo-bar-inner"><span class="demo-bar-tag">Iparági demó</span><p class="demo-bar-text"><strong>ProjectEdge demó</strong> — a Mártonfi Méhészet kitalált cég, nem valós ügyfél. Méhészet és mézcsomagoló üzem oldala rendelőlappal és havi mennyiségszámolóval.</p><p class="demo-bar-text short"><strong>ProjectEdge demó</strong> — kitalált cég</p><a class="demo-bar-link" href="/munkak?munka=martonfi-meheszet#munka-valaszto"><span class="demo-bar-arrow" aria-hidden="true"></span><span class="demo-bar-link-long">Vissza a munkákhoz</span><span class="demo-bar-link-short">Munkák</span></a></div></div>
+<header id="hdr"><div class="wrap hd">
+ <a class="logo" href="#/"><b>MÁRTONFI</b><small>Méhészet és mézcsomagoló · Tamási</small></a>
+ <nav id="nav"><a href="#/otthonra" data-r="otthonra">Mézek és árak</a><a href="#/vendeglatas" data-r="vendeglatas">Vendéglátásnak, intézményeknek</a><a href="#/#uzem" data-r="uzem">Az üzem</a><a href="#/#naptar" data-r="naptar">Pergetés</a><a href="#/#kapcsolat" data-r="kapcsolat">Kapcsolat</a></nav>
+ <a class="tel" href="tel:+36305550344">+36 30 555 0344</a>
+ <button class="burger" type="button" id="burger" aria-expanded="false">Menü</button>
+</div></header>
+<main id="app"></main>
+<footer><div class="wrap ft">
+ <div><b>Mártonfi Méhészet Kft.</b><br>7090 Tamási, Hársfa köz 9.<br>+36 30 555 0344 · rendeles@martonfimez.hu</div>
+ <div>Rendelésfelvétel hétköznap 8–16 óráig<br>Átvétel a telephelyen előre egyeztetve</div>
+</div></footer>
+
+<script>
+const $ = (s, r = document) => r.querySelector(s);
+const IMG = '/demo/martonfi-meheszet/assets/kep/';
+const sz = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+const ft = n => sz(n) + ' Ft';
+const kg = g => (g / 1000).toLocaleString('hu-HU', { maximumFractionDigits: 2 }) + ' kg';
+const HO = ['január', 'február', 'március', 'április', 'május', 'június', 'július', 'augusztus', 'szeptember', 'október', 'november', 'december'];
+const MA = new Date();
+
+// k: termékkód, n: név, s: kiszerelés, p: bruttó ár, g: tömeg a szállítási díjhoz, f: kép, t: szűrő
+const P = [
+  { k: 'AK1000', n: 'Akácméz', s: '1000 g', p: 3490, g: 1000, f: 'akac1000', t: 'akac' },
+  { k: 'AK500', n: 'Akácméz', s: '500 g', p: 1890, g: 500, f: 'akac500', t: 'akac' },
+  { k: 'AKF500', n: 'Akácméz, cseppmentes flakon', s: '500 g', p: 1990, g: 500, f: 'flakon-akac', t: 'akac' },
+  { k: 'KR1000', n: 'Napraforgó krémméz', s: '1000 g', p: 3290, g: 1000, f: 'krem1000', t: 'krem' },
+  { k: 'KR500', n: 'Napraforgó krémméz', s: '500 g', p: 1690, g: 500, f: 'krem500', t: 'krem' },
+  { k: 'KRF500', n: 'Krémméz, cseppmentes flakon', s: '500 g', p: 1790, g: 500, f: 'flakon-krem', t: 'krem' },
+  { k: 'VE1000', n: 'Vegyes virágméz', s: '1000 g', p: 2590, g: 1000, f: 'vegyes1000', t: 'vegyes' },
+  { k: 'VE500', n: 'Vegyes virágméz', s: '500 g', p: 1390, g: 500, f: 'vegyes500', t: 'vegyes' },
+  { k: 'KA1000', n: 'Akácméz kakukkfűvel', s: '1000 g', p: 3990, g: 1000, f: 'kakukk1000', t: 'gyogy' },
+  { k: 'KA500', n: 'Akácméz kakukkfűvel', s: '500 g', p: 2190, g: 500, f: 'kakukk500', t: 'gyogy' },
+  { k: 'TA20', n: 'Tasakos méz', s: '20 g', p: 89, g: 20, f: 'tasak', t: 'tasak', sub: 'darabra, 30 db-tól' },
+];
+const SHIP = 1990, FREE = 5000, COD = 590;
+// a kiszerelési sor renderének címkepontjai (2400 × 1344 px)
+const SOR = { w: 2400, h: 1344, pont: { 'vodor.top': [372, 240], 'akac1000.top': [843, 365], 'krem1000.top': [1313, 336], 'vegyes500.top': [1700, 491], 'flakon.top': [2044, 241], 'tasak.front': [1158, 1067] } };
+
+function pins() {
+  const L = [
+    ['vodor.top', 'Akácméz vödörben', '5 kg · vendéglátásnak', 'ajánlatra'],
+    ['akac1000.top', 'Akácméz', '1000 g · AK1000', ft(3490)],
+    ['krem1000.top', 'Napraforgó krémméz', '1000 g · KR1000', ft(3290)],
+    ['vegyes500.top', 'Vegyes virágméz', '500 g · VE500', ft(1390)],
+    ['flakon.top', 'Akácméz, cseppmentes', '500 g · AKF500', ft(1990)],
+    ['tasak.front', 'Tasakos méz', '20 g · TA20', ft(89) + '/db', 2],
+  ];
+  const pin = L.map(([k, a, b, c, low], i) => { const [x, y] = SOR.pont[k];
+    return `<div class="pin${low ? ' low' : ''}" style="left:${x / SOR.w * 100}%;top:${y / SOR.h * 100 - (low ? -3 : 1.5)}%"><div class="t"><b>${a}</b><span>${b}</span> · <em>${c}</em></div><div class="ln"></div><div class="dot"></div><div class="n">${i + 1}</div></div>`; }).join('');
+  const ml = L.map(([k, a, b, c], i) => `<li><i>${i + 1}</i><div><b>${a}</b><span>${b}</span></div><em>${c}</em></li>`).join('');
+  return [pin, ml];
+}
+
+/* pergetési naptár: napok az év elejétől */
+const doy = (m, d) => (new Date(2025, m - 1, d) - new Date(2025, 0, 1)) / 864e5;
+const NAPTAR = [
+  ['Akácméz', [[doy(5, 12), doy(6, 8)]], 'május közepe – június eleje'],
+  ['Vegyes virágméz', [[doy(6, 10), doy(8, 31)]], 'június – augusztus'],
+  ['Napraforgóméz', [[doy(7, 5), doy(8, 20)]], 'július – augusztus'],
+  ['Krémesítés, csomagolás', [[0, 365]], 'egész évben', 'pk'],
+];
+function naptar() {
+  const d = (MA - new Date(MA.getFullYear(), 0, 1)) / 864e5, pct = d / 365 * 100;
+  const ev = MA.getFullYear(), akac = d < doy(5, 12) ? ev : ev + 1;
+  const most = NAPTAR.filter(([, rs]) => rs.some(([a, b]) => d >= a && d <= b)).map(r => r[0].toLowerCase());
+  const szoveg = most.length > 1
+    ? `Most (${HO[MA.getMonth()]}) folyamatban: <b>${most.filter(x => !x.startsWith('krém')).join(', ')}</b>. Csomagolás közben is folyik.`
+    : `Most (${HO[MA.getMonth()]}) nincs pergetés; az idei termést krémesítjük és csomagoljuk. A következő akácpergetés várhatóan <b>${akac}. május közepén</b> kezdődik.`;
+  return `<div class="cal"><div class="mo"><span></span>${HO.map(h => `<span>${h.slice(0, 3)}</span>`).join('')}</div>
+   <div class="calg">${NAPTAR.map(([n, rs, lab, cls]) => `<div class="r"><div><b>${n}</b><div style="font-size:13.5px;color:var(--mut)">${lab}</div></div><div class="bar">${rs.map(([a, b]) => `<i class="${cls || ''}" style="left:${a / 365 * 100}%;width:${(b - a) / 365 * 100}%"></i>`).join('')}</div></div>`).join('')}
+   </div></div><p class="calnote">${szoveg}</p>`;
+}
+function todayLine() {
+  const g = document.querySelector('.cal .calg'); if (!g) return;
+  const bar = g.querySelector('.bar'); const d = (MA - new Date(MA.getFullYear(), 0, 1)) / 864e5;
+  const f = d / 365, t = document.createElement('div'); t.className = 'today';
+  t.style.left = `calc(${bar.offsetLeft}px + (100% - ${bar.offsetLeft}px) * ${f.toFixed(4)})`;
+  t.innerHTML = `<span style="${f > .85 ? 'transform:translateX(-100%)' : f < .15 ? 'transform:none' : ''}">ma, ${MA.getMonth() + 1}.${String(MA.getDate()).padStart(2, '0')}.</span>`; g.appendChild(t);
+}
+
+/* színskála (Pfund-skála, mm) */
+const PF = [
+  ['Akácméz', 'Nagyon világos, enyhe ízű, sokáig folyékony marad.', 6, 22, '#f5ecbc'],
+  ['Akácméz kakukkfűvel', 'Akácméz alapon, kakukkfűvel; 500 g és 1 kg.', 8, 26, '#f2e5a8'],
+  ['Napraforgó krémméz', 'Krémesítve, kenhető; a színe a krémesítéstől világosabb.', 40, 70, '#e8bf55'],
+  ['Vegyes virágméz', 'Több virág nektárjából, erősebb ízű, sütéshez is.', 55, 110, '#b9752a'],
+];
+function pfund() {
+  const L = v => v / 140 * 100;
+  return `<div class="pf"><div class="scale"><span></span><div><div class="grad"></div><div class="ax">${[0, 20, 40, 60, 80, 100, 120, 140].map(v => `<span style="left:${L(v)}%">${v}</span>`).join('')}</div></div></div>
+  ${PF.map(([n, d, a, b, c]) => `<div class="row"><div><b>${n}</b><small>${d}</small></div><div class="tr"><i style="left:${L(a)}%;width:${L(b - a)}%;background:${c}"></i><em style="left:calc(${L(b)}% + 8px)">${a}–${b} mm</em></div></div>`).join('')}
+  <p class="note">Szín a Pfund-skálán, mm. Tájékoztató értékek, évjárattól és dűlőtől függően változnak.</p></div>`;
+}
+
+function home() {
+  const [pin, ml] = pins();
+  return `
+<section id="h-hero"><div class="wrap">
+ <div class="hh"><div><h1>Akác-, krém- és vegyes méz tasakban, üvegben és vödörben</h1>
+  <p class="mline">Saját méhészet és csomagolóüzem, Tamási</p><p class="lead">A méz a saját méhészetünkből származik, és a saját üzemünkben töltjük. Otthonra üvegben és cseppmentes flakonban rendelhető, vendéglátóhelyeknek és intézményeknek 20 g-os tasakban és 5 kg-os vödörben, ajánlat alapján.</p></div>
+  <div class="doors">
+   <a class="door" href="#/otthonra"><span class="im"><img src="${IMG}akac1000.webp" alt=""></span><div><b>Otthonra</b><span>11 termék árral, rendelőlap, futár</span></div><i>→</i></a>
+   <a class="door" href="#/vendeglatas"><span class="im"><img src="${IMG}tasak.webp" alt=""></span><div><b>Vendéglátásnak, intézményeknek</b><span>Havi mennyiség kiszámolása, ajánlatkérés</span></div><i>→</i></a>
+  </div></div>
+ </div>
+ <div class="stage"><img src="${IMG}sor.webp" alt="Kiszerelések egy sorban: 5 kg-os vödör, 1 kg-os akác- és krémméz, 500 g-os vegyes virágméz, cseppmentes flakon és 20 g-os tasakok">${pin}</div>
+ <div class="wrap"><ul class="mlist">${ml}</ul><div class="doors mdoors">
+   <a class="door" href="#/otthonra"><span class="im"><img src="${IMG}akac1000.webp" alt=""></span><div><b>Otthonra</b><span>11 termék árral, rendelőlap</span></div><i>→</i></a>
+   <a class="door" href="#/vendeglatas"><span class="im"><img src="${IMG}tasak.webp" alt=""></span><div><b>Vendéglátásnak, intézményeknek</b><span>Tasak, vödör, ajánlatkérés</span></div><i>→</i></a></div></div>
+</section>
+
+<section id="kinek" style="padding-top:70px"><div class="wrap">
+ <h2>Rendelés otthonra és nagykonyhára</h2>
+ <p class="lead" style="margin-top:14px">Ugyanaz a méz, kétféle kiszerelésben és kétféle rendeléssel.</p>
+ <div class="two">
+  <div class="card"><div class="im"><img src="${IMG}krem1000.webp" alt=""></div><div class="c"><h3>Otthonra</h3><p style="margin:0;color:var(--mut)">Üvegben, tégelyben és cseppmentes flakonban, 500 g-os és 1 kg-os kiszerelésben.</p>
+   <ul><li>11 termék, 89 Ft-tól 3 990 Ft-ig</li><li>Rendelés a termékkóddal, a rendelőlapon, telefonon vagy e-mailben</li><li>Futárral: 5 kg-ig ${ft(SHIP)}, felette ingyenes</li><li>Előre utalással vagy utánvéttel</li></ul>
+   <a class="btn" href="#/otthonra">Mézek és árak →</a></div></div>
+  <div class="card"><div class="im"><img src="${IMG}tasak.webp" alt=""></div><div class="c"><h3>Vendéglátásnak, intézményeknek</h3><p style="margin:0;color:var(--mut)">Kávézóknak, éttermeknek, szállodáknak, cukrászdáknak, iskoláknak és kórházaknak.</p>
+   <ul><li>20 g-os tasak 30, 60 vagy 100 darabos dobozban</li><li>1 kg-os tégely és 5 kg-os vödör a konyhára</li><li>Tételszámmal, laborvizsgálattal</li><li>Rendszeres szállítás egyeztetés szerint</li></ul>
+   <a class="btn" href="#/vendeglatas">Havi mennyiség és ajánlat →</a></div></div>
+ </div>
+</div></section>
+
+<section id="kiszereles" style="padding-top:20px"><div class="wrap">
+ <h2>Kiszerelések</h2>
+ <p class="lead" style="margin-top:14px">A csomagolóüzem 20 grammtól 20 kilogrammig tölt. A leggyakoribb kiszerelések:</p>
+ <div class="ticks">
+  <div class="tk"><div class="w">20 g</div><div class="im"><img src="${IMG}tasak.webp" alt="20 g-os méztasakok"></div><div class="k">Tasak</div><p>Egy adag a kávé vagy a tea mellé, reggelihez. Nem csöpög, nem kell kanál.</p></div>
+  <div class="tk"><div class="w">500 g</div><div class="im"><img src="${IMG}flakon-akac.webp" alt="500 g-os cseppmentes flakon"></div><div class="k">Üveg és cseppmentes flakon</div><p>Otthonra. A flakon szelepes kupakja adagolás után magától zár.</p></div>
+  <div class="tk"><div class="w">1 kg</div><div class="im"><img src="${IMG}akac1000.webp" alt="1 kg-os tégely"></div><div class="k">Tégely</div><p>Családnak, sütéshez, kisebb vendéglátóhelynek.</p></div>
+  <div class="tk"><div class="w">5 kg</div><div class="im"><img src="${IMG}vodor.webp" alt="5 kg-os vödör"></div><div class="k">Vödör</div><p>Cukrászdának, nagykonyhának, intézménynek. 20 kg-ig egyeztetéssel.</p></div>
+ </div>
+</div></section>
+
+<section id="fajtak" style="padding-top:20px"><div class="wrap">
+ <h2>Fajták és színük</h2>
+ <p class="lead" style="margin-top:14px">A méz színét a Pfund-skálán mérik: minél nagyobb a szám, annál sötétebb. A világos akácméz és a sötétebb vegyes méz íze is ennyire eltér.</p>
+ ${pfund()}
+</div></section>
+
+<section id="uzem" class="dark"><div class="wrap">
+ <h2>A csomagolóüzem</h2>
+ <p class="lead" style="margin-top:14px">A pergetéstől a címkézésig minden a telephelyen történik. Ugyanazon a soron töltünk tasakot, flakont, üveget és vödröt.</p>
+ <div class="steps">
+  <div class="st"><div class="nr">1</div><h3>Pergetés</h3><p>A saját méhészetben, 80 méhcsaládtól.</p></div>
+  <div class="st"><div class="nr">2</div><h3>Tárolás</h3><p>Két 200 literes, fűtött tartályban; onnan mézszivattyú viszi tovább.</p></div>
+  <div class="st"><div class="nr">3</div><h3>Krémesítés</h3><p>A napraforgóméz keverőgépben, melegítés nélkül lesz kenhető.</p></div>
+  <div class="st"><div class="nr">4</div><h3>Töltés</h3><p>Adagológép forgóasztallal: üveg, tégely és flakon, grammra pontosan.</p></div>
+  <div class="st"><div class="nr">5</div><h3>Tasakolás</h3><p>Függőleges töltő-csomagológép, adagonként lezárva, dátummal.</p></div>
+ </div>
+ <div class="uz">
+  <div class="facts"><div><b>80</b><span>méhcsalád a saját telephelyen</span></div><div><b>2 × 200 l</b><span>fűtött tároló tartály</span></div><div><b>20 g – 20 kg</b><span>kiszerelés egy üzemben</span></div><div><b>tételszám</b><span>minden üvegen, tasakon és vödrön</span></div></div>
+  <div><h3 style="color:#fff;font-size:26px;margin-bottom:10px">Nyomon követhető tételek</h3><p style="color:#b9b6a8;margin:0">Az élelmiszer-biztonsági előírások szerint dolgozunk. Minden tételt laborban vizsgáltatunk, a tételszámot és a minőségmegőrzési időt a tasakra is rányomtatjuk. Vendéglátóhelynek a tétel adatait a szállítólevéllel együtt adjuk.</p></div>
+ </div>
+</div></section>
+
+<section id="naptar"><div class="wrap">
+ <h2>Pergetési naptár</h2>
+ <p class="lead" style="margin-top:14px">Mikor melyik mézet pergetjük. A piros vonal a mai nap.</p>
+ ${naptar()}
+ <p style="margin:22px 0 0;color:var(--mut);font-size:15.5px">Csoportoknak és iskolai osztályoknak a pergetés előre egyeztetett időpontban megnézhető.</p>
+</div></section>
+
+<section id="kapcsolat"><div class="wrap kp">
+ <div><h2>Kapcsolat</h2>
+  <p class="lead" style="margin-top:14px">Rendelni a termékkóddal is lehet, például „2 db AK1000”. Vendéglátóhelyeknek és intézményeknek ajánlatot küldünk.</p>
+  <div class="who"><div><span>Kapcsolattartó</span>Mártonfi Ágota</div><div><span>Telefon</span><b>+36 30 555 0344</b></div><div><span>E-mail</span>rendeles@martonfimez.hu</div><div><span>Cím</span>7090 Tamási, Hársfa köz 9.</div></div>
+ </div>
+ <form class="form" data-form>
+  <label class="f2">Kinek lesz<div class="seg" data-seg><button type="button" class="on">Otthonra</button><button type="button">Vendéglátóhely</button><button type="button">Cukrászda</button><button type="button">Intézmény</button></div></label>
+  <label>Név<input required autocomplete="name"></label><label>Telefon<input type="tel" autocomplete="tel" placeholder="+36"></label>
+  <label class="f2">E-mail<input type="email" required autocomplete="email"></label>
+  <label class="f2">Üzenet<textarea placeholder="Például: 2 db AK1000 és 1 db KR500, utánvéttel."></textarea></label>
+  <div class="f2"><button class="btn" type="submit">Küldés</button></div>
+  <div class="ok">Köszönjük, megkaptuk az üzenetét. Hétköznap egy munkanapon belül válaszolunk.</div>
+ </form>
+</div></section>`;
+}
+
+/* ---------- vendéglátás ---------- */
+const TIP = {
+  kave: { n: 'Kávézó, büfé', s: 'tasak a kávé mellé', adag: 60, nap: 26, tasak: true, mit: 0 },
+  szalloda: { n: 'Szálloda, panzió', s: 'reggeliző asztal', adag: 40, nap: 30, tasak: true, mit: 0 },
+  etterem: { n: 'Étterem', s: 'konyha és desszert', adag: 3, nap: 26, tasak: false, mit: 3 },
+  cukraszda: { n: 'Cukrászda', s: 'sütés, töltelék', adag: 2, nap: 26, tasak: false, mit: 3 },
+  iskola: { n: 'Iskola, óvoda', s: 'reggeli, uzsonna', adag: 180, nap: 21, tasak: true, mit: 0 },
+  korhaz: { n: 'Kórház, idősotthon', s: 'reggeli adagonként', adag: 120, nap: 30, tasak: true, mit: 0 },
+};
+let V = { t: 'iskola', adag: 180, nap: 21 };
+function vcalc() {
+  const T = TIP[V.t];
+  if (T.tasak) {
+    const db = V.adag * V.nap, d100 = Math.ceil(db / 100);
+    return { big: sz(db) + ' tasak', sm: 'egy hónapra, ' + kg(db * 20) + ' méz',
+      li: [`<b>${d100} doboz</b> a 100 darabosból`, `vagy ${Math.ceil(db / 60)} doboz a 60 darabosból`, `Kéthetente szállítva: ${Math.ceil(d100 / 2)} doboz alkalmanként`],
+      n: d100, h: false, cap: `${d100} doboz × 100 tasak`, msg: `${sz(db)} db 20 g-os tasak havonta (${d100} × 100 db), ${T.n.toLowerCase()}` };
+  }
+  const k = V.adag * V.nap, v = Math.ceil(k / 5);
+  return { big: k.toLocaleString('hu-HU') + ' kg', sm: 'méz egy hónapra', li: [`<b>${v} vödör</b> az 5 kg-osból`, 'Akác, napraforgó vagy vegyes, akár vegyesen', `Kéthetente szállítva: ${Math.ceil(v / 2)} vödör alkalmanként`],
+    n: v, h: true, cap: `${v} vödör × 5 kg`, msg: `${k} kg méz havonta (${v} × 5 kg-os vödör), ${T.n.toLowerCase()}` };
+}
+function vend() {
+  return `
+<div class="sub-h"><div class="wrap"><div class="crumb"><a href="#/">Kezdőoldal</a> / Vendéglátásnak, intézményeknek</div>
+ <div class="row"><h1>Méz vendéglátóhelyeknek és intézményeknek</h1>
+ <p class="lead" style="margin:0">20 g-os tasakban a kávé mellé és a reggelihez, 5 kg-os vödörben a konyhára. Saját termelésű méz, a saját üzemünkben csomagolva, tételszámmal.</p></div></div></div>
+<div class="wrap"><div class="vg">
+ <div class="box"><h2>Havi mennyiség</h2><p class="lead" style="margin:6px 0 0">Válassza ki a hely típusát, és állítsa be a napi mennyiséget. Az eredmény átkerül az ajánlatkérésbe.</p>
+  <div class="types" id="v-types">${Object.entries(TIP).map(([k, t]) => `<button type="button" data-t="${k}" class="${k === V.t ? 'on' : ''}"><b>${t.n}</b>${t.s}</button>`).join('')}</div>
+  <div class="rng"><div class="top"><span id="r-adag-l"></span><output id="o-adag"></output></div><input type="range" id="r-adag" aria-label="Napi mennyiség"></div>
+  <div class="rng"><div class="top"><span>Nyitvatartási nap egy hónapban</span><output id="o-nap"></output></div><input type="range" id="r-nap" min="4" max="31" aria-label="Nyitvatartási nap"></div>
+  <div class="res"><div class="big" id="v-big"></div><ul id="v-li"></ul><div class="boxes" id="v-boxes"></div></div>
+ </div>
+ <form class="box" data-form id="v-form"><h2>Ajánlatkérés</h2><p class="lead" style="margin:6px 0 18px">Árral és szállítási időponttal válaszolunk.</p>
+  <div class="form" style="padding:0">
+   <label class="f2">Kiszerelés<div class="seg" data-seg id="v-mit"><button type="button">20 g tasak</button><button type="button">500 g flakon</button><button type="button">1 kg tégely</button><button type="button">5 kg vödör</button><button type="button">Más kiszerelés</button></div></label>
+   <label class="f2">Mennyiség<input id="v-menny"></label>
+   <label>Szállítás<select><option>Havonta</option><option>Kéthetente</option><option>Hetente</option><option>Egyszeri rendelés</option></select></label>
+   <label>Település<input required></label>
+   <label>Intézmény, cég<input required></label>
+   <label>Kapcsolattartó, telefon<input required></label>
+   <div class="f2"><button class="btn" type="submit">Ajánlatot kérek</button></div>
+   <div class="ok">Köszönjük, megkaptuk az ajánlatkérést. Egy munkanapon belül válaszolunk árral és szállítási időponttal.</div>
+  </div>
+ </form>
+</div></div>
+<section style="padding-top:0"><div class="wrap">
+ <h2>Kiszerelések a konyhára és a pultra</h2>
+ <div class="vk"><div><b>20 g tasak</b><span>30, 60 vagy 100 darabos dobozban</span></div><div><b>500 g cseppmentes flakon</b><span>Az asztalra, akác vagy krémméz</span></div><div><b>1 kg tégely</b><span>Akác, napraforgó krém, vegyes</span></div><div><b>5 kg vödör</b><span>20 kg-ig egyeztetéssel</span></div></div>
+ <div class="faq">
+  <div><h3>Eredet</h3><p>A saját méhészetünkből. Saját termelés, saját csomagolás, magyar méz.</p></div>
+  <div><h3>Ellenőrzéshez</h3><p>Minden tétel laborban vizsgált és tételszámmal követhető. Az adatokat a szállítólevéllel együtt adjuk.</p></div>
+  <div><h3>Tasak</h3><p>Egy adag, könnyen nyitható, nem csöpög. A tasakon rajta van a tételszám és a minőségmegőrzési idő.</p></div>
+ </div>
+</div></section>`;
+}
+function vinit() {
+  const T = TIP[V.t], r = $('#r-adag');
+  r.min = T.tasak ? 10 : 1; r.max = T.tasak ? 400 : 20; r.step = T.tasak ? 10 : 1; r.value = V.adag; $('#r-nap').value = V.nap;
+  $('#r-adag-l').textContent = T.tasak ? 'Adag (tasak) naponta' : 'Méz naponta';
+  document.querySelectorAll('#v-types button').forEach(b => b.classList.toggle('on', b.dataset.t === V.t));
+  document.querySelectorAll('#v-mit button').forEach((b, i) => b.classList.toggle('on', i === T.mit));
+  vupdate();
+}
+function vupdate() {
+  const T = TIP[V.t], R = vcalc();
+  $('#o-adag').textContent = V.adag + (T.tasak ? ' adag' : ' kg'); $('#o-nap').textContent = V.nap + ' nap';
+  $('#v-big').innerHTML = `${R.big}<small>${R.sm}</small>`;
+  $('#v-li').innerHTML = R.li.map(l => `<li>${l}</li>`).join('');
+  $('#v-boxes').innerHTML = Array.from({ length: Math.min(R.n, 80) }, () => `<i class="${R.h ? 'h' : ''}"></i>`).join('') + `<small>${R.cap}${R.n > 80 ? ' (az ábra 80-ig mutatja)' : ''}</small>`;
+  $('#v-menny').value = R.msg;
+}
+
+/* ---------- otthonra ---------- */
+let O = { f: 'mind', q: { AK1000: 2, KR500: 1 }, pay: 'utalas', nev: '', tel: '', cim: '', sent: false };
+const FILT = [['mind', 'Mind'], ['akac', 'Akác'], ['krem', 'Krémméz'], ['vegyes', 'Vegyes'], ['gyogy', 'Kakukkfüves'], ['tasak', 'Tasak']];
+function datumok() {
+  const d = new Date(MA); const ujra = () => { do d.setDate(d.getDate() + 1); while (d.getDay() === 0 || d.getDay() === 6); };
+  if (MA.getHours() >= 12 || MA.getDay() === 0 || MA.getDay() === 6) ujra(); const fut = new Date(d); ujra();
+  const f = x => `${HO[x.getMonth()]} ${x.getDate()}.`;
+  return { atad: f(fut), kezb: f(d), ervenyes: `${MA.getFullYear()}. ${HO[MA.getMonth()]} 1-jétől` };
+}
+function otthon() {
+  const items = P.filter(p => O.q[p.k]);
+  const sub = items.reduce((s, p) => s + p.p * O.q[p.k], 0), g = items.reduce((s, p) => s + p.g * O.q[p.k], 0);
+  const free = g > FREE, ship = items.length ? (free ? 0 : SHIP) : 0, cod = O.pay === 'utanvet' && items.length ? COD : 0;
+  const D = datumok();
+  return `
+<div class="sub-h"><div class="wrap"><div class="crumb"><a href="#/">Kezdőoldal</a> / Mézek és árak</div>
+ <div class="row"><h1>Mézek és árak</h1><p class="lead" style="margin:0">Tegye a rendelőlapra, amit kér, és küldje el. Telefonon is rendelhet a termékkóddal. Futárral küldjük, 5 kg felett ingyen. Az árak ${D.ervenyes} érvényesek.</p></div></div></div>
+<div class="wrap om">
+ <div><div class="filt seg">${FILT.map(([k, n]) => `<button type="button" data-f="${k}" class="${O.f === k ? 'on' : ''}">${n}</button>`).join('')}</div>
+  <div class="grid">${P.map(p => { const q = O.q[p.k] || 0, on = O.f === 'mind' || p.t === O.f;
+    return `<div class="pr${on ? '' : ' dim'}${q ? ' in' : ''}"><div class="im"><img src="${IMG}${p.f}.webp" alt="${p.n}, ${p.s}" loading="lazy"></div><div class="c"><div class="kd">${p.k}</div><h3>${p.n}</h3><div class="sz">${p.s}${p.sub ? ' · ' + p.sub : ''}</div>
+     <div class="bt"><span class="ar">${ft(p.p)}</span>${q ? `<div class="qty"><button type="button" data-m="${p.k}" aria-label="Kevesebb">−</button><span>${q}</span><button type="button" data-p="${p.k}" aria-label="Több">+</button></div>` : `<button type="button" class="add" data-p="${p.k}">Rendelőlapra</button>`}</div></div></div>`; }).join('')}</div>
+ </div>
+ <aside class="lap" id="lap"><h2>Rendelőlap</h2><div class="hint">Az árak bruttó árak.</div>
+  ${items.length ? items.map(p => `<div class="li"><span class="kc">${p.k}</span><span>${O.q[p.k]} × ${p.n}, ${p.s}</span><span class="s">${ft(p.p * O.q[p.k])}</span></div>`).join('') : '<div class="empty">A rendelőlap üres. Adjon hozzá terméket a bal oldali listából.</div>'}
+  <div class="ship">${!items.length ? '' : free ? '<b>Ingyenes szállítás</b>: a csomag 5 kg fölött van.' : `Csomag: <b>${kg(g)}</b>. Még <b>${kg(FREE + 1 - g)}</b>, és ingyen szállítjuk.`}<div class="tr"><i style="width:${Math.min(100, g / 50)}%"></i></div><span style="color:var(--mut)">Futár: 5 kg-ig ${ft(SHIP)}, felette ingyenes. A most leadott rendelést ${D.atad} adjuk át a futárnak.</span></div>
+  <div class="pay"><button type="button" data-pay="utalas" class="${O.pay === 'utalas' ? 'on' : ''}"><b>Előre utalás</b><small>díj nélkül</small></button><button type="button" data-pay="utanvet" class="${O.pay === 'utanvet' ? 'on' : ''}"><b>Utánvét</b><small>+${ft(COD)}</small></button></div>
+  <div class="sum"><div><span>Termékek</span><span>${ft(sub)}</span></div><div><span>Szállítás</span><span>${!items.length ? '–' : ship ? ft(ship) : 'ingyenes'}</span></div>${cod ? `<div><span>Utánvét</span><span>${ft(cod)}</span></div>` : ''}<div class="tot"><span>Összesen</span><span>${ft(sub + ship + cod)}</span></div></div>
+  ${O.sent ? `<div class="ok on" style="margin-top:16px">Köszönjük, a rendelést megkaptuk (${items.length} tétel, ${ft(sub + ship + cod)}). Egy munkanapon belül e-mailben visszaigazoljuk.</div>` : `
+  <form class="lapf" id="lapf"><input data-o="nev" placeholder="Név" required value="${O.nev}" autocomplete="name"><input data-o="tel" type="tel" placeholder="Telefon" required value="${O.tel}" autocomplete="tel"><input data-o="cim" placeholder="Szállítási cím" required value="${O.cim}" autocomplete="street-address">
+  <button class="btn" type="submit" style="width:100%;justify-content:center;margin-top:4px${items.length ? '' : ';opacity:.5;cursor:not-allowed'}"${items.length ? '' : ' disabled'}>Rendelés elküldése</button></form>`}
+  <div class="alt">Telefonon: <b>+36 30 555 0344</b></div>
+ </aside>
+</div>
+<div class="wrap tud">
+ <div class="card"><div class="im"><img src="${IMG}flakon-krem.webp" alt=""></div><div class="c"><h3>Cseppmentes flakon</h3><p style="margin:0;color:var(--mut)">A flakon szelepes kupakja nyomásra adagol, elengedve magától zár, így a méz nem folyik le az oldalán. Akác- és krémmézzel, 500 g.</p></div></div>
+ <div class="card"><div class="im"><img src="${IMG}krem500.webp" alt=""></div><div class="c"><h3>Krémméz</h3><p style="margin:0;color:var(--mut)">A kristályosodásra hajlamos napraforgómézet melegítés nélkül, folyamatos keveréssel krémesítjük. Apró kristályok maradnak benne, ezért kenhető marad, és nem kristályosodik vissza.</p></div></div>
+</div>`;
+}
+
+const routes = { '': home, vendeglatas: vend, otthonra: otthon };
+function render() {
+  const h = location.hash.replace(/^#\/?/, ''), [path, anchor] = h.split('#'), r = path.split('?')[0];
+  $('#app').innerHTML = (routes[r] || home)();
+  document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('on', a.dataset.r === r || (!!anchor && a.dataset.r === anchor)));
+  $('#hdr').classList.remove('open'); $('#burger').setAttribute('aria-expanded', 'false');
+  if (r === 'vendeglatas') vinit();
+  if (!r) requestAnimationFrame(todayLine);
+  if (anchor) { const el = document.getElementById(anchor); if (el) requestAnimationFrame(() => el.scrollIntoView({ behavior: 'instant' })); }
+  else if (!render.keep) scrollTo(0, 0);
+  render.keep = false;
+}
+function rerender() { const y = scrollY; render.keep = true; render(); scrollTo(0, y); }
+document.addEventListener('click', e => {
+  if (e.target.closest('#burger')) { const o = $('#hdr').classList.toggle('open'); $('#burger').setAttribute('aria-expanded', o); return; }
+  const a = e.target.closest('a[href^="#/#"]'); if (a && a.getAttribute('href') === location.hash) { e.preventDefault(); render(); return; }
+  const b = e.target.closest('button'); if (!b || b.disabled) return;
+  if (b.dataset.t) { const T = TIP[b.dataset.t]; V = { t: b.dataset.t, adag: T.adag, nap: T.nap }; vinit(); }
+  else if (b.dataset.f) { O.f = b.dataset.f; rerender(); }
+  else if (b.dataset.p) { O.q[b.dataset.p] = (O.q[b.dataset.p] || 0) + (b.dataset.p === 'TA20' && !O.q.TA20 ? 30 : b.dataset.p === 'TA20' ? 10 : 1); O.sent = false; rerender(); }
+  else if (b.dataset.m) { O.q[b.dataset.m] -= b.dataset.m === 'TA20' ? 10 : 1; if (O.q[b.dataset.m] <= 0 || (b.dataset.m === 'TA20' && O.q.TA20 < 30)) delete O.q[b.dataset.m]; O.sent = false; rerender(); }
+  else if (b.dataset.pay) { O.pay = b.dataset.pay; rerender(); }
+  else if (b.closest('[data-seg]')) { b.parentNode.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); }
+});
+document.addEventListener('input', e => {
+  if (e.target.id === 'r-adag') { V.adag = +e.target.value; vupdate(); }
+  if (e.target.id === 'r-nap') { V.nap = +e.target.value; vupdate(); }
+  if (e.target.dataset.o) O[e.target.dataset.o] = e.target.value;
+});
+document.addEventListener('submit', e => {
+  e.preventDefault();
+  if (e.target.id === 'lapf') { O.sent = true; rerender(); return; }
+  const ok = e.target.querySelector('.ok'); if (ok) { ok.classList.add('on'); e.target.querySelector('[type=submit]').disabled = true; }
+});
+addEventListener('hashchange', render); render();
+</script>
+</body>
+</html>

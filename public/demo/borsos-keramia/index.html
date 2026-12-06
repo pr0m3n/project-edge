@@ -1,0 +1,921 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Borsos Műszaki Kerámia Kft. – műszaki kerámiák gyártása | ProjectEdge demó</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Kitalált műszaki kerámia gyártó bemutató oldala a ProjectEdge-től: kereshető katalógus, tégelykereső géptípus szerint, fűtőpatron-méretválasztó árakkal.">
+<link rel="icon" href="/demo/borsos-keramia/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/demo/borsos-keramia/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/demo/borsos-keramia/assets/demo-bar.css">
+<style>
+:root{--ink:#1f2326;--ink2:#3c4247;--mut:#646b71;--line:#e1e3e4;--soft:#f4f4f2;--dark:#22282e;--acc:#2c4f8c;--acc2:#24427a;--accs:#e7edf7;--ok:#2f5a49;--hd:72px}
+*{box-sizing:border-box}
+html,body{margin:0}
+html{overflow-x:hidden}
+body{overflow-x:clip}
+body{font-family:"Archivo",system-ui,sans-serif;color:var(--ink);background:#fff;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block;max-width:100%}
+[hidden]{display:none!important}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.wrap{max-width:1280px;margin:0 auto;padding:0 40px}
+h1,h2,h3{font-stretch:88%;letter-spacing:-.01em;line-height:1.08;margin:0}
+h2{font-size:42px;font-weight:600}
+h3{font-size:21px;font-weight:600}
+.lead{font-size:19px;color:var(--ink2);max-width:640px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 22px;border-radius:6px;font-weight:600;font-size:16px;text-decoration:none;border:1.5px solid var(--ink);cursor:pointer;background:#fff;font-family:inherit;color:var(--ink);white-space:nowrap}
+.btn.p{background:var(--ink);color:#fff}
+.btn.a{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.sm{padding:8px 13px;font-size:14.5px}
+.btn svg{width:17px;height:17px}
+.btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+section{padding:96px 0;scroll-margin-top:calc(var(--demo-bar-h,0px) + var(--hd))}
+.sec-h{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:36px}
+.sec-h p{margin:12px 0 0;color:var(--mut);max-width:640px}
+
+/* fejléc */
+header.top{position:sticky;top:var(--demo-bar-h,0px);z-index:40;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+.hd{display:flex;align-items:center;height:var(--hd);gap:40px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand svg{width:38px;height:38px;flex:none}
+.brand b{display:block;font-size:20px;font-stretch:85%;line-height:1.05}
+.brand span{display:block;font-size:13.5px;color:var(--mut);line-height:1.2}
+nav.m{display:flex;gap:28px;font-size:15.5px;font-weight:500}
+nav.m a{text-decoration:none;color:var(--ink2);padding:4px 0}
+nav.m a.on{color:var(--ink);box-shadow:inset 0 -2px 0 var(--acc)}
+.hd-r{margin-left:auto;display:flex;align-items:center;gap:20px;font-size:15px}
+.hd-r .tel{color:var(--ink2);text-decoration:none}
+.hd-r .btn{padding:10px 16px;font-size:15px}
+.cnt{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:#fff;color:var(--acc);font-size:12.5px;font-weight:700}
+.burger{display:none;margin-left:auto;align-items:center;gap:8px;font:600 14.5px "Archivo";border:1px solid #cfd2d3;border-radius:6px;padding:7px 11px;background:#fff;color:var(--ink);cursor:pointer}
+.mnav{display:none}
+
+/* nyitókép */
+.hero{background:var(--soft);padding:0;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:470px 1fr;min-height:620px;align-items:center;gap:20px}
+.hero h1{font-size:58px;font-weight:650;font-stretch:84%;line-height:1.02}
+.hero .lead{margin:22px 0 30px;font-size:19px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero .kont{margin-top:30px;font-size:15px;color:var(--mut);display:flex;gap:18px;flex-wrap:wrap}
+.stage{position:relative;margin-right:-160px;margin-left:-30px}
+.stage img{width:100%;height:auto;-webkit-mask-image:linear-gradient(to bottom,#000 78%,transparent 99%);mask-image:linear-gradient(to bottom,#000 78%,transparent 99%)}
+.lbl{position:absolute;font-size:13px;line-height:1.3;white-space:nowrap;transform:translateX(-50%);text-decoration:none;color:var(--ink)}
+.lbl .t{display:block;background:#fff;border:1px solid #d6d8d8;border-radius:5px;padding:6px 10px;box-shadow:0 2px 6px rgba(0,0,0,.05);transition:border-color .15s}
+.lbl:hover .t{border-color:var(--acc)}
+.lbl b{display:block;font-weight:600;font-size:13.5px}
+.lbl .mono{font-size:12.5px;color:var(--ink2)}
+.lbl .ar{color:var(--acc2);font-weight:600}
+.lbl i{position:absolute;left:50%;width:1px;background:#8a9094}
+.lbl.up{transform:translate(-50%,-100%)}
+.lbl.up i{bottom:-1px;transform:translateY(100%)}
+.lbl.dn i{top:-1px;transform:translateY(-100%)}
+.lbl i::after{content:"";position:absolute;left:-3px;width:7px;height:7px;border-radius:50%;background:var(--ink)}
+.lbl.up i::after{bottom:-3px}.lbl.dn i::after{top:-3px}
+.stage .cap{position:absolute;right:190px;bottom:22px;font-size:13px;color:var(--mut)}
+.hero .wrap.dj,.hero .wrap.mcta{display:none}
+.demo-bar a{text-decoration:none}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);background:#fff}
+.facts div{padding:22px 40px 24px;border-right:1px solid var(--line)}
+.facts div:last-child{border-right:0}
+.facts b{display:block;font-size:24px;font-stretch:85%;font-weight:650}
+.facts span{font-size:14.5px;color:var(--mut)}
+
+/* katalógus */
+.srch{display:flex;gap:12px;align-items:center;margin-bottom:22px}
+.srch label{position:relative;flex:1;max-width:560px}
+.srch input{width:100%;font:inherit;font-size:16px;padding:13px 14px 13px 42px;border:1px solid #cdd0d2;border-radius:8px;background:#fff;color:var(--ink)}
+.srch svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:18px;height:18px}
+.srch small{color:var(--mut);font-size:14px}
+.axes{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-bottom:18px}
+.axes button{font:inherit;font-size:16px;font-weight:600;padding:12px 18px;border:0;background:none;color:var(--mut);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.axes button.on{color:var(--ink);border-color:var(--acc)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:30px}
+.chip{font:inherit;font-size:14.5px;padding:7px 14px;border:1px solid #cfd2d3;border-radius:40px;background:#fff;cursor:pointer;color:var(--ink2)}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.chip small{opacity:.6;margin-left:4px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{border:1px solid var(--line);border-radius:8px;overflow:hidden;display:flex;flex-direction:column;background:#fff;text-decoration:none;transition:border-color .2s,box-shadow .2s}
+.card:hover{border-color:#b9bec2;box-shadow:0 6px 18px rgba(20,30,40,.06)}
+.ph{aspect-ratio:4/3;overflow:hidden;background:linear-gradient(#f6f6f4,#ecedeb)}
+.ph img{width:100%;height:100%;object-fit:cover}
+.card .bd{padding:14px 16px 16px;display:flex;flex-direction:column;flex:1}
+.card h3{font-size:18px;line-height:1.2}
+.card p{font-size:14px;color:var(--mut);margin:6px 0 14px;line-height:1.45}
+.card .meta{margin-top:auto;display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13.5px;border-top:1px solid var(--line);padding-top:10px}
+.card .meta .mono{font-size:12.5px;color:var(--ink2);white-space:nowrap}
+.empty{padding:28px;border:1px dashed #cdd0d2;border-radius:8px;color:var(--mut);text-align:center}
+.hits{margin-top:30px}
+.hits h3{font-size:16px;color:var(--mut);font-weight:600;margin-bottom:10px}
+.hit{display:grid;grid-template-columns:150px 1fr auto auto;gap:18px;align-items:center;padding:11px 0;border-top:1px solid var(--line);font-size:15px}
+.hit .mono{font-size:13.5px}
+.hit span{color:var(--mut)}
+.hit b{white-space:nowrap}
+.hit a{font-size:14px;color:var(--acc2);text-decoration:none;font-weight:600;white-space:nowrap}
+
+/* árjegyzékek */
+.dark{background:var(--dark);color:#e8eaeb}
+.dark .sec-h p{color:#a9b0b5}
+.pl{display:grid;grid-template-columns:1fr 1fr;gap:0 48px}
+.pl a{display:grid;grid-template-columns:44px 1fr auto auto;align-items:center;gap:16px;padding:16px 0;border-bottom:1px solid #3a4146;text-decoration:none}
+.pl .ic{width:34px;height:42px;border:1.5px solid #8c959b;border-radius:3px;position:relative;font-size:9px;display:flex;align-items:end;justify-content:center;padding-bottom:4px;color:#c9cfd3;font-family:"JetBrains Mono",monospace}
+.pl .ic::before{content:"";position:absolute;right:-1.5px;top:-1.5px;width:10px;height:10px;background:var(--dark);border-left:1.5px solid #8c959b;border-bottom:1.5px solid #8c959b}
+.pl b{font-weight:600;font-size:16.5px;color:#fff}
+.pl small{display:block;color:#9aa3a9;font-size:13.5px}
+.pl .n{font-size:13px;color:#9aa3a9;white-space:nowrap}
+.pl .dl{font-size:14px;color:#fff;border:1px solid #59626a;border-radius:4px;padding:5px 10px;white-space:nowrap}
+.pl a:hover .dl{background:#2f363c}
+.stamp{display:inline-flex;gap:14px;align-items:center;border:1px solid #59626a;border-radius:6px;padding:12px 18px;font-size:15px;flex:none}
+.stamp b{color:#fff}
+
+/* egyedi gyártás */
+.eg{display:grid;grid-template-columns:420px 1fr;gap:64px}
+.eg .lst{margin:28px 0 0;padding:0;list-style:none}
+.eg .lst li{padding:12px 0;border-top:1px solid var(--line);font-size:16px}
+.eg .lst li b{display:block}
+.eg .lst li span{color:var(--mut);font-size:14.5px}
+.tech{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.tech div{padding:18px 16px 20px;border-right:1px solid var(--line)}
+.tech div:last-child{border:0}
+.tech i{display:block;font-style:normal;font-size:13px;color:var(--acc2);margin-bottom:26px}
+.tech b{display:block;font-size:16px}
+.tech span{font-size:13.5px;color:var(--mut);line-height:1.4;display:block;margin-top:4px}
+.mat{margin-top:28px;width:100%;border-collapse:collapse;font-size:15px}
+.mat th{text-align:left;font-weight:600;font-size:13px;color:var(--mut);padding:0 12px 10px 0;border-bottom:1px solid var(--ink)}
+.mat td{padding:12px 12px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.mat td:first-child{font-weight:600;width:250px}
+
+/* kapcsolat + ajánlatkérés */
+.rk{display:grid;grid-template-columns:1fr 1fr;gap:72px}
+.rk p{color:var(--ink2)}
+.addr{margin-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:20px;font-size:15.5px}
+.addr div{border-top:1px solid var(--ink);padding-top:12px}
+.addr small{display:block;color:var(--mut);font-size:13px}
+.frm{background:var(--soft);border-radius:10px;padding:34px}
+.frm h3{font-size:26px;margin-bottom:6px}
+.frm>p{margin:0 0 22px;color:var(--mut);font-size:15px}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fl{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500}
+.fl.w{grid-column:1/-1}
+.fl input,.fl textarea{font:inherit;font-size:15.5px;font-weight:400;padding:11px 12px;border:1px solid #cdd0d2;border-radius:6px;background:#fff;color:var(--ink);width:100%}
+.fl textarea{min-height:84px;resize:vertical}
+.fl input:invalid:not(:placeholder-shown){border-color:#b3412a}
+.drop{border:1.5px dashed #b9bdc0;border-radius:6px;padding:16px;text-align:center;font-size:14.5px;color:var(--mut);background:#fff;cursor:pointer;display:block}
+.drop b{color:var(--ink)}
+.drop input{position:absolute;width:1px;height:1px;opacity:0}
+.frm .btn{margin-top:18px}
+.lista{background:#fff;border:1px solid var(--line);border-radius:6px;padding:4px 14px;font-size:14.5px}
+.lista .r{display:grid;grid-template-columns:1fr 92px 28px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line)}
+.lista .r:last-child{border:0}
+.lista .r input{font:inherit;font-size:14px;padding:5px 8px;border:1px solid #cdd0d2;border-radius:5px;width:100%;text-align:right}
+.lista .x{border:0;background:none;cursor:pointer;color:var(--mut);font-size:20px;line-height:1;padding:0}
+.lista .e{padding:10px 0;color:var(--mut)}
+.thanks{background:#fff;border:1px solid var(--line);border-left:4px solid var(--ok);border-radius:8px;padding:22px 24px}
+.thanks h3{font-size:22px;margin-bottom:6px}
+.thanks p{margin:0;color:var(--ink2)}
+
+footer{background:var(--dark);color:#a9b0b5;font-size:14.5px;padding:44px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap}
+footer b{color:#fff}
+footer a{text-decoration:none}
+
+/* aloldalak */
+.crumb{font-size:14px;color:var(--mut);padding:26px 0 0}
+.crumb a{text-decoration:none}
+.ph-h{padding:18px 0 36px;border-bottom:1px solid var(--line)}
+.ph-h h1{font-size:52px;font-weight:650;font-stretch:84%}
+.ph-h .lead{margin:14px 0 0}
+.ph-h .row{display:flex;justify-content:space-between;align-items:end;gap:40px}
+.dlb{display:flex;align-items:center;gap:12px;font-size:14.5px;border:1px solid var(--line);border-radius:8px;padding:12px 16px;text-decoration:none;background:#fff;cursor:pointer;font-family:inherit;color:var(--ink);text-align:left}
+.dlb small{display:block;color:var(--mut);font-size:13px}
+
+/* tégelykereső */
+.fnd{display:grid;grid-template-columns:270px 1fr;gap:40px;padding:44px 0 80px}
+.brands{border-right:1px solid var(--line);padding-right:22px}
+.brands h3{font-size:14px;color:var(--mut);font-weight:600;margin-bottom:10px}
+.brands button{display:flex;justify-content:space-between;gap:10px;width:100%;font:inherit;font-size:15.5px;text-align:left;padding:8px 12px;border:0;background:none;border-radius:6px;cursor:pointer;color:var(--ink2);line-height:1.3}
+.brands button small{color:var(--mut);font-size:13px}
+.brands button.on{background:var(--ink);color:#fff}
+.brands button.on small{color:#c5cacd}
+.q{font-size:28px;font-weight:600;font-stretch:88%;margin-bottom:6px}
+.qs{color:var(--mut);margin:0 0 16px;font-size:15.5px}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:26px}
+.rc{border:1px solid var(--line);border-radius:10px;overflow:hidden;display:grid;grid-template-columns:44% 1fr}
+.rc .dr{background:#fbfbfa;border-right:1px solid var(--line);display:flex;align-items:center;justify-content:center;padding:10px}
+.rc .dr svg{width:100%;height:auto;max-height:230px}
+.rc .bd{padding:16px 18px 18px;display:flex;flex-direction:column}
+.rc .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.rc h3{font-size:22px;white-space:nowrap}
+.rc .pr{font-size:20px;font-weight:650;font-stretch:88%;white-space:nowrap;text-align:right}
+.rc .pr small{display:block;font-size:12.5px;font-weight:400;color:var(--mut)}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.tag{font-size:12.5px;padding:3px 9px;border-radius:30px;background:#eef0f0;color:var(--ink2)}
+.tag.i{background:var(--accs);color:var(--acc2)}
+.tag.f{background:#f6eadf;color:#8a4a17}
+.rc dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:0 0 14px;font-size:14px}
+.rc dt{color:var(--mut)}
+.rc dd{margin:0;font-family:"JetBrains Mono",monospace;font-size:13px;text-align:right}
+.rc .act{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap}
+.added{background:var(--ok)!important;border-color:var(--ok)!important;color:#fff!important}
+.all{padding:72px 0 96px;background:var(--soft);border-top:1px solid var(--line)}
+.grid8{display:grid;grid-template-columns:repeat(8,1fr);gap:12px}
+.mini{background:#fff;border:1px solid var(--line);border-radius:7px;overflow:hidden;font-size:13px;cursor:pointer;text-align:left;font-family:inherit;padding:0;color:var(--ink)}
+.mini:hover{border-color:#b9bec2}
+.mini .sv{aspect-ratio:1;display:flex;align-items:center;justify-content:center;background:#fbfbfa;border-bottom:1px solid var(--line);padding:6px}
+.mini .sv svg{width:100%;height:100%}
+.mini div.t{padding:8px 10px 10px}
+.mini b{display:block;font-size:14.5px}
+.mini span{color:var(--mut);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini .p{color:var(--ink);font-weight:600;margin-top:2px}
+.mini .h{float:right;font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--mut)}
+.mini.hl{outline:2px solid var(--acc);outline-offset:-2px}
+
+/* fűtőpatron */
+.pt{display:grid;grid-template-columns:1fr 1fr;gap:56px;padding:44px 0 72px}
+.pimg{background:var(--soft);border-radius:10px;position:relative;overflow:hidden}
+.pimg img{width:100%;height:auto}
+.pimg .cap{position:absolute;left:20px;bottom:16px;font-size:13px;color:var(--mut)}
+.code{font-family:"JetBrains Mono",monospace;font-size:42px;font-weight:500;letter-spacing:-.02em;display:flex;flex-wrap:wrap;gap:2px;margin:0 0 6px}
+.code span{position:relative;padding-bottom:30px}
+.code span em{position:absolute;left:0;right:0;bottom:0;font-style:normal;font-family:"Archivo";font-size:12.5px;letter-spacing:0;color:var(--mut);text-align:center;border-top:2px solid var(--acc);padding-top:5px;line-height:1.2;white-space:nowrap}
+.code span.sep{color:#b3b8bb}
+.code span.sep em{display:none}
+.sel h3{font-size:14px;color:var(--mut);font-weight:600;margin:24px 0 8px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{font-family:"JetBrains Mono",monospace;font-size:14.5px;padding:8px 11px;border:1px solid #cfd2d3;border-radius:6px;background:#fff;cursor:pointer;color:var(--ink)}
+.seg button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.seg button:disabled{opacity:.3;cursor:default}
+.buy{margin-top:28px;display:grid;grid-template-columns:1fr auto;gap:16px 22px;align-items:center;padding:20px 22px;border:1px solid var(--line);border-radius:10px}
+.buy .pr{font-size:34px;font-weight:650;font-stretch:85%;line-height:1.1}
+.buy .pr small{display:block;font-size:13px;font-weight:400;color:var(--mut);margin-top:4px}
+.qty{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mut)}
+.qty input{font:500 16px "JetBrains Mono",monospace;width:110px;padding:9px 10px;border:1px solid #cdd0d2;border-radius:6px;text-align:right}
+.tot{grid-column:1/-1;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:14px;font-size:15px}
+.tot b{font-weight:650}
+.tot .acts{display:flex;gap:8px;flex-wrap:wrap}
+.drw{margin-top:22px;border:1px solid var(--line);border-radius:10px;padding:18px;background:#fff}
+.drw svg{width:100%;height:auto}
+.drw .h{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-bottom:6px}
+.szer{margin-top:16px;font-size:15px;color:var(--ink2);padding-left:14px;border-left:3px solid var(--acc)}
+.tblw{overflow-x:auto}
+.mx{width:100%;border-collapse:collapse;font-size:15px}
+.mx th{font-weight:600;font-size:13.5px;color:var(--mut);text-align:right;padding:10px 14px;border-bottom:1px solid var(--ink);white-space:nowrap}
+.mx th:first-child,.mx td:first-child{text-align:left}
+.mx td{padding:11px 14px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.mx td:first-child{font-family:"JetBrains Mono",monospace;font-size:14.5px}
+.mx td.e{color:#c3c7c9}
+.mx td button{font:inherit;border:0;background:none;cursor:pointer;color:inherit;padding:2px 6px;border-radius:4px}
+.mx td button:hover{background:var(--accs)}
+.mx td.on button{background:var(--ink);color:#fff;font-weight:600}
+.mx .hz{color:var(--mut);font-size:13px;font-family:"Archivo"}
+
+/* általános termékoldal */
+.pp{display:grid;grid-template-columns:420px 1fr;gap:48px;padding:40px 0 90px;align-items:start}
+.pp .ph{border-radius:10px;border:1px solid var(--line)}
+.pp .note{font-size:14.5px;color:var(--mut);margin:16px 0 0}
+.tf{display:flex;gap:12px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
+.tf input{font:inherit;font-size:15px;padding:9px 12px;border:1px solid #cdd0d2;border-radius:6px;min-width:240px}
+.st td,.st th{text-align:left}
+.st td.n,.st th.n{text-align:right}
+.st tr.hl td{background:var(--accs)}
+.st td:last-child{text-align:right}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:8px;font-size:15px;opacity:0;pointer-events:none;transition:.25s;z-index:100;max-width:calc(100% - 32px)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* telefon */
+@media (max-width:1100px){
+  .cards{grid-template-columns:repeat(3,1fr)}
+  .grid8{grid-template-columns:repeat(6,1fr)}
+  nav.m{gap:18px}
+  .hd-r .tel{display:none}
+}
+@media (max-width:760px){
+  :root{--hd:62px}
+  body{font-size:16px}
+  .wrap{padding:0 16px}
+  nav.m,.hd-r{display:none}
+  .brand svg{width:32px;height:32px}.brand b{font-size:17px}.brand span{font-size:12.5px}
+  .burger{display:flex}
+  .mnav{display:block;position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 10px 24px rgba(0,0,0,.08);padding:8px 16px 16px}
+  .mnav[hidden]{display:none}
+  .mnav a{display:block;padding:12px 0;border-bottom:1px solid var(--line);text-decoration:none;font-weight:500}
+  .mnav .btn{margin-top:14px;width:100%}
+  .hero .wrap{grid-template-columns:1fr;min-height:0;padding-top:28px;gap:0}
+  .hero h1{font-size:36px}
+  .hero .lead{font-size:16.5px;margin:14px 0 0}
+  .hero .cta,.hero .kont{display:none}
+  .stage{margin:-24px -70px 0 -50px}
+  .lbl{transform:translate(-50%,-50%)!important}
+  .lbl .t,.lbl i{display:none}
+  .lbl::before{content:attr(data-n);display:flex;align-items:center;justify-content:center;width:21px;height:21px;border-radius:50%;background:var(--ink);color:#fff;font:600 12px "Archivo";box-shadow:0 0 0 2px #fff}
+  .stage .cap{display:none}
+  .hero .wrap.dj{display:block;list-style:none;margin:-6px auto 18px;padding:0 16px;font-size:14px}
+  .dj li{display:grid;grid-template-columns:24px 1fr auto;column-gap:8px;padding:7px 0;border-top:1px solid #dcdedd;align-items:baseline}
+  .dj li i{font-style:normal;font-weight:600;font-size:12.5px;color:var(--mut)}
+  .dj li span{grid-column:2;font-size:12.5px;color:var(--ink2)}
+  .dj li b{grid-column:3;grid-row:1/3;align-self:center;font-weight:600;color:var(--acc2);font-size:14px}
+  .hero .wrap.mcta{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 16px 24px}
+  .mcta a{padding:12px 10px;font-size:15px}
+  .facts{grid-template-columns:1fr 1fr}
+  .facts div{padding:14px 16px;border-bottom:1px solid var(--line)}
+  .facts div:nth-child(2n){border-right:0}
+  .facts b{font-size:19px}.facts span{font-size:13px}
+  section{padding:56px 0}
+  h2{font-size:30px}
+  .sec-h{display:block}
+  .sec-h .stamp{margin-top:18px}
+  .srch{flex-direction:column;align-items:stretch}
+  .srch label{max-width:none}
+  .cards{grid-template-columns:1fr 1fr;gap:12px}
+  .card p{display:none}
+  .card h3{font-size:15.5px}
+  .card .meta{flex-direction:column;gap:2px}
+  .axes{overflow-x:auto}.axes button{font-size:14.5px;padding:10px 12px}
+  .hit{grid-template-columns:1fr auto;gap:4px 12px}
+  .hit span{grid-column:1}
+  .hit a{grid-column:2;grid-row:1/3}
+  .pl{grid-template-columns:1fr}
+  .pl a{grid-template-columns:36px 1fr auto;gap:12px}
+  .pl .n{display:none}
+  .eg,.rk{grid-template-columns:1fr;gap:36px}
+  .tech{grid-template-columns:1fr 1fr}
+  .tech div{border-bottom:1px solid var(--line)}
+  .tech i{margin-bottom:8px}
+  .mat td:first-child{width:auto}
+  .addr{grid-template-columns:1fr}
+  .frm{padding:22px 16px}
+  .fg{grid-template-columns:1fr}
+  .fnd{grid-template-columns:1fr;padding-top:24px;gap:18px}
+  .brands{border:0;padding:0;display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+  .brands h3{display:none}
+  .brands button{white-space:nowrap;width:auto;border:1px solid #cfd2d3;padding:7px 12px;font-size:14.5px}
+  .brands button small{display:none}
+  .q{font-size:22px}
+  .res{grid-template-columns:1fr}
+  .rc{grid-template-columns:38% 1fr}
+  .rc h3{font-size:19px}
+  .rc .pr{font-size:17px}
+  .grid8{grid-template-columns:repeat(3,1fr);gap:8px}
+  .ph-h h1{font-size:34px}.ph-h .row{display:block}.ph-h .dlb{margin-top:16px}
+  .ph-h{padding-bottom:22px}
+  .pt{grid-template-columns:1fr;gap:20px;padding-top:20px}
+  .pt>div:first-child{order:2}
+  .code{font-size:26px}
+  .code span{padding-bottom:26px}
+  .code span em{font-size:10px}
+  .buy{grid-template-columns:1fr;padding:14px 16px}.buy .pr{font-size:27px}
+  .pp{grid-template-columns:1fr;gap:20px;padding-top:20px}
+  .tf input{min-width:0;width:100%}
+  footer .wrap{flex-direction:column;gap:18px}
+}
+</style>
+</head>
+<body>
+
+<div class="demo-bar" role="note"><div class="demo-bar-inner"><span class="demo-bar-tag">Iparági demó</span><p class="demo-bar-text"><strong>ProjectEdge demó</strong> — a Borsos Műszaki Kerámia Kft. kitalált cég, nem valós ügyfél. Műszaki kerámia katalógus kereséssel, tégelykeresővel és méretválasztóval.</p><p class="demo-bar-text short"><strong>ProjectEdge demó</strong> — kitalált cég</p><a class="demo-bar-link" href="/munkak?munka=borsos-keramia#munka-valaszto"><span class="demo-bar-arrow" aria-hidden="true"></span><span class="demo-bar-link-long">Vissza a munkákhoz</span><span class="demo-bar-link-short">Munkák</span></a></div></div>
+
+<header class="top"><div class="wrap hd">
+  <a class="brand" href="#/">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="7" fill="#1f2326"/><text x="20" y="28.5" text-anchor="middle" font-family="Archivo,Arial,sans-serif" font-weight="700" font-size="24" fill="#fff">B</text><rect x="9" y="31.5" width="22" height="2.4" fill="#7fa3dc"/></svg>
+    <div><b>Borsos Kerámia</b><span>Műszaki kerámia Kft.</span></div>
+  </a>
+  <nav class="m">
+    <a href="#/?s=termekek" data-n="termekek">Termékek</a>
+    <a href="#/?s=arjegyzek" data-n="arjegyzek">Árjegyzékek</a>
+    <a href="#/?s=egyedi" data-n="egyedi">Egyedi gyártás</a>
+    <a href="#/?s=kapcsolat" data-n="kapcsolat">Kapcsolat</a>
+  </nav>
+  <div class="hd-r">
+    <a class="tel mono" href="tel:+36285550142">+36 28 555 0142</a>
+    <a class="btn a" href="#/?s=kapcsolat">Ajánlatkérő lista <span class="cnt" data-cnt>0</span></a>
+  </div>
+  <button class="burger" type="button" aria-expanded="false" aria-controls="mnav">Menü <span class="cnt" data-cnt style="background:var(--acc);color:#fff">0</span></button>
+  <div class="mnav" id="mnav" hidden>
+    <a href="#/?s=termekek">Termékek</a>
+    <a href="#/tegelyek">Tégelykereső öntőgép szerint</a>
+    <a href="#/futopatron">Fűtőpatron méretválasztó</a>
+    <a href="#/?s=arjegyzek">Árjegyzékek</a>
+    <a href="#/?s=egyedi">Egyedi gyártás</a>
+    <a href="#/?s=kapcsolat">Kapcsolat</a>
+    <a class="btn a" href="#/?s=kapcsolat">Ajánlatkérő lista <span class="cnt" data-cnt>0</span></a>
+  </div>
+</div></header>
+
+<!-- ============ KEZDŐOLDAL ============ -->
+<main id="v-home" data-view="home">
+
+<section class="hero" id="h-hero"><div class="wrap">
+  <div>
+    <h1>Műszaki kerámiák raktári méretben és rajz szerint</h1>
+    <p class="lead">Fogtechnikai öntőtégelyek, gyújtóelektródák, fűtőpatron- és gázégő-kerámiák, fűtőszáltartó csövek, kopásálló betétek és hegesztő niplik. A raktári méreteket az árjegyzék szerint szállítjuk, a többit rajz alapján gyártjuk.</p>
+    <div class="cta">
+      <a class="btn p" href="#/?s=termekek">Termékek</a>
+      <a class="btn" href="#/?s=arjegyzek"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 3v10m0 0 4-4m-4 4-4-4M3 16h14"/></svg>Árjegyzékek <span data-year></span></a>
+    </div>
+    <div class="kont"><span class="mono">+36 28 555 0142</span><span>iroda@borsoskeramia.hu</span></div>
+  </div>
+  <div class="stage">
+    <img src="/demo/borsos-keramia/assets/kep/targyak.webp" width="1800" height="1150" alt="Hegesztő nipli, két fűtőpatron kerámia, gyújtóelektróda és KT 2 öntőtégely valódi méretarányban">
+    <a class="lbl up" data-n="1" href="#/termek/nipli?hl=HN-6,3-20-25" style="left:12.2%;top:44%"><span class="t"><b>Hegesztő nipli</b><span class="mono">6,3 / 20 / 25</span> <span class="ar">· 330 Ft</span></span><i style="height:30px"></i></a>
+    <a class="lbl dn" data-n="2" href="#/futopatron?d=13.5&amp;n=6&amp;l=100" style="left:34.4%;top:66%"><i style="height:44px"></i><span class="t" style="margin-top:44px"><b>Fűtőpatron kerámia</b><span class="mono">Ø13,5×100 / 6×Ø3,2</span> <span class="ar">· 750 Ft</span></span></a>
+    <a class="lbl dn" data-n="4" href="#/futopatron?d=16.5&amp;n=7&amp;l=50" style="left:57%;top:73.5%"><i style="height:30px"></i><span class="t" style="margin-top:30px"><b>Fűtőpatron kerámia</b><span class="mono">Ø16,5×50 / 7×Ø4,2</span> <span class="ar">· 560 Ft</span></span></a>
+    <a class="lbl up" data-n="3" href="#/termek/elektroda?hl=GE-10-3-120" style="left:41%;top:34%"><span class="t"><b>Ipari gyújtóelektróda</b><span class="mono">Ø10 / Ø3 / 120×230</span> <span class="ar">· 3 690 Ft</span></span><i style="height:40px"></i></a>
+    <a class="lbl up" data-n="5" href="#/tegelyek?k=KT%202" style="left:77.4%;top:33%"><span class="t"><b>KT 2 öntőtégely</b><span class="mono">Ø50 × 58</span> <span class="ar">· 1 760 Ft</span></span><i style="height:36px"></i></a>
+    <div class="cap">Valódi méretarányban · nettó darabárak a <span data-year></span>. január 1-jétől érvényes árjegyzékből</div>
+  </div>
+</div>
+<ol class="dj wrap">
+  <li><i>1</i>Hegesztő nipli<span class="mono">6,3/20/25</span><b>330 Ft</b></li>
+  <li><i>2</i>Fűtőpatron kerámia<span class="mono">Ø13,5×100/6×Ø3,2</span><b>750 Ft</b></li>
+  <li><i>3</i>Ipari gyújtóelektróda<span class="mono">Ø10/Ø3/120×230</span><b>3 690 Ft</b></li>
+  <li><i>4</i>Fűtőpatron kerámia<span class="mono">Ø16,5×50/7×Ø4,2</span><b>560 Ft</b></li>
+  <li><i>5</i>KT 2 öntőtégely<span class="mono">Ø50×58</span><b>1 760 Ft</b></li>
+</ol>
+<div class="wrap mcta"><a class="btn p" href="#/?s=termekek">Termékek</a><a class="btn" href="#/?s=arjegyzek">Árjegyzékek</a></div>
+<div class="facts">
+  <div><b>1997 óta</b><span>gyártunk műszaki kerámiát Gödöllőn</span></div>
+  <div><b>8 termékkör</b><span><span data-skus></span> raktári méret és típus</span></div>
+  <div><b>Tartósan 1200 °C</b><span>tűzálló termékek, olvadáspont 1580 °C felett</span></div>
+  <div><b>Árjegyzék</b><span>érvényes <span data-year></span>. január 1-jétől</span></div>
+</div>
+</section>
+
+<section id="termekek"><div class="wrap">
+  <div class="sec-h"><div><h2>Termékek</h2><p>Keressen méretre, kódra vagy megnevezésre, vagy szűrjön felhasználás, gyártástechnológia és anyag szerint. Minden termékkörnél látja a méretek számát és az ártartományt.</p></div></div>
+  <div class="srch">
+    <label><svg viewBox="0 0 20 20" fill="none" stroke="#646b71" stroke-width="1.8"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4.5 4.5"/></svg><input id="q" type="search" placeholder="Például: 13,5 · KT 6 · nipli · zsinegvezető" autocomplete="off" aria-label="Keresés a termékek között"></label>
+    <small id="qinfo"></small>
+  </div>
+  <div class="axes" id="axes" role="tablist">
+    <button class="on" data-ax="use" role="tab">Felhasználás szerint</button>
+    <button data-ax="tech" role="tab">Gyártástechnológia szerint</button>
+    <button data-ax="mat" role="tab">Anyag szerint</button>
+  </div>
+  <div class="chips" id="chips"></div>
+  <div class="cards" id="cards"></div>
+  <div class="hits" id="hits" hidden></div>
+</div></section>
+
+<section class="dark" id="arjegyzek"><div class="wrap">
+  <div class="sec-h"><div><h2>Árjegyzékek</h2><p>Termékkörönként egy táblázat. Az árak forintban, áfa nélkül, darabra értendők. A táblázatból egy kattintással ajánlatkérő listára teheti a méreteket.</p></div>
+    <div class="stamp"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#e8eaeb" stroke-width="1.7"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Érvényes<br><b><span data-year></span>. január 1-jétől</b></span></div></div>
+  <div class="pl" id="pl"></div>
+</div></section>
+
+<section id="egyedi"><div class="wrap eg">
+  <div>
+    <h2>Egyedi gyártás</h2>
+    <p class="lead" style="margin-top:18px">Rajz, minta vagy egy régi darab alapján is gyártunk. Az ipari gyújtóelektródák árjegyzéke is ilyen, korábban egyedi kérésre gyártott méretekből áll.</p>
+    <ul class="lst">
+      <li><b>Gyújtóelektródák egyedi méretben</b><span>kerámia átmérő, szálátmérő, kerámia és szál hossza szerint</span></li>
+      <li><b>Szerelt fűtőpatronok</b><span>a kívánt feszültségre és teljesítményre összeszerelve</span></li>
+      <li><b>Égőcsövek kerámiázása</b><span>régi égőcsövek felújítása, új kerámiabetéttel</span></li>
+      <li><b>Tűzálló idomok</b><span>kemencékhez és öntödei beömlő rendszerekhez</span></li>
+    </ul>
+    <a class="btn a" style="margin-top:26px" href="#/?s=kapcsolat">Rajz küldése</a>
+  </div>
+  <div>
+    <h3 style="margin-bottom:14px">Gyártástechnológiák</h3>
+    <div class="tech">
+      <div><i class="mono">01</i><b>Fröccsöntés</b><span>kis, összetett alakú darabok, nagy sorozatban</span></div>
+      <div><i class="mono">02</i><b>Préselés</b><span>lapos, tömör darabok, pontos méretben</span></div>
+      <div><i class="mono">03</i><b>Extrudálás</b><span>csövek, rudak, többfuratos kerámiák</span></div>
+      <div><i class="mono">04</i><b>Öntés</b><span>üreges darabok, például tégelyek</span></div>
+      <div><i class="mono">05</i><b>Kézi formázás</b><span>egyedi és kis darabszámú munkák</span></div>
+    </div>
+    <table class="mat">
+      <tr><th>Anyag</th><th>Felhasználás</th></tr>
+      <tr><td>Magas alumínium-oxid tartalmú tűzálló</td><td>Olvadáspont 1580 °C felett, tartósan 1200 °C-ig. Fűtőszáltartó csövek, kemenceidomok, öntödei beömlők.</td></tr>
+      <tr><td>Porcelán, szteatit</td><td>Elektromos szigetelők 1000 V alatt: átvezetők, tartótömbök, szigetelőcsövek, zsinegvezetők.</td></tr>
+      <tr><td>Kordierit</td><td>Hőtechnikai kerámiák: fűtőpatronok, gázkiömlő korongok, infrasugárzók.</td></tr>
+      <tr><td>Oxidkerámia</td><td>Gyújtóelektródák, fogtechnikai öntőtégelyek, kopásálló betétek, hegesztő niplik.</td></tr>
+    </table>
+  </div>
+</div></section>
+
+<section id="kapcsolat" style="background:#fff;padding-top:24px"><div class="wrap rk">
+  <div>
+    <h2>Kapcsolat</h2>
+    <p class="lead" style="margin-top:18px">Gödöllői üzemünkben 1997 óta gyártunk műszaki kerámiákat: öntőtégelyeket, gyújtóelektródákat, hőtechnikai és szigetelő kerámiákat, kopásálló betéteket.</p>
+    <p>Ha a keresett darab nincs az árjegyzékben, küldje el a rajzát vagy egy minta fotóját. Két munkanapon belül megírjuk, el tudjuk-e készíteni, mennyiért és mikorra.</p>
+    <div class="addr">
+      <div><small>Üzem és iroda</small>2100 Gödöllő, Agyagos utca 14.</div>
+      <div><small>Nyitvatartás</small>Hétfő–péntek 7:00–15:00<br>Személyes átvétel előzetes egyeztetéssel</div>
+      <div><small>Telefon</small><span class="mono">+36 28 555 0142</span></div>
+      <div><small>E-mail</small>iroda@borsoskeramia.hu</div>
+    </div>
+  </div>
+  <div class="frm" id="ajanlat">
+    <form id="rfq" novalidate>
+      <h3>Ajánlatkérés</h3>
+      <p style="margin:0 0 18px;color:var(--mut);font-size:15px">A listát a termékoldalakon töltheti fel, vagy írja be lent a méretet. Rajzzal gyorsabban tudunk árat adni.</p>
+      <div class="fl w" style="margin-bottom:14px">Ajánlatkérő lista<div class="lista" id="lista"></div></div>
+      <div class="fg">
+        <label class="fl w">Egyéb termék vagy méret<input name="egyeb" placeholder="Például: Ø26/Ø15 × 600 fűtőszáltartó cső, 40 db"></label>
+        <label class="fl">Mikorra<input name="mikor" id="mikor"></label>
+        <label class="fl">Szállítás<input name="szall" value="Futárral, utánvét nélkül"></label>
+        <label class="drop fl w" for="file"><input type="file" id="file" multiple><b>Rajz vagy fotó csatolása</b> · PDF, DWG, JPG<br><span id="fname">Nincs kiválasztott fájl</span></label>
+        <label class="fl">Név<input name="nev" required placeholder="Teljes név"></label>
+        <label class="fl">Cég<input name="ceg" placeholder="Cégnév"></label>
+        <label class="fl">E-mail<input name="email" type="email" required placeholder="nev@ceg.hu"></label>
+        <label class="fl">Telefon<input name="tel" placeholder="nem kötelező"></label>
+      </div>
+      <button class="btn a" type="submit">Ajánlatkérés elküldése</button>
+      <p id="ferr" style="color:#b3412a;font-size:14px;margin:10px 0 0" hidden>Kérjük, adja meg a nevét és egy érvényes e-mail-címet, és tegyen legalább egy tételt a listára vagy az egyéb méret mezőbe.</p>
+    </form>
+    <div class="thanks" id="thanks" hidden><h3>Köszönjük, megkaptuk</h3><p id="tmsg"></p><button class="btn sm" type="button" id="again" style="margin-top:16px">Új ajánlatkérés</button></div>
+  </div>
+</div></section>
+
+</main>
+
+<!-- ============ TÉGELYKERESŐ ============ -->
+<main id="v-fog" data-view="fog" hidden>
+<div class="wrap">
+  <div class="crumb"><a href="#/?s=termekek">Termékek</a> / Fogtechnikai öntőtégelyek</div>
+  <div class="ph-h"><div class="row"><div>
+    <h1>Fogtechnikai öntőtégelyek</h1>
+    <p class="lead">KT sorozatú tégelyek indukciós és nyílt lángú öntőgépekhez. Válassza ki a gép típusát és a tégelyfészek méretét: csak a hozzá illő tégelyeket mutatjuk.</p></div>
+    <a class="dlb" href="#/termek/tegely"><svg width="26" height="32" viewBox="0 0 26 32" fill="none" stroke="#1f2326" stroke-width="1.5"><path d="M1 1h17l7 7v23H1z"/><path d="M18 1v7h7"/></svg><div><b>Öntőtégely árjegyzék</b><small>érvényes <span data-year></span>. január 1-jétől · táblázat</small></div></a>
+  </div></div>
+  <div class="fnd">
+    <div class="brands" id="brands"></div>
+    <div>
+      <div class="q" id="fq"></div>
+      <p class="qs" id="fqs"></p>
+      <div class="chips" id="models" style="margin-bottom:0"></div>
+      <div class="res" id="res"></div>
+    </div>
+  </div>
+</div>
+<div class="all"><div class="wrap">
+  <div class="sec-h"><div><h2>Az összes tégely</h2><p>Kód szerint. Az (i) indukciós, az (f) nyílt lángú melegítésű tégely. Kattintson egy tégelyre, és a kereső arra a géptípusra vált.</p></div>
+    <div class="chips" id="heat" style="margin:0"></div></div>
+  <div class="grid8" id="g8"></div>
+</div></div>
+</main>
+
+<!-- ============ FŰTŐPATRON KERÁMIA ============ -->
+<main id="v-patron" data-view="patron" hidden>
+<div class="wrap">
+  <div class="crumb"><a href="#/?s=termekek">Termékek</a> / Hőtechnika / Fűtőpatron kerámiák</div>
+  <div class="ph-h"><div class="row"><div>
+    <h1>Fűtőpatron kerámiák</h1>
+    <p class="lead">Ø5,5-től Ø23,5 mm-ig, 50–200 mm hosszban, négy, hat vagy hét furattal. A fűtőszálat vezetik és szigetelik a patronban.</p></div>
+    <a class="dlb" href="#/futopatron?s=p-all"><svg width="26" height="32" viewBox="0 0 26 32" fill="none" stroke="#1f2326" stroke-width="1.5"><path d="M1 1h17l7 7v23H1z"/><path d="M18 1v7h7"/></svg><div><b>Fűtőpatron kerámia árjegyzék</b><small>érvényes <span data-year></span>. január 1-jétől · lent a táblázat</small></div></a>
+  </div></div>
+  <div class="pt">
+    <div>
+      <div class="pimg"><img src="/demo/borsos-keramia/assets/kep/patron.webp" width="1400" height="1000" alt="Ø13,5 mm-es, hat furatos fűtőpatron kerámia"><span class="cap">A képen: Ø13,5×100/6×Ø3,2</span></div>
+      <div class="drw"><div class="h"><span>Méretrajz</span><span class="mono" id="dcode"></span></div><svg id="dsvg" viewBox="0 0 600 262" role="img" aria-label="A kiválasztott fűtőpatron kerámia méretrajza"></svg></div>
+    </div>
+    <div class="sel">
+      <div class="code" id="code"></div>
+      <h3>Külső átmérő, mm</h3><div class="seg" id="sD"></div>
+      <h3>Furatok</h3><div class="seg" id="sN"></div>
+      <h3>Hossz, mm</h3><div class="seg" id="sL"></div>
+      <div class="buy">
+        <div class="pr" id="pr"></div>
+        <label class="qty">Mennyiség<input id="pq" type="number" min="1" step="1" value="500" inputmode="numeric"> db</label>
+        <div class="tot"><span id="ptot"></span><span class="acts"><button class="btn a sm" type="button" id="padd">Ajánlatkérő listára</button></span></div>
+      </div>
+      <p class="szer">Szerelt fűtőpatront is gyártunk: a kerámiát fűtőszállal, a kívánt feszültségre és teljesítményre összeszereljük. Az ajánlatkérésben írja meg a patron méretét, a feszültséget és a teljesítményt.</p>
+    </div>
+  </div>
+</div>
+<div class="all" id="p-all"><div class="wrap">
+  <div class="sec-h"><div><h2>Az összes méret és ár</h2><p>Darabár forintban, áfa nélkül, a <span data-year></span>. január 1-jétől érvényes árjegyzék szerint. Kattintson egy árra, és a fenti választó arra a méretre vált.</p></div></div>
+  <div class="tblw"><table class="mx" id="mx"></table></div>
+</div></div>
+</main>
+
+<!-- ============ ÁLTALÁNOS TERMÉKOLDAL ============ -->
+<main id="v-prod" data-view="prod" hidden>
+<div class="wrap">
+  <div class="crumb"><a href="#/?s=termekek">Termékek</a> / <span id="pcrumb"></span></div>
+  <div class="ph-h"><h1 id="ptitle"></h1><p class="lead" id="plead"></p></div>
+  <div class="pp">
+    <div><div class="ph"><img id="pimg" src="/demo/borsos-keramia/assets/kep/card-cso.webp" width="800" height="600" alt=""></div><p class="note" id="pnote"></p></div>
+    <div>
+      <div class="tf"><input id="tq" type="search" placeholder="Szűrés a táblázatban" aria-label="Szűrés a táblázatban"><small style="color:var(--mut)" id="tinfo"></small></div>
+      <div class="tblw"><table class="mx st" id="st"></table></div>
+    </div>
+  </div>
+</div>
+</main>
+
+<footer><div class="wrap">
+  <div><b>Borsos Műszaki Kerámia Kft.</b><br>2100 Gödöllő, Agyagos utca 14.</div>
+  <div>+36 28 555 0142<br>iroda@borsoskeramia.hu</div>
+  <div><a href="#/?s=termekek">Termékek</a> · <a href="#/?s=arjegyzek">Árjegyzékek</a> · <a href="#/?s=kapcsolat">Kapcsolat</a><br>Adatkezelési tájékoztató · Impresszum</div>
+</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const IMG = '/demo/borsos-keramia/assets/kep/';
+const ft = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+const dec = x => String(x).replace('.', ',');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const $ = id => document.getElementById(id);
+const YEAR = new Date().getFullYear();
+document.querySelectorAll('[data-year]').forEach(e => e.textContent = YEAR);
+
+/* ---------- KT öntőtégelyek: kód, melegítés, perem Ø, magasság, belső Ø, mélység, ár, megjegyzés ---------- */
+const T = [
+  ['KT 1','f',46,52,36,44,1490,''],['KT 2','i',50,58,38,54,1760,''],['KT 3','i',52,60,40,56,1760,''],['KT 4','i',48,64,34,60,1795,''],
+  ['KT 5','i',54,62,42,58,1840,'nem nemesfém ötvözetekhez'],['KT 6','f',58,46,46,40,2360,'modellöntvényhez'],['KT 6M','f',58,46,46,40,2690,'metszett, egyenes'],
+  ['KT 7','i',44,66,32,62,1760,''],['KT 8','i',56,70,42,66,2260,''],['KT 9','i',46,60,34,56,1760,''],['KT 10','i',50,66,38,62,1795,''],
+  ['KT 11','i',62,74,48,70,2480,'titánhoz nem'],['KT 12','f',64,50,50,44,2690,'nemesfém ötvözetekhez'],['KT 13','f',60,44,48,38,2360,''],
+  ['KT 14','i',42,56,30,52,1580,''],['KT 15','i',58,64,44,60,2090,''],['KT 16','f',52,42,40,36,2190,''],['KT 17','i',47,62,35,58,1760,''],
+  ['KT 18','f',66,52,52,46,3120,'nagy öntvényekhez'],['KT 19','i',53,68,40,64,2050,''],['KT 20','i',45,58,33,54,1640,''],
+  ['KT 21','f',56,48,44,42,2360,''],['KT 22','i',60,72,46,68,2390,''],['KT 23','i',49,63,36,59,1760,'vákuumos géphez']
+];
+const TBY = Object.fromEntries(T.map(t => [t[0], t]));
+// géptípus → tégelyfészek / változat → tégelyek
+const GEP = {
+  'Indukciós centrifugál, asztali': {'Ø46–48 mm fészek':['KT 4','KT 9','KT 17'],'Ø50 mm fészek':['KT 2','KT 10'],'Ø52–54 mm fészek':['KT 3','KT 5','KT 19']},
+  'Indukciós centrifugál, álló': {'Ø44–45 mm fészek':['KT 7','KT 20'],'Ø56–58 mm fészek':['KT 8','KT 15'],'Ø60–62 mm fészek':['KT 11','KT 22']},
+  'Vákuum-nyomásos indukciós': {'kis kamra':['KT 14','KT 23'],'nagy kamra':['KT 22','KT 15']},
+  'Nyílt lángú centrifugál, rugós': {'egyenes kar':['KT 6','KT 6M','KT 13'],'ferde kar':['KT 12','KT 21']},
+  'Nyílt lángú centrifugál, motoros': {'kis tégelytartó':['KT 1','KT 16'],'nagy tégelytartó':['KT 18','KT 12']},
+};
+const heatTag = h => h === 'i' ? '<span class="tag i">indukciós (i)</span>' : '<span class="tag f">nyílt lángú (f)</span>';
+function tegelySvg(t, big) {
+  // oldalnézet, bal fele metszetben; a lépték a doboz magasságához igazodik
+  const [, , D, H, d, m] = t, W = 160, Hh = 170, s = 120 / Math.max(D, H), cx = W / 2, y0 = 140;
+  const R = D / 2 * s, rb = R * .74, h = H * s, ri = d / 2 * s, rib = ri * .7, dep = m * s;
+  const out = `M${cx - R},${y0 - h} L${cx + R},${y0 - h} L${cx + R},${y0 - h + 6} L${cx + rb},${y0} L${cx - rb},${y0} L${cx - R},${y0 - h + 6} Z`;
+  const inn = `M${cx - ri},${y0 - h} L${cx - rib},${y0 - h + dep} L${cx},${y0 - h + dep}`;
+  const hatch = `M${cx - R},${y0 - h} L${cx - ri},${y0 - h} L${cx - rib},${y0 - h + dep} L${cx},${y0 - h + dep} L${cx},${y0} L${cx - rb},${y0} L${cx - R},${y0 - h + 6} Z`;
+  const id = 'h' + t[0].replace(/\W/g, '') + (big ? 'b' : '');
+  return `<svg viewBox="0 0 ${W} ${Hh}" aria-hidden="true"><defs><pattern id="${id}" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="#9aa1a6" stroke-width="1"/></pattern></defs>
+    <path d="${hatch}" fill="url(#${id})"/><path d="${out}" fill="none" stroke="#1f2326" stroke-width="1.4" stroke-linejoin="round"/>
+    <path d="M${cx + ri},${y0 - h} L${cx + rib},${y0 - h + dep} L${cx},${y0 - h + dep}" fill="none" stroke="#1f2326" stroke-width="1" stroke-dasharray="4 3"/>
+    <path d="${inn}" fill="none" stroke="#1f2326" stroke-width="1.4"/>
+    <line x1="${cx}" x2="${cx}" y1="${y0 - h - 10}" y2="${y0 + 8}" stroke="#2c4f8c" stroke-width=".8" stroke-dasharray="8 3 2 3"/>
+    ${big ? `<line x1="${cx - R}" x2="${cx + R}" y1="${y0 - h - 16}" y2="${y0 - h - 16}" stroke="#1f2326" stroke-width=".8"/><text x="${cx}" y="${y0 - h - 21}" text-anchor="middle" font-family="JetBrains Mono" font-size="11" fill="#1f2326">Ø${D}</text>
+    <line x1="${cx + R + 12}" x2="${cx + R + 12}" y1="${y0 - h}" y2="${y0}" stroke="#1f2326" stroke-width=".8"/><text x="${cx + R + 17}" y="${y0 - h / 2}" font-family="JetBrains Mono" font-size="11" fill="#1f2326" transform="rotate(90 ${cx + R + 17} ${y0 - h / 2})" text-anchor="middle">${H}</text>` : ''}
+  </svg>`;
+}
+
+/* ---------- fűtőpatron kerámiák: [D, L, furatszám, furat Ø, nettó ár] ---------- */
+const P = [
+  [5.5,50,4,1.6,265],[7.5,50,4,2.3,375],[7.5,100,4,2.3,560],[7.5,150,4,2.3,665],[7.5,200,4,2.3,820],[9.5,50,4,2.6,400],[9.5,100,4,2.6,600],[9.5,150,4,2.6,760],[9.5,200,4,2.6,935],
+  [10.5,50,4,3.6,445],[10.5,100,4,3.6,635],[11.6,50,4,3.6,470],[11.6,100,4,3.6,670],[11.6,150,4,3.6,820],[11.6,200,4,3.6,1045],[13.5,50,4,4.2,470],[13.5,100,4,4.2,735],[13.5,150,4,4.2,895],[13.5,200,4,4.2,1155],
+  [13.5,50,6,3.2,480],[13.5,100,6,3.2,750],[13.5,150,6,3.2,945],[13.5,200,6,3.2,1190],[14.5,50,4,4.5,505],[14.5,100,4,4.5,740],[15.5,150,4,4.5,995],[15.5,200,4,4.5,1320],
+  [16.5,50,7,4.2,560],[16.5,100,7,4.2,835],[16.5,150,7,4.2,1080],[16.5,200,7,4.2,1430],[17.5,50,7,4.2,580],[17.5,100,7,4.2,890],[17.5,150,7,4.2,1175],[17.5,200,7,4.2,1555],[23.5,50,7,5.5,635],[23.5,100,7,5.5,980]
+];
+const pCode = p => `Ø${dec(p[0])}×${p[1]}/${p[2]}×Ø${dec(p[3])}`;
+
+/* ---------- a többi termékkör táblázata ---------- */
+const TAB = {
+  femonto: {cols:['Kód','Űrtartalom','Ø × magasság','Fémhez','Ár'], rows:[
+    ['FT 25','25 cm³','Ø42 × 38','arany, ezüst',4690],['FT 50','50 cm³','Ø54 × 45','arany, ezüst',6890],['FT 100','100 cm³','Ø64 × 56','ezüst, bronz',11450],['FT 250','250 cm³','Ø82 × 74','bronz, réz',24900]]},
+  elektroda: {cols:['Kód','Kerámia Ø','Szál Ø','Kerámia × teljes hossz','Ár'], rows:[
+    ['GE-5-1,2-35','Ø5','Ø1,2','35 × 70',520],['GE-6-1,6-40','Ø6','Ø1,6','40 × 90',610],['GE-6-1,6-70','Ø6','Ø1,6','70 × 150',890],['GE-8-2-60','Ø8','Ø2','60 × 120',1180],
+    ['GE-8-2-90','Ø8','Ø2','90 × 170',1540],['GE-10-3-80','Ø10','Ø3','80 × 160',2650],['GE-10-3-120','Ø10','Ø3','120 × 230',3690],['GE-12-3-150','Ø12','Ø3','150 × 280',5150],
+    ['GE-14-4-200','Ø14','Ø4','200 × 360',9480],['GE-16-4-250','Ø16','Ø4','250 × 420',14900]]},
+  gazego: {cols:['Kód','Méret','Furatok','Anyag','Ár'], rows:[
+    ['GK-30-7','Ø30 × 10','7 × Ø2,4','kordierit',820],['GK-40-19','Ø40 × 12','19 × Ø2,6','kordierit',1290],['GK-50-37','Ø50 × 12','37 × Ø2,6','kordierit',1880],
+    ['GK-60-37','Ø60 × 14','37 × Ø3,0','kordierit',2460],['GK-L-120','120 × 40 × 12','hasíték 1,2 mm','kordierit',3980],['GK-L-180','180 × 40 × 12','hasíték 1,2 mm','kordierit',5640],
+    ['EB-F','égőcső-kerámiázás','csövenként','betét + munka',7650]]},
+  cso: {cols:['Kód','Külső / belső Ø','Hossz','Anyag','Ár'], rows:[
+    ['FC-16-8-300','Ø16 / Ø8','300 mm','Al₂O₃ tűzálló',1650],['FC-20-12-500','Ø20 / Ø12','500 mm','Al₂O₃ tűzálló',2780],['FC-26-15-300','Ø26 / Ø15','300 mm','Al₂O₃ tűzálló',2390],
+    ['FC-26-15-600','Ø26 / Ø15','600 mm','Al₂O₃ tűzálló',4450],['FC-26-15-1000','Ø26 / Ø15','1000 mm','Al₂O₃ tűzálló',7120],['FC-32-20-600','Ø32 / Ø20','600 mm','Al₂O₃ tűzálló',5680],
+    ['FC-40-28-1000','Ø40 / Ø28','1000 mm','Al₂O₃ tűzálló',10900]]},
+  kopas: {cols:['Kód','Megnevezés','Méret','Anyag','Ár'], rows:[
+    ['ZV-8','Zsinegvezető szem','Ø24 / Ø16 / Ø8 × 13','oxidkerámia',690],['ZV-12','Zsinegvezető szem','Ø30 / Ø20 / Ø12 × 15','oxidkerámia',840],['ZV-P','Zsinegvezető, porcelán','Ø18 / Ø6 × 10','porcelán',380],
+    ['HF-6','Homokfúvó betét','Ø14 × 32, Ø6 furat','oxidkerámia',1460],['HF-8','Homokfúvó betét','Ø18 × 40, Ø8 furat','oxidkerámia',1890],['HH-1,2','Huzalhúzó betét','Ø12 × 10, Ø1,2 furat','oxidkerámia',1320]]},
+  nipli: {cols:['Kód','A furat','B külső Ø','C hossz','Ár'], rows:[
+    ['HN-1,2-12-16','Ø1,2','Ø12','16',260],['HN-2,0-12-16','Ø2,0','Ø12','16',260],['HN-3,2-16-20','Ø3,2','Ø16','20',290],['HN-4,0-16-20','Ø4,0','Ø16','20',290],
+    ['HN-5,0-20-25','Ø5,0','Ø20','25',320],['HN-6,3-20-25','Ø6,3','Ø20','25',330],['HN-7,0-22-25','Ø7,0','Ø22','25',350],['HN-8,5-25-30','Ø8,5','Ø25','30',390],
+    ['HN-9,9-25-30','Ø9,9','Ø25','30',410]]},
+};
+TAB.tegely = {cols:['Kód','Melegítés','Perem Ø × magasság','Belső Ø','Ár'], rows: T.map(t => [t[0], t[1] === 'i' ? 'indukciós' : 'nyílt lángú', `Ø${t[2]} × ${t[3]}`, `Ø${t[4]}`, t[6]])};
+TAB.patron = {cols:['Kód','Külső Ø','Furatok','Hossz','Ár'], rows: P.map(p => ['FP ' + pCode(p), 'Ø' + dec(p[0]), `${p[2]} × Ø${dec(p[3])}`, p[1] + ' mm', p[4]])};
+
+/* ---------- termékkörök ---------- */
+const KAT = [
+  {id:'tegely', n:'Fogtechnikai öntőtégelyek', p:'KT sorozat indukciós és nyílt lángú öntőgépekhez, kereső géptípus szerint', use:['fog'], tech:['ont'], mat:['oxid'], href:'#/tegelyek'},
+  {id:'femonto', n:'Fémöntő tégelyek', p:'Ékszerészeknek és kisöntödéknek, 25–250 cm³ űrtartalommal', use:['fog'], tech:['ont'], mat:['al']},
+  {id:'elektroda', n:'Gyújtóelektródák', p:'Gázkészülékekhez és ipari égőkhöz, egyedi méretben is', use:['gaz'], tech:['ext'], mat:['oxid']},
+  {id:'gazego', n:'Gázégő kerámiák', p:'Gázkiömlő korongok, lapok és égőcsövek kerámiázása', use:['gaz','ho'], tech:['pres'], mat:['kord']},
+  {id:'patron', n:'Fűtőpatron kerámiák', p:'Ø5,5–Ø23,5 mm, 4, 6 vagy 7 furattal, méretválasztóval', use:['ho','szig'], tech:['ext'], mat:['kord','szt'], href:'#/futopatron'},
+  {id:'cso', n:'Fűtőszáltartó csövek', p:'Tűzálló csövek elektromos kemencékhez, 1000 mm hosszig', use:['tuz','ho'], tech:['ext'], mat:['al']},
+  {id:'kopas', n:'Kopásálló betétek, zsinegvezetők', p:'Homokfúvó és huzalhúzó betétek, zsinegvezető szemek', use:['kop','szig'], tech:['pres','fro'], mat:['oxid','porc']},
+  {id:'nipli', n:'Hegesztő niplik', p:'Ø1,2–Ø9,9 mm-es furattal, 80°-os süllyesztéssel', use:['heg','tuz'], tech:['pres'], mat:['oxid']},
+];
+KAT.forEach(k => { const r = TAB[k.id].rows, pr = r.map(x => x[x.length - 1]); k.db = r.length; k.ar = `${ft(Math.min(...pr))} – ${ft(Math.max(...pr))} Ft`; k.href = k.href || '#/termek/' + k.id; k.img = IMG + 'card-' + k.id + '.webp'; });
+const KBY = Object.fromEntries(KAT.map(k => [k.id, k]));
+document.querySelectorAll('[data-skus]').forEach(e => e.textContent = KAT.reduce((a, k) => a + k.db, 0));
+const AX = {
+  use: [['fog','Fogtechnika és ékszeripar'],['gaz','Gázkészülékek'],['ho','Hőtechnika'],['szig','Elektromos szigetelés'],['tuz','Tűzálló'],['kop','Kopásálló'],['heg','Hegesztés']],
+  tech: [['fro','Fröccsöntött'],['pres','Préselt'],['ext','Extrudált'],['ont','Öntött']],
+  mat: [['al','Magas Al₂O₃ tűzálló'],['oxid','Oxidkerámia'],['kord','Kordierit'],['szt','Szteatit'],['porc','Porcelán']],
+};
+const st = { ax:'use', k:'', q:'' };
+const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[ø×\/,.\-\s]+/g, ' ').trim();
+function skuHits(q) {
+  const out = [], nq = norm(q); if (!nq) return out;
+  const words = nq.split(' ');
+  KAT.forEach(k => TAB[k.id].rows.forEach(r => {
+    const hay = norm(k.n + ' ' + r.slice(0, -1).join(' '));
+    if (words.every(w => hay.includes(w))) out.push([k, r]);
+  }));
+  return out;
+}
+function drawCards() {
+  const nq = norm(st.q), hits = skuHits(st.q);
+  const hitKat = new Set(hits.map(h => h[0].id));
+  const ok = k => (!st.k || k[st.ax].includes(st.k)) && (!nq || hitKat.has(k.id) || norm(k.n + ' ' + k.p).includes(nq));
+  $('chips').innerHTML = `<button class="chip${st.k ? '' : ' on'}" data-k="">Mind <small>${KAT.length}</small></button>` +
+    AX[st.ax].map(([k, t]) => `<button class="chip${st.k === k ? ' on' : ''}" data-k="${k}">${t} <small>${KAT.filter(c => c[st.ax].includes(k)).length}</small></button>`).join('');
+  const list = KAT.filter(ok);
+  $('cards').innerHTML = list.length ? list.map(c => `<a class="card" href="${c.href}">
+    <div class="ph"><img src="${c.img}" width="800" height="600" loading="lazy" alt="${esc(c.n)}"></div><div class="bd"><h3>${c.n}</h3><p>${c.p}</p>
+    <div class="meta"><span>${c.db} méret</span><b class="mono">${c.ar}</b></div></div></a>`).join('')
+    : `<div class="empty" style="grid-column:1/-1">Nincs találat erre: „${esc(st.q)}”. Ha a méret nincs a listán, <a href="#/?s=egyedi">egyedi gyártásban</a> elkészítjük.</div>`;
+  const hs = hits.filter(([k]) => !st.k || k[st.ax].includes(st.k));
+  $('hits').hidden = !nq || !hs.length;
+  if (nq && hs.length) $('hits').innerHTML = `<h3>${hs.length} méret felel meg a keresésnek${hs.length > 12 ? ', az első 12' : ''}</h3>` + hs.slice(0, 12).map(([k, r]) =>
+    `<div class="hit"><span class="mono">${esc(r[0])}</span><span>${k.n} · ${esc(r.slice(1, -1).join(' · '))}</span><b>${ft(r[r.length - 1])} Ft</b><a href="${k.id === 'tegely' ? '#/tegelyek?k=' + encodeURIComponent(r[0]) : '#/termek/' + k.id + '?hl=' + encodeURIComponent(r[0])}">Megnyitás</a></div>`).join('');
+  $('qinfo').textContent = nq ? `${list.length} termékkör, ${hits.length} méret` : '';
+}
+$('q').addEventListener('input', e => { st.q = e.target.value; drawCards(); });
+
+/* ---------- árjegyzékek ---------- */
+$('pl').innerHTML = KAT.map(k => `<a href="${k.id === 'patron' ? '#/futopatron?s=p-all' : '#/termek/' + k.id}"><span class="ic">${k.db}</span><span><b>${k.n}</b><small>${k.ar}</small></span><span class="n">${k.db} tétel</span><span class="dl">Táblázat</span></a>`).join('');
+
+/* ---------- ajánlatkérő lista ---------- */
+let LIST = [];
+try { LIST = JSON.parse(localStorage.getItem('borsos-keramia-lista') || '[]'); } catch (e) { LIST = []; }
+const save = () => { try { localStorage.setItem('borsos-keramia-lista', JSON.stringify(LIST)); } catch (e) {} };
+function addItem(code, name, price, qty) {
+  const ex = LIST.find(x => x.code === code);
+  if (ex) ex.qty = qty || ex.qty; else LIST.push({ code, name, price, qty: qty || 100 });
+  save(); drawList(); toast(`Listára téve: ${code}`);
+}
+function drawList() {
+  document.querySelectorAll('[data-cnt]').forEach(e => e.textContent = LIST.length);
+  $('lista').innerHTML = LIST.length ? LIST.map((x, i) => `<div class="r"><span><b class="mono" style="font-size:13.5px">${esc(x.code)}</b><br><span style="color:var(--mut);font-size:13px">${esc(x.name)} · ${ft(x.price)} Ft/db</span></span><input type="number" min="1" value="${x.qty}" data-i="${i}" aria-label="Mennyiség, db"><button type="button" class="x" data-del="${i}" aria-label="Törlés a listáról">×</button></div>`).join('')
+    : '<div class="e">Még üres. A termékoldalakon az „Ajánlatkérő listára” gombbal tölthető.</div>';
+}
+$('lista').addEventListener('input', e => { const i = e.target.dataset.i; if (i != null) { LIST[i].qty = Math.max(1, +e.target.value || 1); save(); } });
+$('lista').addEventListener('click', e => { const i = e.target.dataset.del; if (i != null) { LIST.splice(+i, 1); save(); drawList(); } });
+let tt; function toast(m) { const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 2200); }
+
+/* ---------- űrlap ---------- */
+const d0 = new Date(); d0.setDate(d0.getDate() + 21);
+$('mikor').value = d0.toLocaleDateString('hu-HU', { year:'numeric', month:'long', day:'numeric' });
+$('file').addEventListener('change', e => { const f = [...e.target.files]; $('fname').textContent = f.length ? f.map(x => x.name).join(', ') : 'Nincs kiválasztott fájl'; });
+$('rfq').addEventListener('submit', e => {
+  e.preventDefault(); const f = e.target;
+  const ok = f.nev.value.trim() && f.email.checkValidity() && f.email.value.trim() && (LIST.length || f.egyeb.value.trim());
+  $('ferr').hidden = !!ok; if (!ok) return;
+  $('tmsg').textContent = `${LIST.length ? LIST.length + ' tételre' : 'A megadott méretre'} két munkanapon belül válaszolunk a(z) ${f.email.value.trim()} címre. (Ez egy bemutató oldal, az űrlap nem küld adatot sehova.)`;
+  f.hidden = true; $('thanks').hidden = false;
+});
+$('again').addEventListener('click', () => { LIST = []; save(); drawList(); $('rfq').reset(); $('mikor').value = d0.toLocaleDateString('hu-HU', { year:'numeric', month:'long', day:'numeric' }); $('fname').textContent = 'Nincs kiválasztott fájl'; $('rfq').hidden = false; $('thanks').hidden = true; });
+
+/* ---------- tégelykereső ---------- */
+let heatF = '';
+function drawFog(fam, sub, hl) {
+  const G = GEP[fam]; sub = sub && G[sub] ? sub : Object.keys(G)[0];
+  $('brands').innerHTML = '<h3>Öntőgép típusa</h3>' + Object.keys(GEP).map(b =>
+    `<button class="${b === fam ? 'on' : ''}" data-b="${esc(b)}">${b} <small>${new Set(Object.values(GEP[b]).flat()).size}</small></button>`).join('');
+  $('fq').textContent = fam;
+  $('fqs').textContent = 'Tégelyfészek vagy kivitel:';
+  $('models').innerHTML = Object.keys(G).map(m => `<button class="chip${m === sub ? ' on' : ''}" data-m="${esc(m)}">${m}</button>`).join('');
+  $('res').innerHTML = G[sub].map(id => { const t = TBY[id]; const inL = LIST.some(x => x.code === t[0]); return `<div class="rc${hl === id ? ' hlc' : ''}" ${hl === id ? 'style="border-color:var(--acc)"' : ''}>
+    <div class="dr">${tegelySvg(t, true)}</div>
+    <div class="bd"><div class="top"><h3>${t[0]}</h3><div class="pr">${ft(t[6])} Ft<small>/ db + áfa</small></div></div>
+    <div class="tags">${heatTag(t[1])}${t[7] ? `<span class="tag">${t[7]}</span>` : ''}</div>
+    <dl><dt>Perem Ø</dt><dd>${t[2]} mm</dd><dt>Magasság</dt><dd>${t[3]} mm</dd><dt>Belső Ø</dt><dd>${t[4]} mm</dd></dl>
+    <div class="act"><button class="btn p sm${inL ? ' added' : ''}" data-add="${t[0]}">${inL ? 'A listán' : 'Ajánlatkérő listára'}</button></div></div></div>`; }).join('');
+}
+function findFam(code) { for (const [f, G] of Object.entries(GEP)) for (const [s, l] of Object.entries(G)) if (l.includes(code)) return [f, s]; return null; }
+function drawG8(hl) {
+  const n = { '': T.length, i: T.filter(t => t[1] === 'i').length, f: T.filter(t => t[1] === 'f').length };
+  $('heat').innerHTML = [['', 'Mind'], ['i', 'Indukciós (i)'], ['f', 'Nyílt lángú (f)']].map(([k, t]) => `<button class="chip${heatF === k ? ' on' : ''}" data-h="${k}">${t} <small>${n[k]}</small></button>`).join('');
+  $('g8').innerHTML = T.filter(t => !heatF || t[1] === heatF).map(t => `<button class="mini${hl === t[0] ? ' hl' : ''}" data-t="${t[0]}"><div class="sv">${tegelySvg(t, false)}</div><div class="t"><span class="h">(${t[1]})</span><b>${t[0]}</b><span>Ø${t[2]} × ${t[3]}</span><span class="p">${ft(t[6])} Ft</span></div></button>`).join('');
+}
+
+/* ---------- fűtőpatron ---------- */
+function holes(Dm, n, d) {
+  const R = Dm / 2;
+  if (n === 4) { const r = R * .44; return [0, 1, 2, 3].map(i => [r * Math.cos(Math.PI / 4 + i * Math.PI / 2), r * Math.sin(Math.PI / 4 + i * Math.PI / 2)]); }
+  const r = n === 6 ? R * .585 : R * .64, off = n === 7 ? Math.PI / 6 : 0;
+  const ring = [0, 1, 2, 3, 4, 5].map(i => [r * Math.cos(i * Math.PI / 3 + off), r * Math.sin(i * Math.PI / 3 + off)]);
+  return n === 7 ? [[0, 0], ...ring] : ring;
+}
+function dim(x1, y1, x2, y2, t) {
+  return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#1f2326" stroke-width="1" marker-start="url(#ar)" marker-end="url(#ar)"/><text x="${(x1 + x2) / 2}" y="${y1 - 7}" text-anchor="middle" class="dt">${t}</text>`;
+}
+let PSEL = null;
+function drawPatron(Dm, n, L) {
+  const row = P.find(p => p[0] === Dm && p[2] === n && p[1] === L) || P.find(p => p[0] === Dm && p[2] === n) || P.find(p => p[0] === Dm) || P[20];
+  PSEL = row; [Dm, L, n] = [row[0], row[1], row[2]]; const d = row[3];
+  const Ds = [...new Set(P.map(p => p[0]))];
+  $('sD').innerHTML = Ds.map(x => `<button class="${x === Dm ? 'on' : ''}" data-d="${x}">Ø${dec(x)}</button>`).join('');
+  $('sN').innerHTML = [4, 6, 7].map(x => { const r = P.find(p => p[0] === Dm && p[2] === x); return `<button class="${x === n ? 'on' : ''}" ${r ? '' : 'disabled'} data-n="${x}">${x} × Ø${r ? dec(r[3]) : '–'}</button>`; }).join('');
+  $('sL').innerHTML = [50, 100, 150, 200].map(x => `<button class="${x === L ? 'on' : ''}" ${P.find(p => p[0] === Dm && p[2] === n && p[1] === x) ? '' : 'disabled'} data-l="${x}">${x}</button>`).join('');
+  $('code').innerHTML = `<span>Ø${dec(Dm)}<em>külső átmérő</em></span><span class="sep">×</span><span>${L}<em>hossz</em></span><span class="sep">/</span><span>${n}<em>furat</em></span><span class="sep">×</span><span>Ø${dec(d)}<em>furat átmérő</em></span>`;
+  $('dcode').textContent = pCode(row);
+  $('pr').innerHTML = `${ft(row[4])} Ft<small>darabár, áfa nélkül · árjegyzék ${P.indexOf(row) + 1}. tétel</small>`;
+  ptot();
+  const se = 150 / Dm, cx = 120, cy = 142, Rr = Dm / 2 * se;
+  const h = holes(Dm, n, d).map(([x, y]) => `<circle cx="${cx + x * se}" cy="${cy - y * se}" r="${d / 2 * se}" fill="#fff" stroke="#1f2326" stroke-width="1.4"/>`).join('');
+  const sl = Math.min(330 / L, 3.0), w = L * sl, hh = Math.max(Dm * sl, 14), x0 = 245, y0 = cy - hh / 2;
+  const hy = holes(Dm, n, d).map(p => p[1]).filter((v, i, a) => a.findIndex(z => Math.abs(z - v) < .01) === i);
+  const hid = hy.map(y => [y - d / 2, y + d / 2]).flat().map(y => `<line x1="${x0}" x2="${x0 + w}" y1="${cy - y * hh / Dm}" y2="${cy - y * hh / Dm}" stroke="#7b8287" stroke-width=".9" stroke-dasharray="5 3"/>`).join('');
+  $('dsvg').innerHTML = `<defs><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 10 5 0 9z" fill="#1f2326"/></marker><style>.dt{font:500 12.5px 'JetBrains Mono',monospace;fill:#1f2326}.vt{font:12px Archivo;fill:#646b71}</style></defs>
+    <circle cx="${cx}" cy="${cy}" r="${Rr}" fill="#f1f0ec" stroke="#1f2326" stroke-width="1.6"/>${h}
+    <line x1="${cx - Rr - 12}" x2="${cx + Rr + 12}" y1="${cy}" y2="${cy}" stroke="#2c4f8c" stroke-width=".8" stroke-dasharray="10 3 2 3"/><line y1="${cy - Rr - 12}" y2="${cy + Rr + 12}" x1="${cx}" x2="${cx}" stroke="#2c4f8c" stroke-width=".8" stroke-dasharray="10 3 2 3"/>
+    ${dim(cx - Rr, cy - Rr - 22, cx + Rr, cy - Rr - 22, 'Ø' + dec(Dm))}
+    <text x="${cx}" y="${cy + Rr + 34}" text-anchor="middle" class="dt">${n} × Ø${dec(d)}</text>
+    <text x="${cx}" y="16" text-anchor="middle" class="vt">homlokfelület, nagyítva</text>
+    <rect x="${x0}" y="${y0}" width="${w}" height="${hh}" fill="#f1f0ec" stroke="#1f2326" stroke-width="1.6" rx="1.5"/>${hid}
+    <line x1="${x0 - 10}" x2="${x0 + w + 10}" y1="${cy}" y2="${cy}" stroke="#2c4f8c" stroke-width=".8" stroke-dasharray="10 3 2 3"/>
+    ${dim(x0, y0 - 22, x0 + w, y0 - 22, L)}
+    <line x1="${x0}" x2="${x0}" y1="${y0 - 28}" y2="${y0}" stroke="#1f2326" stroke-width=".6"/><line x1="${x0 + w}" x2="${x0 + w}" y1="${y0 - 28}" y2="${y0}" stroke="#1f2326" stroke-width=".6"/>
+    <text x="${x0 + w / 2}" y="16" text-anchor="middle" class="vt">oldalnézet</text>`;
+  const rows = []; P.forEach(p => { const k = p[0] + '/' + p[2]; if (!rows.includes(k)) rows.push(k); });
+  $('mx').innerHTML = `<tr><th>Átmérő és furatok</th><th>50 mm</th><th>100 mm</th><th>150 mm</th><th>200 mm</th></tr>` + rows.map(k => {
+    const [dd, nn] = k.split('/').map(Number), r0 = P.find(p => p[0] === dd && p[2] === nn);
+    return `<tr><td>Ø${dec(dd)} <span class="hz">/ ${nn} × Ø${dec(r0[3])}</span></td>` + [50, 100, 150, 200].map(l => { const r = P.find(p => p[0] === dd && p[2] === nn && p[1] === l);
+      return r ? `<td class="${dd === Dm && nn === n && l === L ? 'on' : ''}"><button data-pd="${dd}" data-pn="${nn}" data-pl="${l}">${ft(r[4])} Ft</button></td>` : '<td class="e">–</td>'; }).join('') + '</tr>';
+  }).join('');
+}
+function ptot() {
+  if (!PSEL) return; const q = Math.max(1, Math.round(+$('pq').value || 1));
+  $('ptot').innerHTML = `${ft(q)} db: <b>${ft(q * PSEL[4])} Ft</b> + áfa · bruttó ${ft(Math.round(q * PSEL[4] * 1.27))} Ft`;
+}
+$('pq').addEventListener('input', ptot);
+$('padd').addEventListener('click', () => addItem('FP ' + pCode(PSEL), 'Fűtőpatron kerámia', PSEL[4], Math.max(1, Math.round(+$('pq').value || 1))));
+
+/* ---------- általános termékoldal ---------- */
+let PROD = null, PHL = '';
+function drawProd(id, hl) {
+  const k = KBY[id] || KAT[1], t = TAB[k.id]; PROD = k; PHL = hl || '';
+  $('pcrumb').textContent = k.n; $('ptitle').textContent = k.n; $('plead').textContent = k.p + '.';
+  $('pimg').src = k.img; $('pimg').alt = k.n;
+  $('pnote').innerHTML = `${t.rows.length} raktári méret. Árak forintban, áfa nélkül, darabra, a ${YEAR}. január 1-jétől érvényes árjegyzék szerint. Más méretet <a href="#/?s=egyedi">egyedi gyártásban</a> készítünk.` + (k.href.startsWith('#/termek') ? '' : `<br><a class="btn sm" style="margin-top:12px" href="${k.href}">${k.id === 'tegely' ? 'Tégelykereső öntőgép szerint' : 'Méretválasztó rajzzal'}</a>`);
+  $('tq').value = ''; drawTable();
+}
+function drawTable() {
+  const t = TAB[PROD.id], nq = norm($('tq').value), w = nq.split(' ');
+  const rows = t.rows.filter(r => !nq || w.every(x => norm(r.join(' ')).includes(x)));
+  $('tinfo').textContent = nq ? `${rows.length} / ${t.rows.length} sor` : '';
+  $('st').innerHTML = `<tr>${t.cols.map((c, i) => `<th class="${i === t.cols.length - 1 ? 'n' : ''}">${c}</th>`).join('')}<th></th></tr>` +
+    (rows.length ? rows.map(r => { const inL = LIST.some(x => x.code === r[0]); return `<tr class="${r[0] === PHL ? 'hl' : ''}" ${r[0] === PHL ? 'id="hlrow"' : ''}>${r.slice(0, -1).map(c => `<td>${esc(c)}</td>`).join('')}<td class="n"><b>${ft(r[r.length - 1])} Ft</b></td><td><button class="btn sm${inL ? ' added' : ''}" data-add="${esc(r[0])}">${inL ? 'A listán' : 'Listára'}</button></td></tr>`; }).join('')
+      : `<tr><td colspan="${t.cols.length + 1}" style="color:var(--mut);font-family:inherit">Nincs ilyen méret a táblázatban.</td></tr>`);
+}
+$('tq').addEventListener('input', drawTable);
+
+/* ---------- útválasztó: #/  #/tegelyek?k=  #/futopatron?d=&n=&l=  #/termek/<id>?hl=  ; ?s=<id> szakaszra ugrik ---------- */
+function route() {
+  const [path, qs] = (location.hash.slice(1) || '/').split('?'), q = new URLSearchParams(qs || '');
+  const v = path.startsWith('/tegelyek') ? 'fog' : path.startsWith('/futopatron') ? 'patron' : path.startsWith('/termek/') ? 'prod' : 'home';
+  document.querySelectorAll('main').forEach(m => m.hidden = m.dataset.view !== v);
+  const s = q.get('s');
+  document.querySelectorAll('nav.m a').forEach(a => a.classList.toggle('on', v === 'home' ? a.dataset.n === s : a.dataset.n === 'termekek'));
+  $('mnav').hidden = true; document.querySelector('.burger').setAttribute('aria-expanded', 'false');
+  if (v === 'home') drawCards();
+  if (v === 'fog') { const k = q.get('k'), f = k && findFam(k); drawFog(f ? f[0] : Object.keys(GEP)[0], f ? f[1] : '', k); drawG8(k); }
+  if (v === 'patron') drawPatron(+(q.get('d') || 13.5), +(q.get('n') || 6), +(q.get('l') || 100));
+  if (v === 'prod') drawProd(path.split('/')[2], q.get('hl'));
+  const target = s && $(s) || (v === 'prod' && $('hlrow'));
+  const off = () => (document.querySelector('.demo-bar')?.offsetHeight || 0) + document.querySelector('header.top').offsetHeight + 8;
+  if (target) setTimeout(() => scrollTo({ top: target.getBoundingClientRect().top + scrollY - off() - (s ? -8 : 60), behavior: 'instant' }), 20); else scrollTo({ top: 0, behavior: 'instant' });
+}
+addEventListener('hashchange', route);
+drawList(); route();
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.classList.contains('burger')) { const m = $('mnav'); m.hidden = !m.hidden; b.setAttribute('aria-expanded', String(!m.hidden)); return; }
+  if (b.dataset.ax) { document.querySelectorAll('#axes button').forEach(x => x.classList.toggle('on', x === b)); st.ax = b.dataset.ax; st.k = ''; drawCards(); }
+  else if (b.closest('#chips')) { st.k = b.dataset.k || ''; drawCards(); }
+  else if (b.dataset.b) drawFog(b.dataset.b);
+  else if (b.dataset.m) drawFog(document.querySelector('#brands .on').dataset.b, b.dataset.m);
+  else if (b.dataset.h != null && b.closest('#heat')) { heatF = b.dataset.h; drawG8(); }
+  else if (b.dataset.t) { const f = findFam(b.dataset.t); drawFog(f[0], f[1], b.dataset.t); drawG8(b.dataset.t); $('fq').scrollIntoView({ block:'center' }); }
+  else if (b.dataset.add) {
+    const code = b.dataset.add;
+    if (TBY[code]) addItem(code, 'Öntőtégely', TBY[code][6], 20);
+    else { const k = KAT.find(k => TAB[k.id].rows.some(r => r[0] === code)), r = TAB[k.id].rows.find(r => r[0] === code); addItem(code, k.n, r[r.length - 1], 100); }
+    b.textContent = 'A listán'; b.classList.add('added');
+  }
+  else if (b.dataset.pd) { drawPatron(+b.dataset.pd, +b.dataset.pn, +b.dataset.pl); $('code').scrollIntoView({ block:'center' }); }
+  else if (b.closest('.seg')) {
+    const cur = { d: +document.querySelector('#sD .on').dataset.d, n: +document.querySelector('#sN .on').dataset.n, l: +document.querySelector('#sL .on').dataset.l };
+    if (b.dataset.d) cur.d = +b.dataset.d; if (b.dataset.n) cur.n = +b.dataset.n; if (b.dataset.l) cur.l = +b.dataset.l;
+    drawPatron(cur.d, cur.n, cur.l);
+  }
+});
+</script>
+</body>
+</html>

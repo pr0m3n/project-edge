@@ -1,0 +1,782 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vámos Hajtástechnika – hajtóművek és hajtóműjavítás | ProjectEdge demó</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Kitalált hajtástechnikai forgalmazó bemutató oldala a ProjectEdge-től.">
+<link rel="icon" href="/demo/vamos-hajtastechnika/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/demo/vamos-hajtastechnika/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/demo/vamos-hajtastechnika/assets/demo-bar.css">
+<style>
+:root{
+  --gr:#17191b; --gr-2:#212427; --gr-3:#2d3135; --steel:#eff0f1; --steel-2:#e3e5e7; --line:#d7dadd; --line-2:#e7e9eb;
+  --ink:#121416; --ink-2:#3c4247; --muted:#62696f; --acc:#c8501e; --acc-d:#a33f14; --acc-l:#f7e5da; --hi:#e8a33a;
+  --h:'Barlow',system-ui,sans-serif; --c:'Barlow Condensed','Barlow',sans-serif; --m:'IBM Plex Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{overflow-x:clip}
+body{font-family:var(--h);color:var(--ink);background:#fff;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+img{display:block;max-width:100%;height:auto}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+h1,h2,h3,h4{font-family:var(--c);font-weight:700;line-height:1;letter-spacing:-.005em}
+.tag{font-family:var(--m);font-size:12.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--acc);display:flex;align-items:center;gap:10px}
+.tag::before{content:"";width:10px;height:10px;background:currentColor}
+.sec{padding:96px 0}
+.sec-h{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:end;margin-bottom:40px}
+.sec-h h2{font-size:52px;margin-top:14px}
+.sec-h p{color:var(--ink-2);font-size:18px;max-width:520px}
+.btn{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 22px;border-radius:3px;font-weight:700;font-size:16px;border:0;cursor:pointer;transition:background .15s;white-space:nowrap}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-b{background:var(--acc);color:#fff}.btn-b:hover{background:var(--acc-d)}
+.btn-o{background:transparent;color:inherit;border:1.5px solid currentColor}
+.btn-w{background:#fff;color:var(--ink)}
+section[id]{scroll-margin-top:calc(var(--demo-bar-h,0px) + 74px)}
+
+/* fejléc */
+.util{background:#0e1011;color:#a7adb2;font-size:14px}
+.util .wrap{display:flex;gap:26px;height:38px;align-items:center}
+.util a:hover{color:#fff}
+.util .r{margin-left:auto}
+.top{position:sticky;top:var(--demo-bar-h,0px);z-index:50;background:var(--gr);color:#fff;border-bottom:1px solid #2c3034}
+.top .wrap{display:flex;align-items:center;height:74px;gap:28px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo svg{width:34px;height:34px;flex:none}
+.logo b{font-family:var(--c);font-weight:800;font-size:25px;letter-spacing:.06em;line-height:1}
+.logo small{display:block;font-family:var(--m);font-size:10.5px;color:#8e959b;letter-spacing:.06em;margin-top:4px}
+.top nav{display:flex;gap:2px;margin-left:auto}
+.top nav a{padding:9px 12px;border-radius:3px;font-weight:600;font-size:15.5px;color:#c9ced2;white-space:nowrap}
+.top nav a:hover{background:var(--gr-3);color:#fff}
+.top nav a.on{color:#fff;box-shadow:inset 0 -3px 0 var(--acc)}
+.top .call{height:44px;font-size:15px}
+.burger{display:none}
+.page{display:none}.page.on{display:block}
+
+/* típustábla */
+.plate{position:relative;border-radius:8px;padding:22px 24px 20px;color:#14181b;
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.18) 0 1px,rgba(0,0,0,.035) 1px 3px),linear-gradient(160deg,#e9ebed 0%,#c8cdd1 45%,#e2e5e7 70%,#bec4c8 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -2px 0 rgba(0,0,0,.12),0 30px 60px -30px rgba(0,0,0,.7)}
+.plate .rv2{position:absolute;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#9aa1a7 55%,#6a7177);box-shadow:0 1px 1px rgba(0,0,0,.35)}
+.plate .r1{left:10px;top:10px}.plate .r2{right:10px;top:10px}.plate .r3{left:10px;bottom:10px}.plate .r4{right:10px;bottom:10px}
+.plate .bar{background:var(--acc);color:#fff;border-radius:2px;padding:8px 14px;display:flex;justify-content:space-between;align-items:center;gap:12px;margin:4px 6px 12px}
+.plate .bar b{font-family:var(--c);font-weight:800;font-size:22px;letter-spacing:.05em;white-space:nowrap}
+.plate .bar span{font-family:var(--m);font-size:11.5px;opacity:.9;white-space:nowrap}
+.plate table{width:calc(100% - 12px);margin:0 6px;border-collapse:collapse;font-family:var(--m);font-size:13px}
+.plate td{border:1.2px solid rgba(20,24,27,.55);padding:6px 9px;vertical-align:top}
+.plate td:first-child{width:32%;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:#3b4248;font-weight:600}
+.plate td b{font-weight:600;font-size:14px}
+.plate .ce{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:10px 6px 0;font-family:var(--m);font-size:11px;color:#3b4248}
+.plate .ce i{font-style:normal;border:1.5px solid #3b4248;border-radius:2px;padding:1px 6px;font-weight:600;white-space:nowrap}
+
+/* nyitókép */
+.hero{background:var(--gr);color:#fff;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:32px 32px}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;padding-top:64px;padding-bottom:76px}
+.hero .tag{color:var(--hi)}
+.hero h1{font-size:64px;margin:20px 0 18px;line-height:.98}
+.hero h1 em{font-style:normal;color:#b9bec2;display:block;font-size:.5em;margin-top:12px;line-height:1.1;font-weight:600}
+.hero .lead{font-size:19px;color:#c2c7cb;max-width:540px}
+.hero .ctas{display:flex;gap:12px;margin:30px 0 34px;flex-wrap:wrap}
+.hero .facts{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #353a3e;max-width:560px}
+.hero .facts div{padding:16px 16px 0 0}
+.hero .facts b{display:block;font-family:var(--m);font-size:21px;font-weight:600}
+.hero .facts span{font-size:13.5px;color:#9aa1a6}
+.stage{position:relative;min-height:580px}
+.stage .motor{position:absolute;right:-140px;top:-70px;width:760px;max-width:none}
+.stage .plate{position:absolute;left:0;bottom:0;width:380px;z-index:1}
+.mcall{display:none}
+
+/* három terület */
+.areas{display:grid;grid-template-columns:repeat(3,1fr);border:1.5px solid var(--line)}
+.area{padding:28px 28px 30px;border-right:1.5px solid var(--line);display:flex;flex-direction:column;background:#fff;transition:background .15s}
+.area:last-child{border-right:0}
+.area:hover{background:var(--steel)}
+.area .no{font-family:var(--m);font-size:13px;font-weight:600;color:var(--acc)}
+.area .big{font-family:var(--m);font-size:22px;font-weight:600;margin:16px 0 18px;padding:14px 0;border-top:1px solid var(--line-2);border-bottom:1px solid var(--line-2)}
+.area h3{font-size:32px;margin-bottom:10px}
+.area p{color:var(--ink-2);font-size:16px;margin-bottom:16px}
+.area ul{list-style:none;font-size:14.5px;color:var(--ink-2);margin-bottom:18px}
+.area li{padding:5px 0;border-top:1px solid var(--line-2)}
+.area .go{margin-top:auto;font-weight:700;color:var(--acc);display:flex;gap:8px;align-items:center}
+.area .go svg{width:17px;height:17px}
+
+/* előválasztó */
+.sel{background:var(--steel)}
+.selbox{display:grid;grid-template-columns:420px 1fr;gap:24px;align-items:start}
+.inp{background:#fff;border:1.5px solid var(--line);border-radius:4px;padding:24px}
+.inp .f{padding:14px 0;border-bottom:1px solid var(--line-2)}
+.inp .f:first-child{padding-top:0}
+.inp label{display:flex;justify-content:space-between;font-weight:700;font-size:15px;margin-bottom:10px}
+.inp label output{font-family:var(--m);font-weight:600;color:var(--acc)}
+.inp input[type=range]{width:100%;accent-color:var(--acc)}
+.inp .hint{font-size:13px;color:var(--muted);margin-top:6px}
+.segs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.segs button{border:1.5px solid var(--line);background:#fff;border-radius:3px;padding:10px 6px 9px;cursor:pointer;font-weight:600;font-size:13.5px;display:flex;flex-direction:column;align-items:center;gap:6px;line-height:1.15}
+.segs button svg{width:56px;height:34px}
+.segs button[aria-pressed=true]{border-color:var(--acc);background:var(--acc-l);color:var(--acc-d)}
+.inp .tog{display:flex;justify-content:flex-start;align-items:center;gap:12px;cursor:pointer;font-weight:600;font-size:15px;margin:0}
+.tog input{width:20px;height:20px;accent-color:var(--acc)}
+.calc{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.calc div{background:var(--gr);color:#fff;border-radius:3px;padding:12px}
+.calc b{display:block;font-family:var(--m);font-size:16.5px;font-weight:600;white-space:nowrap}
+.calc span{font-size:12px;color:#9aa1a6}
+.res .hd{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:12px}
+.res .hd b{font-family:var(--c);font-weight:700;font-size:28px}
+.res .hd span{font-size:14px;color:var(--muted)}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.mp{padding:16px 18px 14px}
+.mp .bar{margin:2px 4px 10px;padding:7px 12px}
+.mp .bar b{font-size:18px;white-space:normal}
+.mp table{font-size:12.5px;width:calc(100% - 8px);margin:0 4px}
+.mp td{padding:5px 8px}
+.mp .act{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:12px 4px 2px}
+.mp .act a{font-weight:700;font-size:14px;color:var(--acc-d)}
+.stock{display:inline-flex;align-items:center;gap:6px;background:var(--hi);color:#1d1404;font-family:var(--m);font-size:11px;font-weight:600;border-radius:2px;padding:3px 8px;letter-spacing:.04em;white-space:nowrap}
+.none{background:#fff;border:1.5px dashed #b7bdc2;border-radius:4px;padding:24px}
+.none h3{font-size:28px;margin-bottom:8px}
+.none p{color:var(--ink-2);margin-bottom:16px}
+.disc{font-size:13.5px;color:var(--muted);margin-top:14px}
+
+/* raktár sáv */
+.stockband{background:var(--gr);color:#fff;overflow:hidden}
+.stockband .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.stockband .ph{position:relative;height:400px}
+.stockband .ph img{position:absolute;left:-60px;top:50%;transform:translateY(-50%);width:640px;max-width:none}
+.stockband h2{font-size:50px;margin:14px 0 18px}
+.stockband p{color:#c2c7cb;margin-bottom:14px}
+.stockband .tag{color:var(--hi)}
+.kv{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:22px 0 26px}
+.kv div{border:1px solid #3a4045;border-radius:3px;padding:12px 14px}
+.kv b{display:block;font-family:var(--m);font-size:17px;font-weight:600}
+.kv span{font-size:13px;color:#9aa1a6}
+
+/* kinematikai vázlat */
+.kin{color:var(--ink)}
+.kin .sh{stroke:currentColor;stroke-width:2.2;fill:none;stroke-linecap:round}
+.kin .gw{fill:#fff;stroke:currentColor;stroke-width:2}
+.kin .ac{fill:var(--acc);stroke:var(--acc)}
+.kin text{font-family:'IBM Plex Mono',monospace;font-size:9px;fill:var(--muted)}
+
+/* termékkörök */
+.cat{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.cc{border:1.5px solid var(--line);border-radius:4px;padding:20px;display:flex;flex-direction:column;background:#fff}
+.cc .ph{height:112px;display:grid;place-items:center;margin-bottom:12px;background:var(--steel);border-radius:3px}
+.cc .ph svg{height:96px;width:auto}
+.cc h3{font-size:26px;margin-bottom:10px}
+.cc ul{list-style:none;font-size:14.5px}
+.cc li{padding:5px 0;border-top:1px solid var(--line-2);display:flex;justify-content:space-between;gap:10px}
+.cc li a:hover{color:var(--acc)}
+.cc li small{font-family:var(--m);color:var(--muted);font-size:11.5px;white-space:nowrap}
+.cc .note{font-size:13.5px;color:var(--muted);margin-top:10px}
+
+/* rólunk */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.about h3{font-size:40px;margin:14px 0 16px}
+.about p{color:var(--ink-2);margin-bottom:14px}
+.tl{list-style:none;border-left:2px solid var(--line);padding-left:22px}
+.tl li{position:relative;padding:0 0 22px}
+.tl li::before{content:"";position:absolute;left:-29px;top:6px;width:12px;height:12px;background:var(--acc)}
+.tl b{font-family:var(--m);font-weight:600;color:var(--acc);font-size:14px}
+.tl p{margin:2px 0 0;color:var(--ink-2);font-size:15.5px}
+
+/* kapcsolat */
+.contact{background:var(--gr);color:#fff}
+.contact .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.contact h2{font-size:52px;margin:14px 0 26px}
+.contact .tag{color:var(--hi)}
+.people{display:grid;gap:10px}
+.person{display:grid;grid-template-columns:52px 1fr auto;gap:16px;align-items:center;border:1px solid #3a4045;border-radius:4px;padding:14px 16px}
+.person i{width:52px;height:52px;border-radius:50%;background:var(--gr-3);display:grid;place-items:center;font-style:normal;font-family:var(--c);font-weight:700;font-size:19px}
+.person b{display:block;font-weight:700;font-size:17px}
+.person span{font-size:13.5px;color:#9aa1a6}
+.person a{font-family:var(--m);font-weight:600;font-size:15px;color:var(--hi);white-space:nowrap}
+.cinfo{margin-top:20px;font-size:15.5px;color:#c2c7cb;display:grid;gap:6px}
+.cinfo b{color:#fff;font-weight:600}
+.fm{background:#fff;color:var(--ink);border-radius:4px;padding:28px}
+.fm h3{font-size:30px;margin-bottom:4px}
+.fm>p{color:var(--muted);font-size:15px;margin-bottom:12px}
+.fm label{display:block;font-weight:700;font-size:13.5px;margin:12px 0 6px}
+.fm input,.fm select,.fm textarea{width:100%;min-width:0;border:1.5px solid var(--line);border-radius:3px;background:#fff;padding:11px 13px;font-size:16px}
+.fm textarea{min-height:100px;resize:vertical}
+.fm .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fm .chips{display:flex;flex-wrap:wrap;gap:6px}
+.fm .chips button{height:38px;padding:0 13px;border-radius:3px;border:1.5px solid var(--line);background:#fff;font-weight:600;font-size:14px;cursor:pointer}
+.fm .chips button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.fm .btn{margin-top:16px;width:100%;justify-content:center}
+.fm .ok{display:none;margin-top:12px;background:var(--acc-l);color:var(--acc-d);border-radius:3px;padding:12px 14px;font-weight:600}
+.fm .ok.on{display:block}
+.upl{display:block;border:1.5px dashed #b7bdc2;border-radius:3px;padding:16px;text-align:center;font-size:14.5px;color:var(--muted);cursor:pointer;font-weight:400 !important;margin:0 !important}
+.upl b{color:var(--acc)}
+.upl input{display:none}
+footer{background:#0e1011;color:#8e959b;font-size:14px;padding:30px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+/* aloldal fej */
+.ph-head{background:var(--gr);color:#fff;padding:50px 0;position:relative;overflow:hidden}
+.ph-head::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:32px 32px}
+.ph-head .wrap{position:relative}
+.crumb{font-size:14px;color:#9aa1a6;margin-bottom:16px}.crumb a{color:var(--hi)}
+.ph-head h1{font-size:60px;max-width:900px}
+.ph-head p{font-size:19px;color:#c2c7cb;max-width:720px;margin-top:16px}
+
+/* tartomány-ábra */
+.spec{border:1.5px solid var(--line);border-radius:4px;padding:24px 26px;background:#fff}
+.spec .axis{display:grid;grid-template-columns:260px 1fr;gap:18px;font-family:var(--m);font-size:11.5px;color:var(--muted)}
+.spec .ticks{position:relative;height:18px}
+.spec .ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.srow{display:grid;grid-template-columns:260px 1fr;gap:18px;align-items:center;padding:9px 0;border-top:1px solid var(--line-2)}
+.srow b{font-weight:700;font-size:15px}
+.srow .tr{position:relative;height:22px;background:repeating-linear-gradient(90deg,var(--line-2) 0 1px,transparent 1px 20%)}
+.srow .tr i{position:absolute;top:3px;height:16px;border-radius:2px;background:var(--gr-3)}
+.srow .tr i.in small{left:auto;right:8px;color:#fff;margin:0}
+.srow .tr i small{position:absolute;left:100%;margin-left:8px;white-space:nowrap;font-family:var(--m);font-style:normal;font-size:11.5px;color:var(--muted);top:0}
+.stabs{display:flex;gap:6px;margin-bottom:16px}
+.stabs button{height:40px;padding:0 16px;border-radius:3px;border:1.5px solid var(--line);background:#fff;font-weight:700;font-size:14.5px;cursor:pointer}
+.stabs button[aria-pressed=true]{background:var(--gr);border-color:var(--gr);color:#fff}
+.tcards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.tc{border:1.5px solid var(--line);border-radius:4px;overflow:hidden;display:flex;flex-direction:column;background:#fff}
+.tc .ph{height:150px;display:grid;place-items:center;background:var(--steel);border-bottom:1px solid var(--line-2);position:relative}
+.tc .ph svg{height:118px;width:auto}
+.tc .ph .stock{position:absolute;left:12px;top:12px}
+.tc .in{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}
+.tc h3{font-size:25px;margin-bottom:8px}
+.tc p{font-size:15px;color:var(--ink-2);margin-bottom:12px}
+.tc dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:14px;margin-bottom:14px}
+.tc dt{color:var(--muted)}
+.tc dd{font-family:var(--m);font-weight:600;font-size:13px}
+.tc .go{margin-top:auto;font-weight:700;color:var(--acc);font-size:15px}
+
+/* termékoldal */
+.ptop{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:start}
+.ptop .img{border:1.5px solid var(--line);border-radius:4px;overflow:hidden;height:440px;background:linear-gradient(180deg,#fff,#eef0f1);display:grid;place-items:center}
+.ptop .img img{width:112%;max-width:none}
+.ptop h1{font-size:58px;margin:12px 0 16px}
+.ptop .lead2{font-size:18px;color:var(--ink-2)}
+.ptop .ctas{display:flex;gap:10px;margin:24px 0 10px;flex-wrap:wrap}
+.dl{list-style:none;margin-top:10px}
+.dl li{display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--line-2)}
+.dl i{width:36px;height:44px;border-radius:2px;background:var(--steel-2);font-style:normal;font-family:var(--m);font-size:10.5px;font-weight:600;display:grid;place-items:end center;padding-bottom:5px;color:var(--ink-2)}
+.dl b{font-weight:600;font-size:15.5px}
+.dl span span{font-family:var(--m);font-size:12px;color:var(--muted)}
+.dl a{font-weight:700;color:var(--acc);font-size:14.5px;white-space:nowrap}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.box{border:1.5px solid var(--line);border-radius:4px;padding:26px}
+.box h3{font-size:28px;margin-bottom:12px}
+.rel{display:flex;gap:12px;margin-top:6px}
+.rel a{flex:1;border:1.5px solid var(--line);border-radius:4px;padding:12px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+.rel a:hover{border-color:var(--ink)}
+.rel svg{height:64px;width:auto}
+.rel b{font-size:14.5px}
+
+/* javítás */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);border-top:3px solid var(--ink)}
+.steps div{padding:20px 22px 0 0}
+.steps b{font-family:var(--m);font-weight:600;color:var(--acc);font-size:14px}
+.steps h4{font-size:25px;margin:8px 0}
+.steps p{font-size:15.5px;color:var(--ink-2)}
+.rep{display:grid;grid-template-columns:.85fr 1.15fr;gap:32px;align-items:start;margin-top:56px}
+.rep aside{background:var(--gr);color:#fff;border-radius:4px;padding:28px}
+.rep aside h3{font-size:30px;margin-bottom:12px}
+.rep aside li{list-style:none;padding:12px 0;border-top:1px solid #3a4045;color:#c2c7cb;font-size:15.5px}
+.rep aside li b{color:#fff}
+.rep .fm{border:1.5px solid var(--line)}
+
+/* szállítószalag */
+.conv{display:grid;grid-template-columns:1.3fr .7fr;gap:28px;align-items:stretch}
+.conv .draw{background:#fff;border:1.5px solid var(--line);border-radius:4px;padding:18px}
+.conv .draw>svg{width:100%;height:auto;display:block}
+.hot{cursor:pointer}
+.hot circle.b{fill:var(--gr)}
+.hot.on circle.b{fill:var(--acc)}
+.hot text{fill:#fff;font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:13px;pointer-events:none}
+.part{background:var(--gr);color:#fff;border-radius:4px;padding:26px;display:flex;flex-direction:column}
+.part .no{font-family:var(--m);color:var(--hi);font-weight:600;font-size:13px}
+.part h3{font-size:32px;margin:8px 0 14px}
+.part dl{display:grid;gap:12px}
+.part dt{font-family:var(--m);font-size:11.5px;color:#9aa1a6;letter-spacing:.06em;text-transform:uppercase}
+.part dd{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.part dd span{border:1px solid #474e55;border-radius:2px;padding:4px 10px;font-size:14px}
+.part .btn{margin-top:auto;align-self:flex-start}
+.plist{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.plist button{height:38px;padding:0 13px;border-radius:3px;border:1.5px solid var(--line);background:#fff;font-weight:600;font-size:14px;cursor:pointer}
+.plist button[aria-pressed=true]{background:var(--gr);color:#fff;border-color:var(--gr)}
+
+@media (max-width:1100px){
+  .hero .wrap{grid-template-columns:1fr}
+  .stage{min-height:400px;max-width:760px;width:100%;margin:0 auto}.stage .motor{right:-40px;top:-100px;width:600px}.stage .plate{width:360px}
+  .cat{grid-template-columns:repeat(2,1fr)}
+  .selbox{grid-template-columns:1fr}
+  .tcards{grid-template-columns:repeat(2,1fr)}
+  .top nav a{padding:9px 8px;font-size:14.5px}
+}
+@media (max-width:960px){.top .call{display:none}}
+@media (max-width:820px){
+  body{font-size:16px}
+  .wrap{padding:0 16px}
+  .util{display:none}
+  .top .wrap{height:62px;gap:10px}
+  .logo svg{width:28px;height:28px}.logo b{font-size:21px}.logo small{font-size:9.5px}
+  .top nav,.top .call{display:none}
+  .burger{display:inline-flex;margin-left:auto;align-items:center;gap:8px;height:42px;padding:0 14px;border-radius:3px;border:1.5px solid #3a4148;background:transparent;color:#fff;font-weight:700;font-size:15px;cursor:pointer}
+  .burger svg{width:18px;height:18px}
+  .top.open nav{display:flex;flex-direction:column;position:absolute;left:0;right:0;top:62px;background:var(--gr);padding:10px 16px 16px;border-bottom:1px solid #2c3034}
+  .top.open nav a{padding:13px 10px;font-size:17px}
+  .sec{padding:60px 0}
+  .sec-h{grid-template-columns:1fr;gap:12px;margin-bottom:26px}
+  .sec-h h2{font-size:38px}
+  .sec-h p{font-size:16.5px}
+  .hero .wrap{display:flex;flex-direction:column;padding-top:18px;padding-bottom:48px;gap:20px;align-items:stretch}
+  .stage{order:-1;min-height:0;display:flex;flex-direction:column}
+  .stage .motor{position:static;width:118%;margin:-6px -9% -40px;order:-1}
+  .hero .plate .bar span{display:none}
+  .stage .plate{position:relative;width:100%}
+  .mcall{display:flex;margin:14px 6px 2px;justify-content:center}
+  .hero h1{font-size:42px;margin:12px 0 14px}
+  .hero .lead{font-size:16.5px}
+  .hero .ctas{margin:22px 0 24px}.hero .ctas .btn{flex:1;justify-content:center;padding:0 12px}
+  .hero .facts b{font-size:16px}.hero .facts span{font-size:12px}
+  .areas{grid-template-columns:1fr}
+  .area{border-right:0;border-bottom:1.5px solid var(--line)}
+  .inp{padding:18px}
+  .segs button{font-size:12.5px}
+  .cards{grid-template-columns:1fr}
+  .stockband .wrap{grid-template-columns:1fr;gap:10px}
+  .stockband .ph{height:250px}.stockband .ph img{left:50%;transform:translate(-50%,-50%);width:440px}
+  .stockband h2{font-size:38px}
+  .cat{grid-template-columns:1fr}
+  .about{grid-template-columns:1fr;gap:30px}
+  .contact .wrap{grid-template-columns:1fr;gap:30px}
+  .contact h2{font-size:40px}
+  .person{grid-template-columns:44px 1fr;gap:12px}.person i{width:44px;height:44px}
+  .person a{grid-column:2}
+  .fm{padding:20px}.fm .two{grid-template-columns:1fr}
+  .ph-head{padding:30px 0}
+  .ph-head h1{font-size:40px}.ph-head p{font-size:16.5px}
+  .spec{padding:16px}
+  .spec .axis{grid-template-columns:1fr}.spec .axis>span:first-child{display:none}
+  .srow{grid-template-columns:1fr;gap:6px}
+  .srow .tr i small{display:none}.srow .tr i.in small{display:block}
+  .tcards{grid-template-columns:1fr}
+  .ptop{grid-template-columns:1fr;gap:24px}
+  .ptop .img{height:260px}
+  .ptop h1{font-size:40px}
+  .two-col{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr;gap:0 16px}
+  .steps div{padding:16px 0}
+  .rep{grid-template-columns:1fr}
+  .conv{grid-template-columns:1fr}
+  .dl li{grid-template-columns:36px 1fr;gap:10px}.dl a{grid-column:2}
+}
+</style>
+</head>
+<body>
+<div class="demo-bar" role="note"><div class="demo-bar-inner"><span class="demo-bar-tag">Iparági demó</span><p class="demo-bar-text"><strong>ProjectEdge demó</strong> — a Vámos Hajtástechnika Kft. kitalált cég, nem valós ügyfél. Hajtástechnikai forgalmazó oldala hajtómű-előválasztóval és szállítószalag-rajzzal.</p><p class="demo-bar-text short"><strong>ProjectEdge demó</strong> — kitalált cég</p><a class="demo-bar-link" href="/munkak?munka=vamos-hajtastechnika#munka-valaszto"><span class="demo-bar-arrow" aria-hidden="true"></span><span class="demo-bar-link-long">Vissza a munkákhoz</span><span class="demo-bar-link-short">Munkák</span></a></div></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-logo" viewBox="0 0 48 48"><rect x="4" y="4" width="40" height="40" rx="3" fill="#c8501e"/><path d="M13 13h6l5 15 5-15h6l-8 22h-6z" fill="#fff"/></symbol>
+</svg>
+
+<div class="util"><div class="wrap">
+  <a href="tel:+3622555461">+36 22 555 461</a><a href="tel:+3622555462">+36 22 555 462</a><a href="mailto:ajanlat@vamoshajtas.hu">ajanlat@vamoshajtas.hu</a>
+  <span class="r">8000 Székesfehérvár, Malomkő utca 6. · hétköznap 7–16</span>
+</div></div>
+<header class="top" id="top">
+  <div class="wrap">
+    <a href="#/" class="logo"><svg><use href="#i-logo"/></svg><span><b>VÁMOS</b><small>HAJTÁSTECHNIKA KFT. · SZÉKESFEHÉRVÁR</small></span></a>
+    <nav id="nav"><a href="#/hajtomuvek">Hajtóművek</a><a href="#/?s=termekkorok">Motorok, kapcsolók</a><a href="#/szallitoszalagok">Szállítószalag-elemek</a><a href="#/javitas">Javítás</a><a href="#/?s=kapcsolat">Kapcsolat</a></nav>
+    <a class="btn btn-b call" href="#/?s=valaszto">Hajtómű-előválasztó</a>
+    <button class="burger" type="button" id="burger" aria-expanded="false"><svg><use href="#i-menu"/></svg>Menü</button>
+  </div>
+</header>
+
+<main>
+<!-- ============ FŐOLDAL ============ -->
+<div class="page" data-p="/">
+  <section class="hero">
+    <div class="wrap">
+      <div class="txt">
+        <div class="tag">Hajtástechnika · Szállítószalag-elemek · Hajtóműjavítás</div>
+        <h1>Hajtóművek, villanymotorok és szállítószalag-elemek <em>Forgalmazás, raktári csigahajtóművek, hajtóműjavítás</em></h1>
+        <p class="lead">Hajtóműveket, villanymotorokat, tengelykapcsolókat és szállítószalag-építőelemeket forgalmazunk, ipari hajtóműveket javítunk. A hajtást a helyszíni felmérés alapján választjuk ki; a csigahajtóműveket a 90-es nagyságig raktárról szállítjuk.</p>
+        <div class="ctas">
+          <a class="btn btn-b" href="#/?s=valaszto">Hajtómű-előválasztó <svg><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-o" href="#/javitas">Hajtóműjavítás</a>
+        </div>
+        <div class="facts"><div><b>2011</b><span>óta forgalmazunk</span></div><div><b>CS 090-ig</b><span>csigahajtómű raktárról</span></div><div><b>7 család</b><span>hajtómű, 0,12–200 kW</span></div></div>
+      </div>
+      <div class="stage">
+        <img class="motor" src="/demo/vamos-hajtastechnika/assets/hajtomotor-hat.webp" alt="Csigahajtóműves villanymotor alumínium hajtóműházzal" width="1400" height="1050">
+        <div class="plate">
+          <span class="rv2 r1"></span><span class="rv2 r2"></span><span class="rv2 r3"></span><span class="rv2 r4"></span>
+          <div class="bar"><b>VÁMOS KFT.</b><span>SZÉKESFEHÉRVÁR · HU</span></div>
+          <table>
+            <tr><td>Típus</td><td><b>Hajtástechnika</b></td></tr>
+            <tr><td>Szerviz</td><td>ipari hajtóművek javítása, alkatrész</td></tr>
+            <tr><td>Raktár</td><td>csigahajtómű CS 090-ig</td></tr>
+            <tr><td>Gyártva</td><td><b>2011</b> óta</td></tr>
+            <tr><td>Tel.</td><td><b>+36 22 555 461</b></td></tr>
+          </table>
+          <div class="ce"><span>Székesfehérvár, Malomkő u. 6.</span><i>IEC · 50 Hz</i></div>
+          <a class="btn btn-b mcall" href="tel:+3622555461"><svg><use href="#i-phone"/></svg>Hívás: +36 22 555 461</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-h"><div><div class="tag">Tevékenység</div><h2>Forgalmazás, szalagelemek, javítás</h2></div><p>A hajtást több gyártó kínálatából választjuk ki: teljesítmény, áttétel, beépítési hely és szállítási határidő alapján.</p></div>
+      <div class="areas">
+        <a class="area" href="#/hajtomuvek"><span class="no">01</span><div class="big">0,12–200 kW</div><h3>Hajtástechnika</h3><p>Hajtóművek, villanymotorok, tengelykapcsolók és frekvenciaváltók.</p><ul><li>7 hajtómű-család</li><li>Villanymotorok 0,12–315 kW, IEC méretek</li><li>Rugalmas és fogazott tengelykapcsolók</li></ul><span class="go">Hajtóművek <svg><use href="#i-arrow"/></svg></span></a>
+        <a class="area" href="#/szallitoszalagok"><span class="no">02</span><div class="big">dob · görgő · bak</div><h3>Szállítószalag-elemek</h3><p>Meghajtó és fordító dobok, görgők, görgőtartó bakok, hevedertisztítók. Szállítópályát is építünk.</p><ul><li>Dobmotor, fordító dob</li><li>Alátámasztó görgők egyedi hosszban is</li><li>Önbeálló görgőtartó bakok</li></ul><span class="go">Szalagelemek <svg><use href="#i-arrow"/></svg></span></a>
+        <a class="area" href="#/javitas"><span class="no">03</span><div class="big">javítás vagy csere</div><h3>Hajtóműjavítás</h3><p>Ipari hajtóművek javítása és tartalék alkatrészek. Ha a javítás nem gazdaságos, csatlakozó méretben azonos cserét adunk raktárról.</p><ul><li>Hibabejelentés típustábla-adatokkal</li><li>Tartalék alkatrészek</li><li>Csere azonos peremmel és tengellyel</li></ul><span class="go">Hibabejelentés <svg><use href="#i-arrow"/></svg></span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sel" id="valaszto">
+    <div class="wrap">
+      <div class="sec-h"><div><div class="tag">Előválasztás</div><h2>Hajtómű-előválasztó</h2></div><p>Adja meg a motor teljesítményét, a szükséges kimenő fordulatot és a tengelyek helyzetét. Az oldal kiszámolja az áttételt és a nyomatékot, és megmutatja a szóba jöhető hajtómű-családokat.</p></div>
+      <div class="selbox">
+        <div class="inp">
+          <div class="f"><label for="sP">Motor teljesítménye <output id="oP">1,5 kW</output></label><input type="range" id="sP" min="0" max="26" value="7"><div class="hint">IEC teljesítménylépcsők, 0,12–200 kW</div></div>
+          <div class="f"><label for="sN">Kimenő fordulat <output id="oN">60 /min</output></label><input type="range" id="sN" min="0" max="100" value="59"><div class="hint">1400 /min fordulatú (4 pólusú) motorral számolva</div></div>
+          <div class="f"><label>A tengelyek helyzete</label>
+            <div class="segs" id="sAx"></div></div>
+          <div class="f" style="border-bottom:0;padding-bottom:0"><label class="tog"><input type="checkbox" id="sV"> Üzem közben állítható fordulat kell</label></div>
+          <div class="calc"><div><b id="cI">23,3</b><span>áttétel (i)</span></div><div><b id="cM">≈ 239 Nm</b><span>kimenő nyomaték*</span></div><div><b id="cN">60 /min</b><span>kimenő fordulat</span></div></div>
+          <div class="disc">* M = 9550 · P / n, hatásfok és üzemi tényező nélkül.</div>
+        </div>
+        <div class="res">
+          <div class="hd"><b id="rT"></b><span>tájékoztató előválasztás</span></div>
+          <div class="cards" id="rC"></div>
+          <p class="disc">A végleges típust a terhelés, az üzemi tényező, a beépítési hely és a helyszíni felmérés alapján választjuk ki. Más gyártó hajtóművének beszerzését is vállaljuk.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec stockband">
+    <div class="wrap">
+      <div class="ph"><img src="/demo/vamos-hajtastechnika/assets/hajtomotor.webp" alt="Csigahajtóműves motor" loading="lazy" width="1400" height="1050"></div>
+      <div>
+        <div class="tag">Raktárkészlet</div>
+        <h2>Csigahajtóművek a 90-es nagyságig raktárról</h2>
+        <p>A CS csigahajtómű-sorozatból a 30-astól a 90-es nagyságig a leggyakoribb áttételekkel tartunk készletet, motorral és motor nélkül.</p>
+        <p>A hajtóművek IEC-peremmel és szabványos csőtengely-átmérővel készülnek, így a piacon elterjedt csigahajtóművek helyére a legtöbb esetben átalakítás nélkül beépíthetők.</p>
+        <div class="kv"><div><b>0,12–7,5 kW</b><span>teljesítmény</span></div><div><b>i = 7,5–100</b><span>áttétel</span></div><div><b>Csőtengelyes</b><span>kivitel</span></div><div><b>Tengely, perem, nyomatékkar</b><span>kiegészítők</span></div></div>
+        <a class="btn btn-w" href="#/csigahajtomuvek">Csigahajtóművek <svg><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="termekkorok">
+    <div class="wrap">
+      <div class="sec-h"><div><div class="tag">Termékkörök</div><h2>Termékkörök</h2></div><p>A rajzok a tengelyek elrendezését mutatják. Minden termékhez gyártói katalógust küldünk, és ajánlatot adunk.</p></div>
+      <div class="cat" id="cat"></div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:0" id="rolunk">
+    <div class="wrap about">
+      <div>
+        <div class="tag">A cégről</div>
+        <h3>A cégről</h3>
+        <p>A Vámos Hajtástechnika Kft. 2011 óta forgalmaz hajtástechnikai termékeket, javít ipari hajtóműveket, és forgalmaz szállítószalag-építőelemeket.</p>
+        <p>Több európai gyártó termékeit forgalmazzuk; a hajtást teljesítmény, műszaki tartalom, ár és szállítási határidő szerint választjuk ki. Az ügyfeleink főleg élelmiszeripari, logisztikai és építőanyag-ipari üzemek.</p>
+      </div>
+      <ul class="tl">
+        <li><b>2011</b><p>A cég megalakul, hajtóművek és villanymotorok forgalmazása.</p></li>
+        <li><b>2014</b><p>Saját raktár: csigahajtóművek a 90-es nagyságig.</p></li>
+        <li><b>2018</b><p>Hajtóműjavító műhely, tartalék alkatrészek.</p></li>
+        <li><b>Ma</b><p>Hajtóművek, motorok, tengelykapcsolók és szállítószalag-elemek, helyszíni felméréssel.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec contact" id="kapcsolat">
+    <div class="wrap">
+      <div>
+        <div class="tag">Kapcsolat</div>
+        <h2>Kapcsolat</h2>
+        <div class="people">
+          <div class="person"><i>RG</i><div><b>Rácz Gergely</b><span>értékesítés, ajánlatok</span></div><a href="tel:+3622555461">+36 22 555 461</a></div>
+          <div class="person"><i>KD</i><div><b>Kelemen Dóra</b><span>javítás, alkatrész</span></div><a href="tel:+3622555462">+36 22 555 462</a></div>
+        </div>
+        <div class="cinfo"><span><b>E-mail:</b> ajanlat@vamoshajtas.hu</span><span><b>Cím:</b> 8000 Székesfehérvár, Malomkő utca 6.</span><span><b>Nyitvatartás:</b> hétköznap 7–16 óráig</span></div>
+      </div>
+      <form class="fm" id="form">
+        <h3>Ajánlatkérés</h3>
+        <p>Írja le a feladatot; ha van, a típustábla adatait is.</p>
+        <div class="chips" id="topic"><button type="button" aria-pressed="true">Hajtómű, motor</button><button type="button" aria-pressed="false">Javítás</button><button type="button" aria-pressed="false">Szállítószalag</button><button type="button" aria-pressed="false">Helyszíni felmérés</button></div>
+        <div class="two"><div><label for="fN">Név</label><input id="fN" required autocomplete="name"></div><div><label for="fC">Cég</label><input id="fC" autocomplete="organization"></div></div>
+        <div class="two"><div><label for="fT">Telefon</label><input id="fT" type="tel" placeholder="+36" autocomplete="tel"></div><div><label for="fE">E-mail</label><input id="fE" type="email" required autocomplete="email"></div></div>
+        <label for="fMsg">Feladat</label><textarea id="fMsg" placeholder="Például: szállítószalag hajtása, 1,5 kW, kb. 60 /min kimenő fordulat"></textarea>
+        <button class="btn btn-b" type="submit">Küldés <svg><use href="#i-arrow"/></svg></button>
+        <div class="ok">Köszönjük, megkaptuk. Egy munkanapon belül válaszolunk.</div>
+      </form>
+    </div>
+  </section>
+</div>
+
+<!-- ============ HAJTÓMŰVEK ============ -->
+<div class="page" data-p="/hajtomuvek">
+  <section class="ph-head"><div class="wrap">
+    <div class="crumb"><a href="#/">Főoldal</a> / Hajtóművek</div>
+    <h1>Hajtóművek</h1>
+    <p>Hét hajtómű-család 0,12-től 200 kW-ig. Az ábrán látszik, melyik család mekkora teljesítményre és áttételre készül; a kártyákon a tengelyek elrendezése és a sorozat adatai.</p>
+  </div></section>
+  <section class="sec" style="padding-top:60px">
+    <div class="wrap">
+      <div class="stabs" id="stabs"><button type="button" aria-pressed="true" data-k="kw">Teljesítmény (kW)</button><button type="button" aria-pressed="false" data-k="i">Áttétel (i)</button></div>
+      <div class="spec"><div class="axis"><span></span><div class="ticks" id="ticks"></div></div><div id="spec"></div></div>
+      <div class="tcards" id="tcards" style="margin-top:40px"></div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ CSIGAHAJTÓMŰ ============ -->
+<div class="page" data-p="/csigahajtomuvek">
+  <section class="sec" style="padding-top:44px">
+    <div class="wrap">
+      <div class="crumb" style="color:var(--muted)"><a href="#/" style="color:var(--acc)">Főoldal</a> / <a href="#/hajtomuvek" style="color:var(--acc)">Hajtóművek</a> / Csigahajtóművek</div>
+      <div class="ptop">
+        <div class="img"><img src="/demo/vamos-hajtastechnika/assets/hajtomotor.webp" alt="CS 063-as csigahajtómű IEC 71-es motorral" loading="lazy" width="1400" height="1050"></div>
+        <div>
+          <span class="stock">● RAKTÁRON · CS 090-IG</span>
+          <h1>Csigahajtóművek</h1>
+          <p class="lead2">Merőleges tengelyű hajtómű, egy fokozatban nagy áttétellel. Szállítószalagok, keverők, adagolók és kapuk hajtására. Az CS sorozatot a 90-es nagyságig raktárról szállítjuk, motorral vagy IEC-peremmel motor nélkül.</p>
+          <div class="plate mp" style="margin-top:22px">
+            <span class="rv2 r1"></span><span class="rv2 r2"></span><span class="rv2 r3"></span><span class="rv2 r4"></span>
+            <div class="bar"><b>CSIGAHAJTÓMŰ</b><span>CS 030–110</span></div>
+            <table><tr><td>Teljesítmény</td><td><b>0,12–7,5 kW</b></td></tr><tr><td>Áttétel</td><td><b>i = 7,5–100</b></td></tr><tr><td>Kivitel</td><td>csőtengelyes, merőleges tengelyek</td></tr><tr><td>Kiegészítők</td><td>kihajtó tengely, felfogató perem, nyomatékkar</td></tr></table>
+          </div>
+          <div class="ctas"><a class="btn btn-b" href="#/?s=kapcsolat" data-pre="Ajánlatot kérek CS csigahajtóműre (nagyság, áttétel, motor):">Ajánlatot kérek <svg><use href="#i-arrow"/></svg></a><a class="btn btn-o" href="#/?s=valaszto">Előválasztó</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="sec" style="background:var(--steel)">
+    <div class="wrap two-col">
+      <div class="box" style="background:#fff">
+        <h3>Katalógusok</h3>
+        <p style="color:var(--ink-2);font-size:15px">A katalógust e-mailben küldjük; a gomb kitölti a kérést.</p>
+        <ul class="dl">
+          <li><i>PDF</i><span><b>CS csigahajtóművek, katalógus</b><br><span>1,2 MB</span></span><a href="#/?s=kapcsolat" data-pre="Kérem e-mailben: CS csigahajtóművek, katalógus.">Kérem e-mailben</a></li>
+          <li><i>PDF</i><span><b>CS méretlapok, 30–110</b><br><span>2,6 MB</span></span><a href="#/?s=kapcsolat" data-pre="Kérem e-mailben: CS méretlapok, 30–110.">Kérem e-mailben</a></li>
+          <li><i>PDF</i><span><b>Kiegészítők: tengely, perem, nyomatékkar</b><br><span>0,8 MB</span></span><a href="#/?s=kapcsolat" data-pre="Kérem e-mailben: CS kiegészítők katalógusa.">Kérem e-mailben</a></li>
+          <li><i>PDF</i><span><b>Kenőanyag- és beépítési útmutató</b><br><span>0,5 MB</span></span><a href="#/?s=kapcsolat" data-pre="Kérem e-mailben: kenőanyag- és beépítési útmutató.">Kérem e-mailben</a></li>
+        </ul>
+      </div>
+      <div class="box" style="background:#fff">
+        <h3>Csere meghibásodott hajtómű helyett</h3>
+        <p style="color:var(--ink-2);margin-bottom:14px">A CS hajtóművek IEC-perme és csőtengely-átmérője a piacon elterjedt csigahajtóművekével azonos. Küldje el a régi hajtómű típustáblájának fotóját, és megnézzük, van-e raktári csere, vagy a javítás a gazdaságosabb.</p>
+        <a class="btn btn-b" href="#/javitas">Javítás vagy csere <svg><use href="#i-arrow"/></svg></a>
+        <h3 style="margin-top:28px">Kapcsolódó termékek</h3>
+        <div class="rel" id="rel"></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ JAVÍTÁS ============ -->
+<div class="page" data-p="/javitas">
+  <section class="ph-head"><div class="wrap">
+    <div class="crumb"><a href="#/">Főoldal</a> / Javítás</div>
+    <h1>Ipari hajtóművek javítása</h1>
+    <p>Javítás, tartalék alkatrészek, és ha a javítás nem gazdaságos, csatlakozó méretben azonos csere raktárról. Küldje el a típustábla adatait, és visszahívjuk.</p>
+  </div></section>
+  <section class="sec" style="padding-top:60px">
+    <div class="wrap">
+      <div class="steps">
+        <div><b>01</b><h4>Bejelentés</h4><p>Telefonon vagy az űrlapon, a típustábla adataival és a hiba leírásával.</p></div>
+        <div><b>02</b><h4>Bevizsgálás</h4><p>A műhelyben szétszereljük a hajtóművet, és megállapítjuk a hiba okát.</p></div>
+        <div><b>03</b><h4>Javítás vagy csere</h4><p>Árajánlat a javításra, vagy raktári csere, ha az gyorsabb vagy olcsóbb.</p></div>
+        <div><b>04</b><h4>Átadás</h4><p>A javított vagy új hajtóművet átadjuk, kérésre visszaszereljük.</p></div>
+      </div>
+      <div class="rep">
+        <aside>
+          <h3>Amit vállalunk</h3>
+          <ul><li><b>Ipari hajtóművek javítása</b>, a forgalmazott és más gyártók hajtóműveinél.</li><li><b>Tartalék alkatrészek</b>: csapágy, tömítés, csigakerék-pár.</li><li><b>Csere</b> csatlakozó méretben azonos hajtóművel.</li><li><b>Helyszíni felmérés</b>, ha a hajtást újra kell tervezni.</li><li><b>+36 22 555 462</b> · ajanlat@vamoshajtas.hu</li></ul>
+        </aside>
+        <form class="fm" id="repform">
+          <h3>Hibabejelentés</h3>
+          <p>A típustábla adataiból látjuk, milyen hajtóműről van szó.</p>
+          <div class="two"><div><label for="rG">Gyártó (a típustábláról)</label><input id="rG" placeholder="ha olvasható"></div><div><label for="rTy">Típus (a típustábláról)</label><input id="rTy" placeholder="pl. 63-as, i = 30"></div></div>
+          <label>A hiba jellege (több is lehet)</label>
+          <div class="chips"><button type="button" aria-pressed="true">Zajos</button><button type="button" aria-pressed="false">Olajfolyás</button><button type="button" aria-pressed="false">Melegszik</button><button type="button" aria-pressed="false">Kotyog, holtjáték</button><button type="button" aria-pressed="false">Nem forog</button><button type="button" aria-pressed="false">Tengelytörés</button></div>
+          <label>A típustábla fotója</label><label class="upl" id="upl"><input type="file" accept="image/*" id="rFile"><span><b>Fotó kiválasztása</b> · telefonról is</span></label>
+          <div class="two"><div><label for="rCeg">Cég, telephely</label><input id="rCeg" required></div><div><label for="rTel">Telefon</label><input id="rTel" type="tel" placeholder="+36" required></div></div>
+          <label for="rMegj">Megjegyzés</label><textarea id="rMegj" placeholder="Például: két hete zajos, a gépsor jelenleg áll"></textarea>
+          <button class="btn btn-b" type="submit">Bejelentés küldése <svg><use href="#i-arrow"/></svg></button>
+          <div class="ok">Köszönjük, megkaptuk a bejelentést. Egy munkanapon belül visszahívjuk.</div>
+        </form>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ SZÁLLÍTÓSZALAG ============ -->
+<div class="page" data-p="/szallitoszalagok">
+  <section class="ph-head"><div class="wrap">
+    <div class="crumb"><a href="#/">Főoldal</a> / Szállítószalag-elemek</div>
+    <h1>Szállítószalagok és görgős pályák építőelemei</h1>
+    <p>Meghajtó és fordító dobok, szállítószalag-görgők, görgőtartó bakok és hevedertisztítók. A rajzon a számokra kattintva látszanak a változatok.</p>
+  </div></section>
+  <section class="sec" style="padding-top:60px">
+    <div class="wrap">
+      <div class="conv">
+        <div class="draw"><svg id="convSvg" viewBox="0 0 760 305" role="img" aria-label="Szállítószalag felépítése"></svg>
+          <div class="plist" id="plist"></div></div>
+        <div class="part" id="part"></div>
+      </div>
+      <div class="box" style="margin-top:28px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;background:var(--steel)">
+        <div><h3 style="margin-bottom:6px">Szállítópálya építése</h3><p style="color:var(--ink-2)">Teljes szállítópályát is építünk a hajtástól a görgőkig, helyszíni felmérés alapján.</p></div>
+        <a class="btn btn-b" href="#/?s=kapcsolat" data-pre="Szállítópálya építéséről érdeklődnék (hossz, szállított anyag, teljesítmény):" data-topic="3">Felmérést kérek <svg><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="wrap"><span>Vámos Hajtástechnika Kft. · 8000 Székesfehérvár, Malomkő utca 6. · ajanlat@vamoshajtas.hu</span><span>Hétköznap 7–16 óráig</span></div></footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const fmtN = (v, d = 1) => (Math.round(v * 10 ** d) / 10 ** d).toString().replace('.', ',');
+
+/* kinematikai vázlatok: tengely = vonal, fogaskerék = téglalap, merőleges tengely = kör kereszttel */
+const K = {
+  csiga: `<path class="sh" d="M6 26H118"/><rect class="gw" x="38" y="17" width="44" height="18" rx="2"/><path class="sh" d="M44 35l6-18M54 35l6-18M64 35l6-18M74 35l6-18" style="stroke-width:1.4"/><circle class="gw" cx="60" cy="62" r="24"/><circle class="gw" cx="60" cy="62" r="6"/><path class="sh" d="M56 58l8 8M64 58l-8 8"/><text x="6" y="18">BE</text><text x="92" y="88">KI ⊥</text>`,
+  egyenes: `<path class="sh" d="M6 34H38M80 34H118M34 62H86"/><rect class="gw" x="34" y="26" width="8" height="16"/><rect class="gw" x="34" y="42" width="8" height="34"/><rect class="gw" x="76" y="54" width="8" height="16"/><rect class="gw" x="76" y="17" width="8" height="37"/><text x="6" y="26">BE</text><text x="100" y="26">KI</text>`,
+  lapos: `<path class="sh" d="M6 22H50M34 48H86"/><path class="sh" d="M78 70H118M78 82H118"/><rect class="gw" x="44" y="14" width="8" height="16"/><rect class="gw" x="44" y="30" width="8" height="30"/><rect class="gw" x="76" y="40" width="8" height="16"/><rect class="gw" x="76" y="56" width="8" height="40"/><text x="6" y="14">BE</text><text x="96" y="64">KI ⌀</text>`,
+  kup: `<path class="sh" d="M6 30H52M76 44V92"/><path class="gw" d="M50 18L60 24V36L50 42Z"/><path class="gw" d="M62 40H90L84 50H68Z"/><text x="6" y="22">BE</text><text x="82" y="90">KI</text>`,
+  bolygo: `<path class="sh" d="M6 50H46M74 50H118M50 30H70M50 70H70"/><rect class="gw" x="42" y="40" width="8" height="20"/><rect class="gw" x="56" y="20" width="8" height="18"/><rect class="gw" x="56" y="62" width="8" height="18"/><path class="sh" d="M50 12H84V88H50" style="stroke-width:2"/><path class="sh" d="M70 30V70H74"/><text x="6" y="42">BE</text><text x="100" y="42">KI</text>`,
+  szog: `<path class="sh" d="M6 46H60M74 6V40M74 60V94"/><path class="gw" d="M58 34L68 40V52L58 58Z"/><path class="gw" d="M66 30H82L80 38H68Z"/><path class="gw" d="M66 62H82L80 54H68Z"/><text x="6" y="38">BE</text><text x="82" y="14">KI</text><text x="82" y="92">KI</text>`,
+  var: `<path class="sh" d="M6 30H58M62 70H118"/><path class="gw" d="M40 16L56 26V34L40 44Z"/><path class="gw" d="M80 56L64 66V74L80 84Z"/><path class="sh" d="M50 20L72 60M50 40L72 80" style="stroke-width:1.4"/><path class="sh" d="M28 92L96 8" style="stroke:var(--acc);stroke-width:1.6"/><path class="ac" d="M96 8l-9 3 5 5z"/><text x="6" y="22">BE</text><text x="100" y="62">KI</text>`,
+  motor: `<path class="sh" d="M86 50H118"/><circle class="gw" cx="54" cy="50" r="30"/><text x="44" y="50" style="font-size:20px;fill:currentColor;font-weight:600">M</text><text x="44" y="68" style="font-size:12px;fill:currentColor">3~</text>`,
+  fek: `<path class="sh" d="M86 50H118"/><circle class="gw" cx="48" cy="50" r="26"/><text x="39" y="50" style="font-size:18px;fill:currentColor;font-weight:600">M</text><text x="40" y="66" style="font-size:11px;fill:currentColor">3~</text><rect class="gw" x="94" y="36" width="8" height="28"/><path class="sh" d="M108 34v32"/>`,
+  kapcs: `<path class="sh" d="M6 50H44M76 50H118"/><path class="sh" d="M44 30V70M76 30V70" style="stroke-width:3"/><path class="sh" d="M48 34H58V66H48M72 34H62V66H72"/>`,
+  fv: `<rect class="gw" x="30" y="16" width="60" height="68"/><path class="sh" d="M30 84L90 16"/><text x="36" y="36" style="font-size:16px;fill:currentColor">~</text><text x="70" y="76" style="font-size:16px;fill:currentColor">~</text><text x="68" y="34" style="font-size:11px;fill:currentColor">f</text><path class="sh" d="M6 50H30M90 50H118"/>`,
+  nyk: `<path class="sh" d="M10 50H110"/><rect class="gw" x="20" y="38" width="80" height="24" rx="12"/><circle class="gw" cx="32" cy="50" r="6"/><circle class="gw" cx="88" cy="50" r="6"/>`,
+};
+const kin = (k, w = 124, h = 100) => `<svg class="kin" viewBox="0 0 ${w} ${h}" aria-hidden="true">${K[k]}</svg>`;
+
+const KW = [0.12,0.18,0.25,0.37,0.55,0.75,1.1,1.5,2.2,3,4,5.5,7.5,11,15,18.5,22,30,37,45,55,75,90,110,132,160,200];
+const TYPES = [
+  {id:'csiga', n:'Csigahajtómű', kw:[0.12,7.5], i:[7.5,100], ax:['mer'], kiv:'csőtengelyes', sor:'CS 030–110', stock:1, d:'Merőleges tengelyek, egy fokozatban nagy áttétel, csendes járás.', page:'#/csigahajtomuvek'},
+  {id:'egyenes', n:'Egyenes homlokkerekes hajtómű', kw:[0.12,160], i:[1.3,11156], ax:['egy'], kiv:'tengelycsonkos, talpas vagy peremes', sor:'HE 1–8', d:'Egy vonalban lévő be- és kimenő tengely, jó hatásfok.'},
+  {id:'lapos', n:'Feltűzhető homlokkerekes (lapos)', kw:[0.12,200], i:[6.4,8972], ax:['par'], kiv:'csőtengelyes', sor:'HL 2–9', d:'Párhuzamos tengelyek; a hajtott tengelyre feltűzve, nyomatékkarral.'},
+  {id:'kup', n:'Kúpkerekes hajtómű', kw:[0.12,200], i:[7.5,19723], ax:['mer'], kiv:'csőtengelyes vagy tömör tengelyes', sor:'KK 2–9', d:'Merőleges tengelyek, a csigahajtóműnél jobb hatásfokkal.'},
+  {id:'bolygo', n:'Bolygómű', kw:[0.12,55], i:[4.09,2916], ax:['egy'], kiv:'tengelycsonkos és csőtengelyes, talpas vagy peremes', sor:'BP 1–6', d:'Nagy nyomaték kis helyen, nagyon alacsony kimenő fordulathoz.'},
+  {id:'szog', n:'Szöghajtómű', kw:null, i:[1,3], ax:['mer'], kiv:'alumínium ház, szimmetrikus felfogatás', sor:'SZH 1–3', d:'Merőleges tengelyek között 1:1, 1:2 és 1:3 áttétellel.'},
+  {id:'var', n:'Mechanikus variátor', kw:[0.18,4], i:[1.4,8.24], n2:[170,1000], ax:['egy','par','mer'], kiv:'peremes', sor:'MV 1–4', d:'A kimenő fordulat üzem közben, kézikerékkel állítható.'}
+];
+const AX = [['egy','Egy vonalban','egyenes'],['par','Párhuzamos','lapos'],['mer','Merőleges','kup']];
+const AXN = {egy:'egy vonalban', par:'párhuzamos', mer:'merőleges'};
+const nFromS = s => Math.round(Math.exp(Math.log(1000) * s / 100) * 10) / 10;
+let ax = 'mer';
+const sP = $('sP'), sN = $('sN'), sV = $('sV');
+$('sAx').innerHTML = AX.map(([k, n, s]) => `<button type="button" data-a="${k}" aria-pressed="${k === ax}">${kin(s)}${n}</button>`).join('');
+function plateCard(t, extra){
+  const rows = [['Teljesítmény', t.kw ? `${fmtN(t.kw[0],2)}–${fmtN(t.kw[1],1)} kW` : 'egyeztetés szerint'],['Áttétel', t.n2 ? `${t.n2[0]}–${t.n2[1]} /min kihajtó` : `i = ${fmtN(t.i[0],2)}–${t.i[1].toLocaleString('hu-HU')}`],['Kivitel', t.kiv],['Sorozat', t.sor]];
+  return `<div class="plate mp"><span class="rv2 r1"></span><span class="rv2 r2"></span><span class="rv2 r3"></span><span class="rv2 r4"></span><div class="bar"><b>${t.n.toUpperCase()}</b>${t.stock?'<span class="stock">RAKTÁRON</span>':''}</div><table>${rows.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('')}</table><div class="act">${extra||'<span></span>'}<a href="#/?s=kapcsolat" data-sel="${t.id}">Ajánlatot kérek →</a></div></div>`;
+}
+function select(){
+  const P = KW[+sP.value], n = nFromS(+sN.value), i = 1400 / n, M = 9550 * P / n, varb = sV.checked;
+  $('oP').textContent = fmtN(P, 2) + ' kW'; $('oN').textContent = fmtN(n, n < 10 ? 1 : 0) + ' /min';
+  $('cI').textContent = fmtN(i, i < 10 ? 2 : 1); $('cM').textContent = '≈ ' + (M >= 10000 ? fmtN(M/1000,1) + ' kNm' : Math.round(M).toLocaleString('hu-HU') + ' Nm'); $('cN').textContent = $('oN').textContent;
+  document.querySelectorAll('#sAx button').forEach(b => b.setAttribute('aria-pressed', b.dataset.a === ax));
+  let ok;
+  if (varb) ok = TYPES.filter(t => t.id === 'var' && P >= t.kw[0] && P <= t.kw[1] && n >= t.n2[0] && n <= t.n2[1]);
+  else ok = TYPES.filter(t => t.id !== 'var' && t.ax.includes(ax) && (!t.kw || (P >= t.kw[0] && P <= t.kw[1])) && i >= t.i[0] && i <= t.i[1] && (t.id !== 'szog' || P <= 7.5));
+  $('rT').textContent = ok.length ? `${ok.length} hajtómű-család illik` : 'Egyedi megoldás kell';
+  $('rC').innerHTML = ok.length ? ok.map(t => plateCard(t, t.page ? `<a href="${t.page}" style="color:var(--ink-2)">Részletek</a>` : '')).join('') :
+    `<div class="none" style="grid-column:1/-1"><h3>Ehhez helyszíni felmérés kell</h3><p>${varb ? 'Mechanikus variátor 0,18–4 kW-ig és 170–1000 /min kihajtó fordulatig illik. Ezen kívül frekvenciaváltós megoldást javaslunk.' : 'A megadott adatokra egyik hajtómű-család tartománya sem illik közvetlenül. Többfokozatú vagy kombinált hajtással, frekvenciaváltóval vagy más gyártó hajtóművével megoldható lehet.'}</p><a class="btn btn-b" href="#/?s=kapcsolat" data-sel="none">Felmérést kérek <svg><use href="#i-arrow"/></svg></a></div>`;
+}
+sP.oninput = select; sN.oninput = select; sV.onchange = select;
+$('sAx').onclick = e => { const b = e.target.closest('button'); if (b) { ax = b.dataset.a; select(); } };
+select();
+
+/* termékkörök */
+$('cat').innerHTML = [
+  ['csiga', 'Hajtóművek', `<li><a href="#/csigahajtomuvek">Csigahajtóművek</a><small>0,12–7,5 kW</small></li><li><a href="#/hajtomuvek">Egyenes homlokkerekes</a><small>0,12–160 kW</small></li><li><a href="#/hajtomuvek">Feltűzhető (lapos)</a><small>0,12–200 kW</small></li><li><a href="#/hajtomuvek">Kúpkerekes</a><small>0,12–200 kW</small></li><li><a href="#/hajtomuvek">Bolygóművek</a><small>0,12–55 kW</small></li><li><a href="#/hajtomuvek">Szöghajtóművek</a><small>i = 1–3</small></li><li><a href="#/hajtomuvek">Mechanikus variátorok</a><small>0,18–4 kW</small></li></ul>`],
+  ['motor', 'Villanymotorok', `<li><span>Háromfázisú aszinkron</span><small>0,12–315 kW</small></li><li><span>Egyfázisú aszinkron</span><small>0,12–2 kW</small></li><li><span>Fékes aszinkron</span><small>0,12–22 kW</small></li><li><span>Vibromotor</span><small>kérésre</small></li></ul><p class="note">230/400 V és 400/690 V, 50 Hz, 2–8 pólus, IEC méretek; B3, B5, B14, B34, B35 kivitel.</p>`],
+  ['kapcs', 'Tengelykapcsolók', `<li><span>Rugalmas, csillagbetétes</span><small>raktáron</small></li><li><span>Fogazott tengelykapcsoló</span><small>kérésre</small></li></ul><p class="note">Félanyag: öntvény, acél, alumínium, rozsdamentes acél. Szíjtárcsák és lánckerekek is.</p>`],
+  ['fv', 'Frekvenciaváltók', `<li><span>Fordulatszám-szabályozás</span><small>kérésre</small></li></ul><p class="note">A motorhoz és a hajtóműhöz illő frekvenciaváltót a terhelés alapján ajánljuk.</p>`],
+].map(([k, h, ul]) => `<div class="cc"><div class="ph">${kin(k)}</div><h3>${h}</h3><ul>${ul}</div>`).join('');
+$('rel').innerHTML = [['fek', 'Fékes motor', 'Fékes aszinkron motor érdekelne a csigahajtóműhöz.'], ['nyk', 'Nyomatékkar', 'Nyomatékkar kellene CS csigahajtóműhöz (nagyság):']].map(([k, n, pre]) => `<a href="#/?s=kapcsolat" data-pre="${pre}">${kin(k)}<b>${n}</b></a>`).join('');
+
+/* ajánlatkérés előtöltése */
+document.addEventListener('click', e => { const a = e.target.closest('[data-sel],[data-pre]'); if (!a) return;
+  if (a.dataset.topic) document.querySelectorAll('#topic button').forEach((x, i) => x.setAttribute('aria-pressed', i === +a.dataset.topic));
+  if (a.dataset.pre) { $('fMsg').value = a.dataset.pre; return; }
+  const P = KW[+sP.value], n = nFromS(+sN.value); const t = TYPES.find(x => x.id === a.dataset.sel);
+  $('fMsg').value = `${t ? t.n + ' érdekelne. ' : ''}Motor: ${fmtN(P,2)} kW, kimenő fordulat: ${fmtN(n,0)} /min (i ≈ ${fmtN(1400/n,1)}), tengelyek: ${AXN[ax]}${sV.checked ? ', állítható fordulat' : ''}.`; });
+
+/* hajtóművek: tartomány-ábra és kártyák */
+const HT = TYPES.filter(t => t.kw || t.id === 'szog');
+let sk = 'kw';
+function spectrum(){ const kw = sk === 'kw', lo = kw ? 0.1 : 1, hi = kw ? 400 : 20000, L = v => (Math.log10(v) - Math.log10(lo)) / (Math.log10(hi) - Math.log10(lo)) * 100;
+  const tk = kw ? [0.1,1,10,100] : [1,10,100,1000,10000];
+  $('ticks').innerHTML = tk.map(v => `<span style="left:${L(v)}%">${v.toLocaleString('hu-HU')}${kw?' kW':''}</span>`).join('');
+  $('spec').innerHTML = HT.map(t => { const r = kw ? t.kw : t.i; if (!r) return `<div class="srow"><b>${t.n}</b><div class="tr" style="font-size:12px;color:var(--muted);font-family:var(--m)">teljesítmény egyeztetés szerint</div></div>`;
+    return `<div class="srow"><b>${t.n}</b><div class="tr"><i class="${L(r[1]) > 72 ? 'in' : ''}" style="left:${L(r[0])}%;width:${Math.max(1.2, L(r[1]) - L(r[0]))}%;${t.stock?'background:var(--acc)':''}"><small>${kw ? fmtN(r[0],2)+'–'+fmtN(r[1],1)+' kW' : (t.n2 ? '170–1000 /min' : 'i = '+fmtN(r[0],2)+'–'+r[1].toLocaleString('hu-HU'))}</small></i></div></div>`; }).join('');
+  document.querySelectorAll('#stabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === sk)); }
+$('stabs').onclick = e => { const b = e.target.closest('button'); if (b) { sk = b.dataset.k; spectrum(); } };
+spectrum();
+$('tcards').innerHTML = TYPES.map(t => `<div class="tc"><div class="ph">${kin(t.id)}${t.stock?'<span class="stock">RAKTÁRON</span>':''}</div><div class="in"><h3>${t.n}</h3><p>${t.d}</p><dl><dt>Teljesítmény</dt><dd>${t.kw ? fmtN(t.kw[0],2)+'–'+fmtN(t.kw[1],1)+' kW' : '–'}</dd><dt>${t.n2?'Kihajtó':'Áttétel'}</dt><dd>${t.n2 ? '170–1000 /min' : fmtN(t.i[0],2)+'–'+t.i[1].toLocaleString('hu-HU')}</dd><dt>Tengelyek</dt><dd style="font-family:var(--h);font-weight:500">${t.ax.map(a => AXN[a]).join(', ')}</dd><dt>Kivitel</dt><dd style="font-family:var(--h);font-weight:500">${t.kiv}</dd><dt>Sorozat</dt><dd>${t.sor}</dd></dl><a class="go" href="${t.page || '#/?s=kapcsolat'}" ${t.page?'':`data-sel="${t.id}"`}>${t.page ? 'Részletek →' : 'Ajánlatot kérek →'}</a></div></div>`).join('') + `<div class="tc" style="background:var(--gr);color:#fff;border-color:var(--gr);padding:26px;justify-content:space-between"><div><div class="tag" style="color:var(--hi)">Más gyártó</div><h3 style="font-size:28px;margin:14px 0 10px">Más gyártó, egyedi hajtómű</h3><p style="color:#c2c7cb">Más gyártó hajtóművének beszerzését is vállaljuk. Küldje el a típustábla adatait.</p></div><a class="btn btn-b" href="#/?s=kapcsolat" data-pre="Hajtómű beszerzéséről érdeklődnék (gyártó, típus):" style="align-self:flex-start">Ajánlatot kérek</a></div>`;
+
+/* szállítószalag */
+const PARTS = [
+  {n:'Meghajtó dobmotor', m:[668,48], t:[668,94], v:[['Feladat',['a hevedert hajtja','a motor a dobban van']],['Kivitel',['bordázott palást','gumírozott palást']]]},
+  {n:'Fordító dob', m:[92,48], t:[92,94], v:[['Kivitel',['tömör','pálcás']],['Csapágyazás',['álló csapágyház','karimás csapágyház']]]},
+  {n:'Alátámasztó görgők', m:[334,48], t:[334,90], v:[['Csapágyazás',['műanyag','mélyhornyú golyós']],['Tengelyvég',['lapolt','menetes','rugós']],['Palásthossz',['szabványos','egyedi méret']]]},
+  {n:'Önbeálló görgőtartó bakok', m:[472,214], t:[474,128], v:[['Feladat',['a görgők rögzítése','a heveder vezetése']]]},
+  {n:'Hevedertisztítók', m:[716,214], t:[652,172], v:[['Kialakítás',['rugós előfeszítés','cserélhető szegmensek']]]}
+];
+let pi = 2;
+function conv(){ const s = $('convSvg');
+  let g = `<rect x="40" y="250" width="690" height="8" fill="#d7dadd"/>`;
+  [140,300,460,620].forEach(x => g += `<rect x="${x}" y="150" width="10" height="100" fill="#b7bdc2"/>`);
+  g += `<rect x="70" y="146" width="630" height="10" fill="#c8cdd1"/>`;
+  g += `<path d="M92 92 L668 92 A28 28 0 0 1 668 148 L92 148 A28 28 0 0 1 92 92Z" fill="none" stroke="#17191b" stroke-width="7"/>`;
+  g += `<circle cx="92" cy="120" r="24" fill="#e3e5e7" stroke="#62696f" stroke-width="3"/><circle cx="92" cy="120" r="6" fill="#62696f"/>`;
+  g += `<circle cx="668" cy="120" r="24" fill="#2d3135" stroke="#17191b" stroke-width="3"/><circle cx="668" cy="120" r="8" fill="#c8501e"/>`;
+  for (let x = 150; x <= 610; x += 46) g += `<circle cx="${x}" cy="100" r="8" fill="#eff0f1" stroke="#62696f" stroke-width="2"/><rect x="${x-3}" y="108" width="6" height="38" fill="#8e959b"/>`;
+  for (let x = 200; x <= 560; x += 120) g += `<circle cx="${x}" cy="160" r="8" fill="#eff0f1" stroke="#62696f" stroke-width="2"/>`;
+  g += `<path d="M636 156 L656 176" stroke="#c8501e" stroke-width="6" stroke-linecap="round"/>`;
+  g += `<text x="380" y="290" font-family="IBM Plex Mono" font-size="12" fill="#62696f" text-anchor="middle">szállítási irány →</text>`;
+  g += PARTS.map((p, k) => `<g class="hot${k===pi?' on':''}" data-k="${k}"><line x1="${p.m[0]}" y1="${p.m[1]}" x2="${p.t[0]}" y2="${p.t[1]}" stroke="#62696f" stroke-width="1.5" stroke-dasharray="3 3"/><circle cx="${p.t[0]}" cy="${p.t[1]}" r="3" fill="#62696f"/><circle class="b" cx="${p.m[0]}" cy="${p.m[1]}" r="16"/><text x="${p.m[0]}" y="${p.m[1] + 4.5}" text-anchor="middle">${k+1}</text></g>`).join('');
+  s.innerHTML = g;
+  $('plist').innerHTML = PARTS.map((p,k) => `<button type="button" data-k="${k}" aria-pressed="${k===pi}">${k+1}. ${p.n}</button>`).join('');
+  const P = PARTS[pi];
+  $('part').innerHTML = `<span class="no">${String(pi+1).padStart(2,'0')} / 05</span><h3>${P.n}</h3><dl>${P.v.map(([a,b]) => `<div><dt>${a}</dt><dd>${b.map(x=>`<span>${x}</span>`).join('')}</dd></div>`).join('')}</dl><a class="btn btn-b" href="#/?s=kapcsolat" data-pre="Ajánlatot kérek: ${P.n.toLowerCase()} (darabszám, méret):" data-topic="2" style="margin-top:24px">Ajánlatot kérek <svg><use href="#i-arrow"/></svg></a>`; }
+document.addEventListener('click', e => { const h = e.target.closest('.hot,#plist button'); if (h) { pi = +h.dataset.k; conv(); } });
+conv();
+
+/* chipek, űrlapok, fájl */
+document.addEventListener('click', e => { const b = e.target.closest('.chips button'); if (!b) return; const g = b.parentNode;
+  if (g.id === 'topic') g.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); else b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); });
+document.addEventListener('submit', e => { e.preventDefault(); const f = e.target; f.querySelector('.ok').classList.add('on'); f.querySelector('[type=submit]').disabled = true; });
+$('rFile').onchange = e => { const f = e.target.files[0]; if (f) $('upl').querySelector('span').innerHTML = `<b>${f.name.replace(/[<>&"]/g, '')}</b> · ${Math.round(f.size / 1024)} kB, csatolva`; };
+$('burger').onclick = () => { const o = $('top').classList.toggle('open'); $('burger').setAttribute('aria-expanded', o); };
+
+/* útválasztó */
+function route(){ const raw = location.hash.replace(/^#/, '') || '/'; const [path, q] = raw.split('?'); const p = document.querySelector(`.page[data-p="${path}"]`) ? path : '/';
+  document.querySelectorAll('.page').forEach(x => x.classList.toggle('on', x.dataset.p === p));
+  const s = q && new URLSearchParams(q).get('s');
+  document.querySelectorAll('#nav a').forEach(a => { const h = a.getAttribute('href'); a.classList.toggle('on', s ? h === '#/?s=' + s : h === '#' + p || (p === '/csigahajtomuvek' && h === '#/hajtomuvek')); });
+  $('top').classList.remove('open'); $('burger').setAttribute('aria-expanded', 'false');
+  const el = s && document.getElementById(s);
+  if (el) requestAnimationFrame(() => window.scrollTo(0, el.getBoundingClientRect().top + scrollY - (parseFloat(getComputedStyle($('top')).top) || 0) - $('top').offsetHeight + 1)); else window.scrollTo(0, 0); }
+document.addEventListener('click', e => { const a = e.target.closest('a[href^="#/"]'); if (a && a.getAttribute('href') === location.hash) setTimeout(route); });
+window.addEventListener('hashchange', route); route();
+</script>
+</body>
+</html>

@@ -1,0 +1,753 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gálfi Építő – tervezés, kivitelezés és pályázatírás | ProjectEdge demó</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Kitalált építőipari és pályázatíró iroda bemutató oldala a ProjectEdge-től.">
+<link rel="icon" href="/demo/galfi-epito/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/demo/galfi-epito/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/demo/galfi-epito/assets/demo-bar.css">
+<style>
+:root{
+  --g:#1e4635; --g2:#163527; --g3:#0f261c; --gl:#e3ebe5; --och:#c98a1b; --och2:#a86f0e;
+  --ink:#141a17; --ink2:#3b443f; --mute:#626b66; --line:#d9dfdb; --line2:#e9edea; --bg2:#f1f3f0; --water:#bcd7dc; --water2:#86b3bd;
+  --h:"Hanken Grotesk",system-ui,sans-serif; --c:"Barlow Semi Condensed","Hanken Grotesk",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{overflow-x:clip}
+body{font-family:var(--h);color:var(--ink);background:#fff;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+h1,h2,h3,h4{font-weight:800;line-height:1.06;letter-spacing:-.02em}
+section[id]{scroll-margin-top:calc(var(--demo-bar-h) + 80px)}
+.sec{padding:96px 0}
+.sec-h{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end;margin-bottom:36px}
+.sec-h h2{font-size:46px}
+.sec-h p{color:var(--ink2);font-size:18px;max-width:520px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:50px;padding:0 22px;border-radius:6px;font-weight:700;font-size:16px;border:0;cursor:pointer;white-space:nowrap}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-g{background:var(--g);color:#fff}.btn-g:hover{background:var(--g2)}
+.btn-w{background:#fff;color:var(--g3)}
+.btn-o{border:1.5px solid currentColor;background:transparent}
+.page{display:none}.page.on{display:block}
+
+/* fejléc */
+.top{position:sticky;top:var(--demo-bar-h,0px);z-index:50;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line2)}
+.top .wrap{display:flex;align-items:center;height:74px;gap:26px;position:relative}
+.logo{display:flex;align-items:center;gap:11px;line-height:1}
+.logo .mk{width:38px;height:38px;flex:none}
+.logo b{display:block;font-weight:800;font-size:22px;color:var(--g);letter-spacing:-.03em}
+.logo small{display:block;font-family:var(--c);font-weight:600;font-size:13px;color:var(--mute);margin-top:4px}
+.top nav{display:flex;gap:4px;margin-left:auto}
+.top nav a{padding:9px 14px;border-radius:6px;font-weight:600;font-size:15.5px;color:var(--ink2)}
+.top nav a:hover{background:var(--bg2)}
+.top nav a.on{background:var(--g);color:#fff}
+.top .call{display:flex;align-items:center;gap:9px;font-weight:700;font-size:16px;color:var(--g)}
+.top .call svg{width:18px;height:18px}
+.burger{display:none}
+
+/* nyitókép */
+.hero{position:relative;color:#fff;background-color:var(--g3);background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:28px 28px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding-top:72px;padding-bottom:72px}
+.hero h1{font-size:58px;margin:0 0 20px}
+.hero .lead{font-size:19px;color:#cfdcd4;max-width:560px}
+.hero .ctas{display:flex;gap:12px;margin:30px 0 32px;flex-wrap:wrap}
+.facts{display:grid;grid-template-columns:repeat(3,auto);gap:30px;justify-content:start;border-top:1px solid rgba(255,255,255,.16);padding-top:22px}
+.facts b{display:block;font-size:30px;font-weight:800;line-height:1}
+.facts span{display:block;font-size:14px;color:#b4c4ba;margin-top:6px;line-height:1.3}
+
+/* építési tábla */
+.board-ctl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-bottom:14px;font-size:14.5px;color:#cfdcd4}
+.seg{display:inline-flex;background:rgba(255,255,255,.1);border-radius:8px;padding:3px}
+.seg button{border:0;background:none;color:#dfe8e2;padding:7px 12px;border-radius:6px;font-weight:600;font-size:14px;cursor:pointer}
+.seg button[aria-pressed=true]{background:#fff;color:var(--g3)}
+.tgl{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-weight:600}
+.tgl input{accent-color:var(--och);width:17px;height:17px}
+.sign{color:var(--ink);background:#fff;border:3px solid var(--g3);border-radius:3px;box-shadow:0 30px 60px -30px rgba(0,0,0,.6);overflow:hidden}
+.sign .hd{background:var(--g);color:#fff;padding:15px 18px 13px}
+.sign .hd small{display:block;font-family:var(--c);font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+.sign .hd b{display:block;font-weight:800;font-size:25px;letter-spacing:-.02em;margin-top:3px;line-height:1.1}
+.sign table{width:100%;border-collapse:collapse;font-family:var(--c)}
+.sign td{border-top:1.5px solid var(--g3);padding:8px 13px;vertical-align:top;transition:background .3s}
+.sign td:first-child{width:43%;font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink2);border-right:1.5px solid var(--g3)}
+.sign td:last-child{font-size:16.5px;font-weight:600}
+.sign tr.us td:last-child{color:var(--g)}
+.sign tr.us td:last-child::before{content:"";display:inline-block;width:9px;height:9px;background:var(--och);margin-right:8px;vertical-align:1px}
+.sign tr.other td:last-child{color:var(--mute);font-weight:500}
+.sign tr.flash td{background:#fff6df}
+.sign td small{display:block;font-size:13px;font-weight:500;color:var(--mute);line-height:1.3;margin-top:1px}
+.sign .ft{border-top:3px solid var(--g3);padding:9px 13px;display:flex;justify-content:space-between;gap:10px;font-family:var(--c);font-size:14px;font-weight:600;color:var(--ink2)}
+.posts{display:flex;justify-content:space-between;padding:0 44px;margin-top:-1px}
+.posts b{width:11px;height:54px;background:linear-gradient(90deg,#8c938f,#d6dbd8 50%,#8c938f)}
+.board-note{font-size:14px;color:#b4c4ba;margin-top:10px;min-height:42px}
+
+/* folyamat */
+.aud{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+.aud button,.chips button{height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-weight:700;font-size:15px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.aud button:hover,.chips button:hover{border-color:var(--ink2)}
+.aud button[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
+.flow{display:grid;grid-template-columns:repeat(6,1fr);position:relative}
+.flow::before{content:"";position:absolute;left:0;right:0;top:25px;height:3px;background:var(--line)}
+.st{position:relative;padding-right:14px;transition:opacity .25s}
+.st .dot{width:52px;height:52px;border-radius:50%;background:#fff;border:3px solid var(--line);display:grid;place-items:center;font-weight:800;font-size:18px;color:var(--mute);position:relative;z-index:1}
+.st h4{font-size:18.5px;margin:16px 0 10px}
+.st ul{list-style:none;font-size:14.5px;color:var(--ink2)}
+.st li{padding:6px 0;border-top:1px solid var(--line2)}
+.st.on .dot{background:var(--g);border-color:var(--g);color:#fff}
+.st.off{opacity:.35}
+.st .why{font-size:13.5px;color:var(--g);font-weight:600;margin-top:8px;min-height:40px}
+.flow-note{margin-top:30px;background:var(--bg2);border-radius:12px;padding:22px 26px;display:flex;justify-content:space-between;align-items:center;gap:24px}
+.flow-note p{font-size:16.5px;color:var(--ink2);max-width:760px}
+.flow-note b{color:var(--ink)}
+
+/* két szakterület */
+.svc2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.sv{border-radius:14px;padding:32px;display:flex;flex-direction:column}
+.sv.a{background:var(--g3);color:#fff}
+.sv.b{background:var(--bg2)}
+.sv h3{font-size:30px;margin-bottom:12px}
+.sv p{font-size:16.5px;opacity:.88;margin-bottom:18px}
+.sv ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:24px}
+.sv li{border-radius:8px;padding:11px 13px;font-weight:600;font-size:15px}
+.sv.a li{background:rgba(255,255,255,.08)}
+.sv.b li{background:#fff}
+.sv li small{display:block;font-weight:500;font-size:13px;opacity:.75;margin-top:2px}
+.sv .btn{margin-top:auto;align-self:flex-start}
+
+/* térkép */
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.chips button{height:40px;padding:0 15px;font-size:14px}
+.chips button i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.mapwrap{display:grid;grid-template-columns:1.3fr .7fr;gap:22px;align-items:stretch}
+.mapbox{background:#e9eee6;border-radius:14px;padding:12px;position:relative;min-width:0}
+.mapscroll{overflow-x:auto;scrollbar-width:none}
+.mapscroll::-webkit-scrollbar{display:none}
+.mapbox svg{width:100%;height:auto;display:block;border-radius:8px}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;font-weight:600;color:var(--ink2);padding:10px 6px 2px}
+.legend i{display:inline-block;vertical-align:middle;margin-right:7px}
+.legend .lp{width:12px;height:12px;border-radius:50%;border:3px solid var(--g);background:#fff}
+.legend .lc{width:7px;height:7px;border-radius:50%;background:#99a39d}
+.legend .lw{width:22px;height:5px;background:#9cc6cf;border-radius:2px}
+.legend .lm{width:22px;height:4px;background:var(--och);border-radius:2px}
+.legend .lr{width:22px;height:4px;background:repeating-linear-gradient(90deg,#6f7a74 0 5px,#fff 5px 10px);border:1px solid #6f7a74}
+.maphint{display:none;font-size:13px;font-weight:600;color:var(--mute);margin:0 0 8px}
+.pin{cursor:pointer}
+.pin circle.o{fill:#fff;stroke:var(--g);stroke-width:3}
+.pin circle.i{fill:var(--g)}
+.pin text{font-family:var(--h);font-weight:700;font-size:13.5px;fill:var(--ink)}
+.pin:hover circle.o{stroke-width:4}
+.pin.dim{opacity:.25;cursor:default}
+.pin.sel circle.o{fill:var(--och);stroke:var(--och)}
+.pin.sel circle.i{fill:#fff}
+.side{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;max-height:620px;min-width:0}
+.side h3{font-size:27px}
+.side .cnt{font-size:14px;color:var(--mute);margin:4px 0 14px}
+.plist{overflow:auto;display:grid;gap:10px;padding-right:4px;align-content:start}
+.pj{border:1.5px solid var(--line2);border-radius:10px;display:grid;grid-template-columns:6px 1fr;overflow:hidden}
+.pj>span{display:block}
+.pj div{padding:11px 13px}
+.pj b{display:block;font-size:15px;line-height:1.3}
+.pj em{font-style:normal;font-size:13px;color:var(--mute);display:block;margin-top:3px}
+.tagr{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}
+.tagr i{font-style:normal;font-family:var(--c);font-weight:700;font-size:12px;letter-spacing:.03em;border-radius:3px;padding:2px 7px;color:#fff}
+
+/* elkészült épületek */
+.done{width:100%;border-collapse:collapse;font-size:16px}
+.done th{text-align:left;font-size:13px;font-weight:600;color:var(--mute);padding:10px 14px;border-bottom:1.5px solid var(--ink)}
+.done td{padding:14px;border-bottom:1px solid var(--line)}
+.done td.y{font-family:var(--c);font-weight:700;font-size:18px;width:90px}
+.done td.m{font-family:var(--c);font-weight:600;font-size:17px;white-space:nowrap}
+.done td b{font-weight:700}
+.done .rl{font-family:var(--c);font-weight:700;font-size:13px;border-radius:3px;padding:2px 8px;color:#fff;white-space:nowrap}
+.morelink{display:inline-flex;align-items:center;gap:8px;margin-top:20px;font-weight:700;color:var(--g)}
+.morelink svg{width:16px;height:16px}
+
+/* kapcsolat */
+.contact{background:var(--g3);color:#fff}
+.contact .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.contact h2{font-size:46px;margin:0 0 24px}
+.ppl{display:grid;gap:10px}
+.pp{display:grid;grid-template-columns:48px 1fr auto;gap:14px;align-items:center;border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:13px 16px}
+.pp i{width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.1);display:grid;place-items:center;font-style:normal;font-weight:800}
+.pp b{display:block;font-size:17px}
+.pp span{font-size:13.5px;color:#b4c4ba}
+.pp a{font-weight:700;color:#f0c46e;white-space:nowrap}
+.ci{margin-top:18px;display:grid;gap:5px;color:#b4c4ba;font-size:15.5px}
+.ci b{color:#fff;font-weight:600}
+.fm{background:#fff;color:var(--ink);border-radius:14px;padding:28px}
+.fm h3{font-size:25px;margin-bottom:4px}
+.fm>p{color:var(--mute);font-size:15px;margin-bottom:10px}
+.fm label{display:block;font-weight:700;font-size:13.5px;margin:12px 0 6px}
+.fm input,.fm textarea,.fm select{width:100%;border:1.5px solid var(--line);border-radius:8px;padding:11px 13px;font-size:16px;background:#fff}
+.fm input:focus,.fm textarea:focus,.fm select:focus{outline:none;border-color:var(--g)}
+.fm textarea{min-height:100px;resize:vertical}
+.fm .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fm .chips{margin:0}
+.fm .chips button{height:38px}
+.fm .chips button[aria-pressed=true]{background:var(--g);border-color:var(--g)}
+.fm .btn{width:100%;margin-top:16px}
+.fm .err{display:none;color:#a4361a;font-size:14px;margin-top:10px}
+.fm .ok{display:none;background:var(--gl);border-radius:10px;padding:16px;color:var(--g2);font-size:15.5px}
+.fm .ok b{display:block;font-size:17px;margin-bottom:4px}
+footer{background:#0a1a13;color:#9fb0a6;font-size:14px;padding:30px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+
+/* aloldalak */
+.ph{background:var(--bg2);padding:52px 0 44px}
+.ph .crumb{font-size:14px;color:var(--mute);margin-bottom:14px}.ph .crumb a{color:var(--g);font-weight:600}
+.ph h1{font-size:56px}
+.ph p{font-size:19px;color:var(--ink2);max-width:740px;margin-top:14px}
+.lbl{font-family:var(--c);font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--g);margin-bottom:14px}
+.dets{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.dt{border:1.5px solid var(--line);border-radius:12px;padding:24px;background:#fff}
+.dt h3{font-size:22px;margin-bottom:10px}
+.dt p{font-size:15.5px;color:var(--ink2)}
+.dt.big{grid-column:span 2;background:var(--g3);color:#fff;border-color:var(--g3)}
+.dt.big p{color:#cfdcd4}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.cmp>div{border-radius:12px;padding:24px;background:var(--bg2)}
+.cmp h4{font-size:20px;margin-bottom:8px}
+.cmp p{font-size:15.5px;color:var(--ink2)}
+.tool{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;margin-top:80px}
+.tool .viz{background:var(--bg2);border-radius:14px;padding:18px}
+.tool .viz svg{width:100%;height:auto;display:block}
+.tool h3{font-size:34px;margin-bottom:12px}
+.tool p{color:var(--ink2)}
+.ctl{display:grid;gap:12px;margin-top:14px}
+.ctl .row{display:flex;align-items:center;gap:14px}
+.ctl .row span{font-weight:700;font-size:15px;min-width:110px}
+.ctl input[type=range]{flex:1;accent-color:var(--och)}
+.ctl output{font-family:var(--c);font-weight:700;font-size:22px;min-width:72px;text-align:right}
+.res{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0 20px}
+.res div{background:var(--bg2);border-radius:10px;padding:12px 14px}
+.res b{display:block;font-family:var(--c);font-weight:700;font-size:26px;line-height:1.1}
+.res span{font-size:13.5px;color:var(--mute)}
+.uses{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 20px}
+.uses li{font-size:14px;padding:6px 11px;background:var(--bg2);border-radius:6px;font-weight:600}
+.fence{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:6px}
+.fence label{display:block;font-weight:700;font-size:13.5px;margin-bottom:6px}
+.fence input{width:100%;border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;font-size:16px}
+.fence input:focus{outline:none;border-color:var(--g)}
+
+@media (max-width:1100px){
+  .hero .wrap{grid-template-columns:1fr}
+  .flow{grid-template-columns:repeat(3,1fr);gap:26px 0}
+  .flow::before{display:none}
+  .mapwrap{grid-template-columns:1fr}
+  .side{max-height:none}
+  .tool{grid-template-columns:1fr}
+}
+@media (max-width:860px){
+  .top nav,.top .call{display:none}
+  .burger{display:inline-flex;margin-left:auto;align-items:center;gap:8px;height:42px;padding:0 15px;border-radius:6px;border:1.5px solid var(--line);background:#fff;font-weight:700;font-size:15px;cursor:pointer}
+  .burger svg{width:18px;height:18px}
+  .top.open nav{display:flex;flex-direction:column;position:absolute;left:0;right:0;top:100%;background:#fff;padding:8px 16px 16px;border-bottom:1px solid var(--line)}
+  .top.open nav a{padding:13px 12px;font-size:17px}
+}
+@media (max-width:720px){
+  body{font-size:16px}
+  .wrap{padding:0 16px}
+  .top .wrap{height:62px;gap:10px}
+  .logo .mk{width:32px;height:32px}.logo b{font-size:19px}.logo small{font-size:12px}
+  .sec{padding:64px 0}
+  .sec-h{grid-template-columns:1fr;gap:12px;margin-bottom:24px}
+  .sec-h h2{font-size:32px}.sec-h p{font-size:16.5px}
+  .hero .wrap{display:flex;flex-direction:column;padding-top:26px;padding-bottom:44px;gap:30px;align-items:stretch}
+  .hero h1{font-size:35px;margin-bottom:14px}
+  .hero .lead{font-size:16.5px}
+  .hero .ctas{margin:22px 0}.hero .ctas .btn{flex:1;padding:0 12px}
+  .facts{grid-template-columns:repeat(3,1fr);gap:12px}
+  .facts b{font-size:24px}.facts span{font-size:13px}
+  .board{order:2}
+  .sign .hd b{font-size:21px}
+  .sign td{padding:7px 9px}.sign td:last-child{font-size:15px}.sign td:first-child{font-size:11.5px}
+  .sign .ft{flex-direction:column;gap:2px}
+  .posts{display:none}
+  .flow{grid-template-columns:1fr;gap:14px}
+  .st{display:grid;grid-template-columns:52px 1fr;gap:4px 16px;padding:0}
+  .st h4{margin:12px 0 6px}
+  .st .why{min-height:0}
+  .flow-note{flex-direction:column;align-items:flex-start;padding:20px}
+  .svc2{grid-template-columns:1fr}
+  .sv{padding:22px}.sv h3{font-size:26px}
+  .sv ul{grid-template-columns:1fr}
+  .mapbox{padding:6px;border-radius:12px}
+  .mapscroll svg{width:660px;max-width:none}
+  .legend{gap:8px 14px}
+  .maphint{display:block}
+  .chips{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px 14px;padding:0 16px 4px;scrollbar-width:none}
+  .chips button{flex:none}
+  .fm .chips{flex-wrap:wrap;overflow:visible;margin:0;padding:0}
+  .done thead{display:none}
+  .done,.done tbody,.done tr,.done td{display:block}
+  .done tr{border-bottom:1px solid var(--line);padding:12px 0;display:grid;grid-template-columns:auto 1fr;gap:2px 12px}
+  .done td{border:0;padding:0}
+  .done td.y{grid-row:span 3;width:auto;font-size:17px}
+  .contact .wrap{grid-template-columns:1fr;gap:30px}
+  .contact h2{font-size:32px}
+  .pp{grid-template-columns:44px 1fr}.pp i{width:44px;height:44px}.pp a{grid-column:2}
+  .fm{padding:20px}.fm .two{grid-template-columns:1fr}
+  .ph{padding:30px 0}.ph h1{font-size:36px}.ph p{font-size:16.5px}
+  .dets{grid-template-columns:1fr}.dt.big{grid-column:auto}
+  .cmp{grid-template-columns:1fr}
+  .tool{margin-top:56px;gap:22px}
+  .tool h3{font-size:27px}
+  .ctl .row span{min-width:90px;font-size:14px}
+  .res b{font-size:21px}
+  .fence{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<div class="demo-bar" role="note"><div class="demo-bar-inner"><span class="demo-bar-tag">Iparági demó</span><p class="demo-bar-text"><strong>ProjectEdge demó</strong> — a Gálfi Építő Kft. kitalált cég, nem valós ügyfél. Építőipari és pályázatíró iroda oldala építési táblával és szűrhető referenciatérképpel.</p><p class="demo-bar-text short"><strong>ProjectEdge demó</strong> — kitalált cég</p><a class="demo-bar-link" href="/munkak?munka=galfi-epito#munka-valaszto"><span class="demo-bar-arrow" aria-hidden="true"></span><span class="demo-bar-link-long">Vissza a munkákhoz</span><span class="demo-bar-link-short">Munkák</span></a></div></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></symbol>
+</svg>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a href="#/" class="logo"><svg class="mk" viewBox="0 0 38 38" aria-hidden="true"><rect width="38" height="38" rx="4" fill="#1e4635"/><path d="M28 10H10v18h18v-9h-9v4h4v1h-9V14h14z" fill="#fff"/><rect x="10" y="30" width="18" height="2.5" fill="#c98a1b"/></svg><span><b>Gálfi Építő Kft.</b><small>tervezés · kivitelezés · pályázat</small></span></a>
+    <nav id="nav"><a href="#/szolgaltatasok">Szolgáltatások</a><a href="#/referenciak">Referenciák</a><a href="#/?s=folyamat">Folyamat</a><a href="#/?s=kapcsolat">Kapcsolat</a></nav>
+    <a class="call" href="tel:+3615550462"><svg><use href="#i-phone"/></svg>+36 1 555 0462</a>
+    <button class="burger" type="button" id="burger" aria-expanded="false"><svg><use href="#i-menu"/></svg>Menü</button>
+  </div>
+</header>
+
+<main>
+<!-- ============================ FŐOLDAL ============================ -->
+<div class="page" data-p="/">
+  <section class="hero">
+    <div class="wrap">
+      <div class="txt">
+        <h1>Tervezés, kivitelezés és pályázatírás</h1>
+        <p class="lead">Családi házak, társasházak, üzemek és közösségi épületek tervezése és kulcsrakész kivitelezése. Ha a beruházáshoz támogatás kell, a pályázatot is megírjuk, és a projektet az elszámolásig visszük. Irodánk Körmenden van, a környező településeken dolgozunk.</p>
+        <div class="ctas"><a class="btn btn-w" href="#/?s=folyamat">Folyamat <svg><use href="#i-arrow"/></svg></a><a class="btn btn-o" href="#/referenciak">Referenciák a térképen</a></div>
+        <div class="facts"><div><b id="fRef">0</b><span>referencia</span></div><div><b id="fTown">0</b><span>település</span></div><div><b id="fYear">0</b><span>év tapasztalat</span></div></div>
+      </div>
+      <div class="board">
+        <div class="board-ctl">
+          <span class="seg" role="group" aria-label="Kivitelezés"><button type="button" data-k="mi" aria-pressed="true">Mi építjük</button><button type="button" data-k="mas" aria-pressed="false">Más kivitelező épít</button></span>
+          <label class="tgl"><input type="checkbox" id="bPal">Pályázati támogatással</label>
+        </div>
+        <div class="sign">
+          <div class="hd"><small>Építési tábla</small><b id="bTitle">Családi ház építése</b></div>
+          <table id="bTable"></table>
+          <div class="ft"><span>Gálfi Építő Kft. · Körmend, Csalitos utca 6.</span><span>+36 1 555 0462</span></div>
+        </div>
+        <div class="posts"><b></b><b></b></div>
+        <p class="board-note" id="bNote"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="folyamat">
+    <div class="wrap">
+      <div class="sec-h"><h2>Az ötlettől az elszámolásig</h2><p>Válassza ki, milyen építtető. A rá nem vonatkozó lépések elhalványulnak, a többinél egy mondat mutatja, mire figyelünk.</p></div>
+      <div class="aud" id="aud"><button type="button" data-a="csalad" aria-pressed="true">Családi ház, nyaraló</button><button type="button" data-a="onk" aria-pressed="false">Önkormányzat, intézmény</button><button type="button" data-a="ceg" aria-pressed="false">Vállalkozás, üzem</button></div>
+      <div class="flow" id="flow"></div>
+      <div class="flow-note"><p id="flowNote"></p><a class="btn btn-g" href="#/?s=kapcsolat" id="flowBtn">Ajánlatkérés <svg><use href="#i-arrow"/></svg></a></div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:0">
+    <div class="wrap">
+      <div class="svc2">
+        <div class="sv a">
+          <h3>Tervezés és kivitelezés</h3>
+          <p>Családi házak, társasházak, nyaralók, üzletek, irodák, ipari és mezőgazdasági épületek, jótállással.</p>
+          <ul><li>Építész tervezés<small>engedélyezési és kiviteli terv</small></li><li>Generálkivitelezés<small>kulcsrakészen</small></li><li>Műszaki ellenőrzés<small>az építtető képviselője</small></li><li>Felelős műszaki vezetés<small>a helyszíni munka irányítója</small></li><li>Mikrocölöpözés<small>ferde fúrás 30°-tól</small></li><li>Mobilkerítés bérbeadása<small>építési terület lezárása</small></li></ul>
+          <a class="btn btn-w" href="#/szolgaltatasok">Építőipari szolgáltatások <svg><use href="#i-arrow"/></svg></a>
+        </div>
+        <div class="sv b">
+          <h3>Pályázatírás és projektmenedzsment</h3>
+          <p>Pályázatíróink a felhívás figyelésétől az elszámolásig kísérik a projektet. A tervet és a költségbecslést a pályázattal összhangban készítjük.</p>
+          <ul><li>Pályázatfigyelés<small>rövid kivonat a friss felhívásokról</small></li><li>Tanácsadás<small>személyesen az irodában</small></li><li>Pályázatírás<small>szerződésben rögzített feltételekkel</small></li><li>Elszámolás<small>kifizetési kérelem</small></li><li>Projektmenedzsment<small>fenntartási időszakban is</small></li><li>Terv és költségbecslés<small>a felhíváshoz igazítva</small></li></ul>
+          <a class="btn btn-g" href="#/szolgaltatasok?s=palyazat">Pályázati szolgáltatások <svg><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="background:var(--bg2)" id="terkep">
+    <div class="wrap">
+      <div class="sec-h"><h2>Referenciák a térképen</h2><p>Szűrjön szerepkörre, vagy kattintson egy településre. Önkormányzatok, egyesületek, vállalkozások és magánépíttetők a völgy településein és a környező dombvidéken.</p></div>
+      <div class="refmount"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="epuletek" style="padding-bottom:80px">
+    <div class="wrap">
+      <div class="sec-h"><h2>Elkészült épületek</h2><p>Az utolsó évek kivitelezett munkái. A teljes lista a referenciák oldalon van.</p></div>
+      <table class="done"><thead><tr><th>Év</th><th>Épület</th><th>Település</th><th>Méret</th><th>Szerepünk</th></tr></thead><tbody id="doneBody"></tbody></table>
+      <a class="morelink" href="#/referenciak">Összes referencia <svg><use href="#i-arrow"/></svg></a>
+    </div>
+  </section>
+
+  <section class="sec contact" id="kapcsolat">
+    <div class="wrap">
+      <div>
+        <h2>Kapcsolat</h2>
+        <div class="ppl">
+          <div class="pp"><i>VB</i><div><b>Vadas Benedek</b><span>ügyvezető, építész</span></div><a href="tel:+3615550462">+36 1 555 0462</a></div>
+          <div class="pp"><i>SÉ</i><div><b>Sárközi Éva</b><span>pályázatíró, iroda</span></div><a href="tel:+3615550463">+36 1 555 0463</a></div>
+        </div>
+        <div class="ci"><span><b>Iroda:</b> 9900 Körmend, Csalitos utca 6.</span><span><b>Nyitvatartás:</b> hétfőtől péntekig 8–16 óráig, előre egyeztetett időpontban</span><span><b>E-mail:</b> iroda@galfiepito.hu</span></div>
+      </div>
+      <form class="fm" id="fm" novalidate>
+        <div id="fmFields">
+          <h3>Ajánlatkérés</h3>
+          <p>Írja le röviden, mit tervez. Két munkanapon belül visszahívjuk.</p>
+          <label>Téma</label>
+          <div class="chips" id="topic"><button type="button" aria-pressed="true">Tervezés</button><button type="button" aria-pressed="false">Kivitelezés</button><button type="button" aria-pressed="false">Műszaki ellenőrzés</button><button type="button" aria-pressed="false">Pályázat</button><button type="button" aria-pressed="false">Mikrocölöpözés</button><button type="button" aria-pressed="false">Mobilkerítés</button></div>
+          <div class="two"><div><label for="fWho">Építtető</label><select id="fWho"><option>Magánszemély</option><option>Önkormányzat, intézmény</option><option>Vállalkozás</option></select></div><div><label for="fTown">Település</label><input id="fTown" placeholder="pl. Nagygerend"></div></div>
+          <div class="two"><div><label for="fName">Név</label><input id="fName" autocomplete="name"></div><div><label for="fTel">Telefon</label><input id="fTel" type="tel" autocomplete="tel" placeholder="+36"></div></div>
+          <label for="fMsg">Elképzelés</label><textarea id="fMsg" placeholder="Például: 120 m²-es családi ház saját telken, tavaszi kezdéssel."></textarea>
+          <button class="btn btn-g" type="submit">Küldés <svg><use href="#i-arrow"/></svg></button>
+          <p class="err" id="fmErr">Kérjük, adja meg a nevét és a telefonszámát.</p>
+        </div>
+        <div class="ok" id="fmOk"><b>Köszönjük, megkaptuk.</b><span id="fmOkTxt"></span></div>
+      </form>
+    </div>
+  </section>
+</div>
+
+<!-- ============================ REFERENCIÁK ============================ -->
+<div class="page" data-p="/referenciak">
+  <section class="ph"><div class="wrap">
+    <div class="crumb"><a href="#/">Főoldal</a> / Referenciák</div>
+    <h1>Referenciák</h1>
+    <p>Tervezés, kivitelezés, műszaki ellenőrzés, projektmenedzsment és pályázatírás önkormányzatoknak, egyesületeknek, vállalkozásoknak és magánépíttetőknek.</p>
+  </div></section>
+  <section class="sec" style="padding-top:50px"><div class="wrap"><div class="refmount"></div></div></section>
+  <section class="sec" style="padding-top:0"><div class="wrap">
+    <div class="sec-h"><h2>Teljes lista</h2><p>Évszám szerint csökkenő sorrendben. A szűrő a fenti térképpel közös.</p></div>
+    <table class="done"><thead><tr><th>Év</th><th>Munka</th><th>Település</th><th>Megrendelő</th><th>Szerepünk</th></tr></thead><tbody id="allBody"></tbody></table>
+  </div></section>
+</div>
+
+<!-- ============================ SZOLGÁLTATÁSOK ============================ -->
+<div class="page" data-p="/szolgaltatasok">
+  <section class="ph"><div class="wrap">
+    <div class="crumb"><a href="#/">Főoldal</a> / Szolgáltatások</div>
+    <h1>Szolgáltatások</h1>
+    <p>Tervezés, kivitelezés és helyszíni felügyelet, valamint pályázatfigyelés, pályázatírás és projektmenedzsment egy irodától.</p>
+  </div></section>
+  <section class="sec" style="padding-top:60px" id="epitoipar">
+    <div class="wrap">
+      <div class="lbl">Építőipar</div>
+      <div class="dets">
+        <div class="dt big"><h3>Építész tervezés</h3><p>Családi ház, társasház, irodaház és középület engedélyezési és kiviteli terve. Meglévő épületnél bővítés, tetőtér-beépítés, átalakítás. Gazdasági épületek, csarnokok, garázsok és melléképületek tervei.</p></div>
+        <div class="dt"><h3>Generálkivitelezés</h3><p>Lakó-, iroda-, ipari és mezőgazdasági épületek kivitelezése kulcsrakészen, saját és állandó alvállalkozói csapattal, jótállással.</p></div>
+        <div class="dt"><h3>Műszaki ellenőrzés</h3><p>Az építtető helyszíni képviselője. Ellenőrzi, hogy a munka a terv, a szerződés és az előírások szerint, a tervezett költségen belül készüljön.</p></div>
+        <div class="dt"><h3>Felelős műszaki vezetés</h3><p>A kivitelezés helyszíni irányítója. Felel az engedélynek és a terveknek megfelelő, szakszerű és biztonságos munkáért, vezeti az e-építési naplót.</p></div>
+        <div class="dt"><h3>Mobilkerítés</h3><p>Mobilkerítés bérbeadása építési területek lezárásához, szállítással és felállítással. A mennyiséget az alábbi számolóval becsülheti meg.</p></div>
+      </div>
+      <div class="cmp">
+        <div><h4>Műszaki ellenőr: az építtető oldalán</h4><p>Az Ön képviselője a helyszínen. Azt figyeli, hogy a kivitelező a terv, a szerződés és az előírások szerint dolgozzon. Ugyanazon a munkán nem lehet a kivitelező is.</p></div>
+        <div><h4>Felelős műszaki vezető: a kivitelező oldalán</h4><p>A kivitelezés irányítója. Ő felel azért, hogy az épület az engedély és a tervek szerint, szakszerűen és biztonságosan készüljön el.</p></div>
+      </div>
+
+      <div class="tool" id="mikrocolop">
+        <div class="viz"><svg id="drill" viewBox="0 0 480 340" role="img" aria-label="Ferde fúrás vázlata: fúrási szög, hossz, mélység és eltolás"></svg></div>
+        <div>
+          <h3>Mikrocölöpözés</h3>
+          <p>Vontatható fúrógéppel dolgozunk, a fúrási szög 30 és 90 fok között állítható. Rézsűben, ferde alapozásnál és szűk helyen is fúrunk, ahová nagy gép nem fér be.</p>
+          <div class="ctl">
+            <div class="row"><span>Fúrási szög</span><input type="range" id="angR" min="30" max="90" value="70" aria-label="Fúrási szög"><output id="angO">70°</output></div>
+            <div class="row"><span>Fúrási hossz</span><input type="range" id="lenR" min="1" max="12" step="0.5" value="6" aria-label="Fúrási hossz"><output id="lenO">6 m</output></div>
+          </div>
+          <div class="res"><div><b id="rDepth">–</b><span>függőleges mélység</span></div><div><b id="rOff">–</b><span>vízszintes eltolás</span></div><div><b id="rSoil">–</b><span>kitermelt talaj, Ø200 mm</span></div></div>
+          <ul class="uses"><li>Alapozás furatai</li><li>Kerítés- és korlátoszlopok</li><li>Közműoszlopok</li><li>Szondafurat, talajminta</li><li>Talajcsavar, talajhorgony</li><li>Ültetvények telepítése</li></ul>
+          <button class="btn btn-g" type="button" id="drillSend">Ezekkel az adatokkal ajánlatot kérek <svg><use href="#i-arrow"/></svg></button>
+        </div>
+      </div>
+
+      <div class="tool" id="kerites">
+        <div>
+          <h3>Mobilkerítés számoló</h3>
+          <p>Adja meg a lezárandó terület kerületét és a kapuk számát. Egy elem 3,5 méter hosszú és 2 méter magas, betontalpon áll, a szomszédos elemeket bilincs fogja össze.</p>
+          <div class="fence">
+            <div><label for="kPer">Kerület (m)</label><input id="kPer" type="number" min="10" max="2000" value="120" inputmode="numeric"></div>
+            <div><label for="kGate">Kapu (db)</label><input id="kGate" type="number" min="0" max="10" value="1" inputmode="numeric"></div>
+            <div><label for="kWeek">Időtartam (hét)</label><input id="kWeek" type="number" min="1" max="104" value="12" inputmode="numeric"></div>
+          </div>
+          <div class="res"><div><b id="kEl">–</b><span>kerítéselem</span></div><div><b id="kFoot">–</b><span>betontalp</span></div><div><b id="kClamp">–</b><span>bilincs</span></div></div>
+          <p id="kDates" style="font-size:15px"></p>
+          <button class="btn btn-g" type="button" id="fenceSend" style="margin-top:18px">Ajánlatot kérek erre <svg><use href="#i-arrow"/></svg></button>
+        </div>
+        <div class="viz"><svg id="fenceSvg" viewBox="0 0 480 300" role="img" aria-label="Kerítésvázlat"></svg></div>
+      </div>
+    </div>
+  </section>
+  <section class="sec" id="palyazat" style="background:var(--bg2)">
+    <div class="wrap">
+      <div class="lbl">Pályázat</div>
+      <div class="dets">
+        <div class="dt big"><h3>Pályázatírás</h3><p>Az előkészítés után az ügyféllel együtt, a kiíró feltételei szerint állítjuk össze a pályázati anyagot, és a beadás után a támogatási szerződés megkötéséig követjük. A díj és a vállalt feltételek a szerződésben szerepelnek.</p></div>
+        <div class="dt"><h3>Pályázatfigyelés</h3><p>A tevékenységhez és a fejlesztési elképzeléshez illő felhívásokat rövid kivonatban, e-mailben küldjük el.</p></div>
+        <div class="dt"><h3>Tanácsadás</h3><p>Személyes egyeztetés az irodában: mely felhívás illik a beruházáshoz, mi a saját forrás aránya, mennyi az előkészítési idő.</p></div>
+        <div class="dt"><h3>Elszámolás</h3><p>A nyertes pályázat után elkészítjük az elszámolást és a kifizetési kérelmeket.</p></div>
+        <div class="dt"><h3>Projektmenedzsment</h3><p>Ütemezés, beszerzések, változásbejelentések, és a fenntartási időszak jelentései.</p></div>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+<footer><div class="wrap">
+  <span id="copyY">© Gálfi Építő Kft.</span>
+  <span>9900 Körmend, Csalitos utca 6. · iroda@galfiepito.hu · Adatkezelési tájékoztató</span>
+</div></footer>
+
+<script>
+(function(){
+'use strict';
+const $ = id => document.getElementById(id);
+const NOW = new Date(), Y = NOW.getFullYear();
+const dstr = d => d.toLocaleDateString('hu-HU', { year: 'numeric', month: 'long', day: 'numeric' }).replace(/\.$/, ''); // a mondatvégi pontot a szöveg teszi ki
+const mstr = d => d.toLocaleDateString('hu-HU', { year: 'numeric', month: 'long' });
+const fmt = n => n.toLocaleString('hu-HU', { maximumFractionDigits: 2 }).replace(/ /g, ' ');
+
+/* ---------- építési tábla ---------- */
+let kiv = 'mi', pal = false;
+function board() {
+  const start = new Date(Y, NOW.getMonth() + 4, 1), end = new Date(Y, NOW.getMonth() + 4 + (pal ? 14 : 10), 0);
+  const us = n => ['us', 'Gálfi Építő Kft.', n || ''];
+  const rows = [
+    ['Építtető', ['', 'Ön', pal ? 'önkormányzat, egyesület vagy vállalkozás' : 'magánszemély, vállalkozás vagy önkormányzat']],
+    ['Tervező', us()],
+    ['Generálkivitelező', kiv === 'mi' ? us() : ['other', 'az Ön által választott kivitelező', '']],
+    ['Felelős műszaki vezető', kiv === 'mi' ? us() : ['other', 'a kivitelező biztosítja', '']],
+    ['Műszaki ellenőr', kiv === 'mi' ? ['other', 'független műszaki ellenőr', 'ugyanazon a munkán a kivitelezővel nem vonható össze'] : us('az Ön képviselője a helyszínen')],
+    ...(pal ? [['Pályázatíró, projektmenedzser', us('a beadástól az elszámolásig')]] : []),
+    ['Kivitelezés', ['', `${mstr(start)} – ${mstr(end)}`, 'tervezett, az engedélytől függően']]
+  ];
+  const prev = $('bTable').dataset.sig || '';
+  $('bTable').innerHTML = rows.map(([k, [c, v, s]]) => `<tr class="${c}" data-k="${k}"><td>${k}</td><td>${v}${s ? `<small>${s}</small>` : ''}</td></tr>`).join('');
+  const sig = rows.map(r => r[0] + r[1][1]).join('|');
+  if (prev) { const old = prev.split('|'); [...$('bTable').rows].forEach((tr, i) => { if (!old.includes(rows[i][0] + rows[i][1][1])) { tr.classList.add('flash'); setTimeout(() => tr.classList.remove('flash'), 900); } }); }
+  $('bTable').dataset.sig = sig;
+  $('bTitle').textContent = pal ? 'Közösségi épület felújítása' : 'Családi ház építése';
+  $('bNote').textContent = kiv === 'mi'
+    ? 'Ha mi építjük, a műszaki ellenőrt Ön vagy a támogató jelöli ki; ezt a szerepet ugyanazon a munkán nem vállalhatjuk.'
+    : 'Ha más kivitelező épít, tervezőként és műszaki ellenőrként az Ön oldalán állunk.';
+  document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === kiv));
+}
+document.querySelector('.seg').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { kiv = b.dataset.k; board(); } });
+$('bPal').addEventListener('change', e => { pal = e.target.checked; board(); });
+board();
+
+/* ---------- folyamat ---------- */
+const STEPS = [
+  { t: 'Ötlet és forrás', s: ['Elképzelés felmérése', 'Költségbecslés', 'Pályázatfigyelés'] },
+  { t: 'Pályázat', s: ['Tanácsadás', 'Pályázatírás', 'Benyújtás, követés'] },
+  { t: 'Tervezés', s: ['Engedélyezési terv', 'Kiviteli terv', 'Terv a pályázattal összhangban'] },
+  { t: 'Kivitelezés', s: ['Generálkivitelezés', 'Mikrocölöpözés, alapozás', 'Mobilkerítés'] },
+  { t: 'Felügyelet', s: ['Felelős műszaki vezetés', 'Műszaki ellenőrzés', 'E-építési napló'] },
+  { t: 'Átadás, elszámolás', s: ['Műszaki átadás', 'Pályázati elszámolás', 'Fenntartási jelentések'] }
+];
+const AUD = {
+  csalad: { on: [0, 2, 3, 4, 5], why: { 0: 'Költségkeret már a tervezés előtt.', 2: 'Engedélyezési és kiviteli terv egy helyről.', 3: 'Kulcsrakészen, jótállással.', 4: 'Ha más építi, műszaki ellenőrként képviseljük.', 5: 'Átadás, és ha volt támogatás, az elszámolás is.' }, note: '<b>Családi háznál</b> a legtöbbet a pontos terv és a reális költségbecslés takarítja meg. Ha a kivitelezést más végzi, műszaki ellenőrként az Ön oldalán állunk.', who: 'Magánszemély' },
+  onk: { on: [0, 1, 2, 3, 4, 5], why: { 0: 'A friss felhívásokat leválogatjuk, röviden.', 1: 'Pályázatírás szerződésben rögzített feltételekkel.', 2: 'A terv és a költségbecslés a felhíváshoz igazítva.', 3: 'Közösségi épületek, piactér, kerékpárút.', 4: 'Műszaki ellenőrzés önkormányzati beruházáson.', 5: 'Elszámolás, kifizetési kérelem, fenntartás.' }, note: '<b>Önkormányzati beruházásnál</b> a pályázat, a terv és a költségbecslés összhangján múlik az elszámolhatóság. Ezért a hármat egy kézben tartjuk.', who: 'Önkormányzat, intézmény' },
+  ceg: { on: [0, 1, 2, 3, 5], why: { 0: 'Fejlesztési forrás a tevékenységhez.', 1: 'Gépbeszerzési és telephely-fejlesztési pályázatok.', 2: 'Csarnok, üzem, szolgáltatóépület tervei.', 3: 'Ipari és mezőgazdasági épületek kivitelezése.', 5: 'Elszámolás és fenntartási jelentések.' }, note: '<b>Vállalkozásnál</b> a fejlesztés és a forrás együtt tervezhető: csarnok, üzemépület vagy gépbeszerzés, a pályázattól az átadásig.', who: 'Vállalkozás' }
+};
+let aud = 'csalad';
+function flow() {
+  const A = AUD[aud];
+  $('flow').innerHTML = STEPS.map((s, i) => { const on = A.on.includes(i); return `<div class="st ${on ? 'on' : 'off'}"><div class="dot">${i + 1}</div><div><h4>${s.t}</h4><ul>${s.s.map(x => `<li>${x}</li>`).join('')}</ul><div class="why">${on ? (A.why[i] || '') : 'Ennél a projekttípusnál általában nem kell.'}</div></div></div>`; }).join('');
+  $('flowNote').innerHTML = A.note;
+  document.querySelectorAll('#aud button').forEach(b => b.setAttribute('aria-pressed', b.dataset.a === aud));
+}
+$('aud').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { aud = b.dataset.a; flow(); } });
+$('flowBtn').addEventListener('click', () => { $('fWho').value = AUD[aud].who; });
+flow();
+
+/* ---------- referenciák (kitalált folyóvölgy, kitalált települések; a székhely valódi város) ---------- */
+const ROLE = { terv: ['Tervezés', '#1e4635'], kiv: ['Kivitelezés', '#c06a12'], me: ['Műszaki ellenőrzés', '#2c7c8c'], pm: ['Projektmenedzsment', '#6b4fa0'], pi: ['Pályázatírás', '#5d7d24'] };
+const MAP = {"river": "M-20.0 244.1 L-16.6 248.3 L-13.3 252.6 L-9.9 257.0 L-6.5 261.2 L-3.2 265.4 L0.2 269.3 L3.5 273.0 L6.9 276.3 L10.3 279.3 L13.6 281.7 L17.0 283.7 L20.4 285.1 L23.7 286.0 L27.1 286.3 L30.5 286.2 L33.8 285.5 L37.2 284.4 L40.5 282.9 L43.9 281.0 L47.3 279.0 L50.6 276.7 L54.0 274.3 L57.4 271.9 L60.7 269.6 L64.1 267.4 L67.5 265.4 L70.8 263.5 L74.2 262.0 L77.5 260.7 L80.9 259.8 L84.3 259.1 L87.6 258.7 L91.0 258.5 L94.4 258.6 L97.7 258.9 L101.1 259.2 L104.5 259.6 L107.8 260.0 L111.2 260.4 L114.5 260.6 L117.9 260.7 L121.3 260.7 L124.6 260.4 L128.0 259.9 L131.4 259.1 L134.7 258.2 L138.1 257.1 L141.5 255.8 L144.8 254.4 L148.2 252.9 L151.5 251.5 L154.9 250.1 L158.3 248.9 L161.6 247.9 L165.0 247.2 L168.4 246.8 L171.7 246.7 L175.1 247.1 L178.5 247.9 L181.8 249.2 L185.2 250.9 L188.5 253.0 L191.9 255.6 L195.3 258.5 L198.6 261.6 L202.0 265.1 L205.4 268.6 L208.7 272.3 L212.1 275.9 L215.5 279.4 L218.8 282.8 L222.2 285.9 L225.5 288.7 L228.9 291.2 L232.3 293.2 L235.6 294.8 L239.0 295.9 L242.4 296.6 L245.7 296.8 L249.1 296.5 L252.5 295.9 L255.8 295.0 L259.2 293.7 L262.5 292.3 L265.9 290.6 L269.3 288.9 L272.6 287.1 L276.0 285.4 L279.4 283.7 L282.7 282.1 L286.1 280.7 L289.5 279.5 L292.8 278.4 L296.2 277.5 L299.5 276.8 L302.9 276.2 L306.3 275.7 L309.6 275.2 L313.0 274.8 L316.4 274.2 L319.7 273.6 L323.1 272.7 L326.5 271.7 L329.8 270.3 L333.2 268.7 L336.5 266.7 L339.9 264.4 L343.3 261.7 L346.6 258.7 L350.0 255.3 L353.4 251.7 L356.7 247.9 L360.1 244.0 L363.5 239.9 L366.8 235.8 L370.2 231.8 L373.5 228.0 L376.9 224.4 L380.3 221.1 L383.6 218.2 L387.0 215.7 L390.4 213.7 L393.7 212.2 L397.1 211.3 L400.5 210.9 L403.8 211.0 L407.2 211.6 L410.5 212.7 L413.9 214.1 L417.3 216.0 L420.6 218.1 L424.0 220.5 L427.4 222.9 L430.7 225.5 L434.1 228.0 L437.5 230.5 L440.8 232.9 L444.2 235.0 L447.5 237.0 L450.9 238.7 L454.3 240.2 L457.6 241.5 L461.0 242.5 L464.4 243.3 L467.7 243.9 L471.1 244.5 L474.5 244.9 L477.8 245.3 L481.2 245.8 L484.5 246.4 L487.9 247.1 L491.3 248.0 L494.6 249.1 L498.0 250.5 L501.4 252.1 L504.7 254.0 L508.1 256.1 L511.5 258.5 L514.8 261.0 L518.2 263.6 L521.5 266.4 L524.9 269.1 L528.3 271.8 L531.6 274.3 L535.0 276.6 L538.4 278.7 L541.7 280.4 L545.1 281.8 L548.5 282.7 L551.8 283.2 L555.2 283.2 L558.5 282.7 L561.9 281.7 L565.3 280.3 L568.6 278.5 L572.0 276.3 L575.4 273.9 L578.7 271.2 L582.1 268.4 L585.5 265.6 L588.8 262.8 L592.2 260.1 L595.5 257.5 L598.9 255.3 L602.3 253.3 L605.6 251.7 L609.0 250.5 L612.4 249.7 L615.7 249.3 L619.1 249.3 L622.5 249.7 L625.8 250.5 L629.2 251.5 L632.5 252.9 L635.9 254.4 L639.3 256.1 L642.6 257.9 L646.0 259.7 L649.4 261.5 L652.7 263.2 L656.1 264.8 L659.5 266.3 L662.8 267.6 L666.2 268.7 L669.5 269.6 L672.9 270.4 L676.3 271.1 L679.6 271.7 L683.0 272.3 L686.4 273.0 L689.7 273.7 L693.1 274.6 L696.5 275.7 L699.8 277.0 L703.2 278.7 L706.5 280.7 L709.9 283.1 L713.3 285.9 L716.6 289.1 L720.0 292.7", "road": "M-20.0 142.4 L-16.6 143.9 L-13.3 145.4 L-9.9 146.9 L-6.5 148.4 L-3.2 149.9 L0.2 151.4 L3.5 152.8 L6.9 154.3 L10.3 155.7 L13.6 157.1 L17.0 158.5 L20.4 159.9 L23.7 161.2 L27.1 162.5 L30.5 163.8 L33.8 165.1 L37.2 166.4 L40.5 167.6 L43.9 168.8 L47.3 170.0 L50.6 171.1 L54.0 172.2 L57.4 173.3 L60.7 174.4 L64.1 175.4 L67.5 176.4 L70.8 177.3 L74.2 178.2 L77.5 179.1 L80.9 179.9 L84.3 180.7 L87.6 181.5 L91.0 182.2 L94.4 182.9 L97.7 183.6 L101.1 184.2 L104.5 184.7 L107.8 185.3 L111.2 185.8 L114.5 186.2 L117.9 186.6 L121.3 187.0 L124.6 187.3 L128.0 187.6 L131.4 187.8 L134.7 188.1 L138.1 188.2 L141.5 188.4 L144.8 188.4 L148.2 188.5 L151.5 188.5 L154.9 188.5 L158.3 188.4 L161.6 188.3 L165.0 188.2 L168.4 188.0 L171.7 187.8 L175.1 187.6 L178.5 187.3 L181.8 187.0 L185.2 186.7 L188.5 186.3 L191.9 185.9 L195.3 185.5 L198.6 185.0 L202.0 184.5 L205.4 184.0 L208.7 183.5 L212.1 183.0 L215.5 182.4 L218.8 181.8 L222.2 181.2 L225.5 180.5 L228.9 179.9 L232.3 179.2 L235.6 178.6 L239.0 177.9 L242.4 177.2 L245.7 176.4 L249.1 175.7 L252.5 175.0 L255.8 174.2 L259.2 173.5 L262.5 172.7 L265.9 172.0 L269.3 171.2 L272.6 170.4 L276.0 169.7 L279.4 168.9 L282.7 168.2 L286.1 167.4 L289.5 166.7 L292.8 165.9 L296.2 165.2 L299.5 164.4 L302.9 163.7 L306.3 163.0 L309.6 162.3 L313.0 161.6 L316.4 160.9 L319.7 160.3 L323.1 159.6 L326.5 159.0 L329.8 158.4 L333.2 157.8 L336.5 157.2 L339.9 156.6 L343.3 156.0 L346.6 155.5 L350.0 155.0 L353.4 154.5 L356.7 154.1 L360.1 153.6 L363.5 153.2 L366.8 152.8 L370.2 152.4 L373.5 152.0 L376.9 151.7 L380.3 151.4 L383.6 151.1 L387.0 150.9 L390.4 150.6 L393.7 150.4 L397.1 150.2 L400.5 150.1 L403.8 149.9 L407.2 149.8 L410.5 149.7 L413.9 149.6 L417.3 149.6 L420.6 149.6 L424.0 149.6 L427.4 149.6 L430.7 149.7 L434.1 149.8 L437.5 149.9 L440.8 150.0 L444.2 150.1 L447.5 150.3 L450.9 150.5 L454.3 150.7 L457.6 150.9 L461.0 151.2 L464.4 151.5 L467.7 151.8 L471.1 152.1 L474.5 152.4 L477.8 152.8 L481.2 153.2 L484.5 153.5 L487.9 154.0 L491.3 154.4 L494.6 154.8 L498.0 155.3 L501.4 155.8 L504.7 156.3 L508.1 156.8 L511.5 157.3 L514.8 157.9 L518.2 158.4 L521.5 159.0 L524.9 159.6 L528.3 160.2 L531.6 160.8 L535.0 161.4 L538.4 162.0 L541.7 162.7 L545.1 163.3 L548.5 164.0 L551.8 164.7 L555.2 165.4 L558.5 166.1 L561.9 166.8 L565.3 167.5 L568.6 168.2 L572.0 169.0 L575.4 169.7 L578.7 170.5 L582.1 171.3 L585.5 172.1 L588.8 172.8 L592.2 173.6 L595.5 174.5 L598.9 175.3 L602.3 176.1 L605.6 176.9 L609.0 177.8 L612.4 178.6 L615.7 179.5 L619.1 180.3 L622.5 181.2 L625.8 182.1 L629.2 183.0 L632.5 183.9 L635.9 184.8 L639.3 185.7 L642.6 186.6 L646.0 187.5 L649.4 188.5 L652.7 189.4 L656.1 190.4 L659.5 191.3 L662.8 192.3 L666.2 193.3 L669.5 194.2 L672.9 195.2 L676.3 196.2 L679.6 197.2 L683.0 198.2 L686.4 199.3 L689.7 200.3 L693.1 201.3 L696.5 202.3 L699.8 203.4 L703.2 204.4 L706.5 205.5 L709.9 206.5 L713.3 207.6 L716.6 208.7 L720.0 209.8", "rail": "M-20.0 326.1 L-16.6 327.3 L-13.3 328.5 L-9.9 329.7 L-6.5 330.8 L-3.2 331.9 L0.2 333.0 L3.5 334.1 L6.9 335.1 L10.3 336.1 L13.6 337.1 L17.0 338.0 L20.4 338.9 L23.7 339.8 L27.1 340.7 L30.5 341.5 L33.8 342.3 L37.2 343.1 L40.5 343.9 L43.9 344.6 L47.3 345.3 L50.6 346.0 L54.0 346.7 L57.4 347.3 L60.7 347.9 L64.1 348.5 L67.5 349.1 L70.8 349.6 L74.2 350.2 L77.5 350.7 L80.9 351.2 L84.3 351.6 L87.6 352.1 L91.0 352.5 L94.4 352.9 L97.7 353.3 L101.1 353.7 L104.5 354.0 L107.8 354.4 L111.2 354.7 L114.5 355.0 L117.9 355.3 L121.3 355.6 L124.6 355.8 L128.0 356.1 L131.4 356.3 L134.7 356.6 L138.1 356.8 L141.5 357.0 L144.8 357.2 L148.2 357.4 L151.5 357.5 L154.9 357.7 L158.3 357.8 L161.6 358.0 L165.0 358.1 L168.4 358.2 L171.7 358.3 L175.1 358.4 L178.5 358.5 L181.8 358.6 L185.2 358.6 L188.5 358.7 L191.9 358.7 L195.3 358.7 L198.6 358.7 L202.0 358.7 L205.4 358.7 L208.7 358.7 L212.1 358.6 L215.5 358.6 L218.8 358.5 L222.2 358.4 L225.5 358.3 L228.9 358.2 L232.3 358.0 L235.6 357.9 L239.0 357.7 L242.4 357.5 L245.7 357.3 L249.1 357.1 L252.5 356.9 L255.8 356.6 L259.2 356.3 L262.5 356.0 L265.9 355.7 L269.3 355.4 L272.6 355.0 L276.0 354.7 L279.4 354.3 L282.7 353.9 L286.1 353.4 L289.5 353.0 L292.8 352.5 L296.2 352.1 L299.5 351.6 L302.9 351.0 L306.3 350.5 L309.6 349.9 L313.0 349.4 L316.4 348.8 L319.7 348.2 L323.1 347.6 L326.5 347.0 L329.8 346.3 L333.2 345.7 L336.5 345.0 L339.9 344.3 L343.3 343.6 L346.6 343.0 L350.0 342.3 L353.4 341.6 L356.7 340.8 L360.1 340.1 L363.5 339.4 L366.8 338.7 L370.2 338.0 L373.5 337.3 L376.9 336.6 L380.3 335.9 L383.6 335.2 L387.0 334.5 L390.4 333.8 L393.7 333.1 L397.1 332.5 L400.5 331.8 L403.8 331.2 L407.2 330.6 L410.5 330.0 L413.9 329.4 L417.3 328.9 L420.6 328.3 L424.0 327.8 L427.4 327.3 L430.7 326.9 L434.1 326.4 L437.5 326.0 L440.8 325.7 L444.2 325.3 L447.5 325.0 L450.9 324.8 L454.3 324.5 L457.6 324.3 L461.0 324.1 L464.4 324.0 L467.7 323.9 L471.1 323.9 L474.5 323.8 L477.8 323.9 L481.2 323.9 L484.5 324.0 L487.9 324.2 L491.3 324.4 L494.6 324.6 L498.0 324.9 L501.4 325.2 L504.7 325.5 L508.1 325.9 L511.5 326.4 L514.8 326.8 L518.2 327.4 L521.5 327.9 L524.9 328.5 L528.3 329.2 L531.6 329.8 L535.0 330.5 L538.4 331.3 L541.7 332.1 L545.1 332.9 L548.5 333.8 L551.8 334.7 L555.2 335.6 L558.5 336.5 L561.9 337.5 L565.3 338.5 L568.6 339.6 L572.0 340.6 L575.4 341.7 L578.7 342.8 L582.1 344.0 L585.5 345.1 L588.8 346.3 L592.2 347.5 L595.5 348.7 L598.9 350.0 L602.3 351.2 L605.6 352.5 L609.0 353.7 L612.4 355.0 L615.7 356.3 L619.1 357.6 L622.5 358.9 L625.8 360.2 L629.2 361.5 L632.5 362.8 L635.9 364.1 L639.3 365.4 L642.6 366.8 L646.0 368.1 L649.4 369.4 L652.7 370.7 L656.1 372.0 L659.5 373.3 L662.8 374.5 L666.2 375.8 L669.5 377.1 L672.9 378.3 L676.3 379.6 L679.6 380.8 L683.0 382.0 L686.4 383.2 L689.7 384.4 L693.1 385.6 L696.5 386.8 L699.8 388.0 L703.2 389.1 L706.5 390.2 L709.9 391.4 L713.3 392.5 L716.6 393.6 L720.0 394.6", "side": "M322.0 165.8 L352.0 223.2 L352.0 283.2 L362.0 336.7", "bridge": [352, 253.2], "forest": ["M307.4 60.0 L314.6 65.8 L320.8 72.4 L319.3 79.4 L307.3 86.2 L287.6 91.5 L266.4 94.7 L248.2 95.7 L233.2 95.4 L218.2 95.0 L200.0 95.4 L179.1 96.7 L159.0 98.0 L143.7 98.1 L133.6 96.0 L124.9 91.5 L113.1 85.2 L96.6 78.2 L79.2 71.5 L67.8 65.5 L67.4 60.0 L77.6 54.2 L92.5 47.6 L105.4 40.6 L113.1 33.8 L117.9 28.5 L125.3 25.3 L139.2 24.3 L159.0 24.6 L180.6 25.0 L200.0 24.6 L216.6 23.3 L233.2 22.0 L252.7 21.9 L274.7 24.0 L294.6 28.5 L307.3 34.8 L310.4 41.8 L307.5 48.5 L304.8 54.5Z", "M643.2 70.0 L647.3 77.2 L654.2 83.3 L656.0 88.5 L646.8 93.9 L626.8 100.1 L601.6 107.0 L577.8 113.6 L558.1 118.6 L540.2 120.7 L520.0 119.5 L496.1 115.7 L471.6 110.9 L451.4 106.4 L438.4 102.9 L429.9 100.1 L420.3 96.9 L405.1 92.2 L385.8 85.8 L369.2 78.0 L363.2 70.0 L370.8 62.8 L387.9 56.7 L406.5 51.5 L420.3 46.1 L428.8 39.9 L437.1 33.0 L450.7 26.4 L471.6 21.4 L496.4 19.3 L520.0 20.5 L539.9 24.3 L558.1 29.1 L578.5 33.6 L602.9 37.1 L627.9 39.9 L646.8 43.1 L654.6 47.8 L652.1 54.2 L645.8 62.0Z", "M211.8 470.0 L202.8 476.9 L189.0 483.8 L176.8 489.9 L169.4 494.3 L164.8 497.2 L158.1 499.2 L145.6 501.4 L127.6 504.4 L107.9 508.1 L90.0 511.6 L74.8 513.4 L59.7 512.6 L42.0 509.1 L21.9 503.5 L3.4 497.2 L-8.5 491.2 L-11.7 486.0 L-9.0 481.2 L-6.3 476.0 L-8.2 470.0 L-14.5 463.1 L-20.2 456.2 L-19.2 450.1 L-8.5 445.7 L9.3 442.8 L28.8 440.8 L45.7 438.6 L59.7 435.6 L73.4 431.9 L90.0 428.4 L109.2 426.6 L127.6 427.4 L141.8 430.9 L151.2 436.5 L158.9 442.8 L169.4 448.8 L184.3 454.0 L200.2 458.8 L211.0 464.0Z", "M555.1 480.0 L564.8 485.2 L572.3 490.6 L569.4 496.5 L553.4 503.1 L528.4 509.4 L502.2 514.4 L480.1 517.2 L461.8 517.6 L442.9 516.3 L420.0 514.4 L393.8 513.0 L369.0 512.5 L350.4 512.5 L337.8 511.8 L326.4 509.4 L310.7 505.0 L289.3 499.0 L267.7 492.2 L254.4 485.7 L255.1 480.0 L268.5 474.8 L287.0 469.4 L302.1 463.5 L310.7 456.9 L316.3 450.6 L325.9 445.6 L343.9 442.8 L369.0 442.4 L396.0 443.7 L420.0 445.6 L440.7 447.0 L461.8 447.5 L486.6 447.5 L514.1 448.2 L538.6 450.6 L553.4 455.0 L556.6 461.0 L553.0 467.8 L550.7 474.3Z", "M732.2 420.0 L736.3 428.7 L734.3 437.2 L726.1 444.4 L714.8 449.5 L704.3 453.0 L696.4 455.9 L689.9 459.4 L682.3 464.1 L672.1 469.2 L660.0 473.4 L648.4 475.0 L639.1 473.0 L631.5 467.8 L623.6 460.6 L613.5 453.0 L601.6 446.1 L591.1 440.1 L585.7 434.3 L586.7 427.8 L592.2 420.0 L598.1 411.3 L601.1 402.8 L601.3 395.6 L601.6 390.5 L605.3 387.0 L614.1 384.1 L626.3 380.6 L639.1 375.9 L650.2 370.8 L660.0 366.6 L670.3 365.0 L682.3 367.0 L695.1 372.2 L705.9 379.4 L712.4 387.0 L714.8 393.9 L715.9 399.9 L718.9 405.7 L725.0 412.2Z"], "towns": {"Körmend": [352, 305.2], "Alsóbárdos": [78, 308.6], "Felsőbárdos": [120, 182.7], "Nagygerend": [222, 349.8], "Kisgerend": [262, 234.5], "Martonfalva": [446, 172.1], "Szilasmajor": [512, 328.9], "Ligetvölgy": [600, 202.6], "Csárdahát": [650, 307.9], "Rétszentmiklós": [300, 426.7], "Hegyesmező": [470, 94.3], "Pálfölde": [160, 408.4], "Berekalja": [560, 442.3]}, "seat": "Körmend", "ctx": {"Kendermajor": [60, 120.1], "Újhegy": [300, 106.7], "Várfölde": [640, 96.5], "Nyírespuszta": [400, 415.9]}};
+// [település, munka, szerepek, megrendelő, évek a mai évhez képest, méret]
+const PROJ = [
+  ['Körmend', 'Családi ház', ['terv', 'kiv'], 'magánépíttető', 3, '146 m²'],
+  ['Körmend', 'Társasház, 6 lakás', ['kiv'], 'vállalkozás', 1, '520 m²'],
+  ['Körmend', 'Szerelőcsarnok engedélyezési terve', ['terv'], 'vállalkozás', 5, '980 m²'],
+  ['Nagygerend', 'Fedett piactér és árusítóhelyek', ['kiv', 'pm'], 'önkormányzat', 1, '640 m²'],
+  ['Martonfalva', 'Minibölcsőde', ['terv', 'kiv'], 'önkormányzat', 2, '210 m²'],
+  ['Martonfalva', 'Gondozási központ felújítása', ['me', 'pm', 'pi'], 'egyházi fenntartó', 4, '620 m²'],
+  ['Martonfalva', 'Családi ház', ['terv'], 'magánépíttető', 1, '132 m²'],
+  ['Martonfalva', 'Iskolaudvar és sportpálya', ['me'], 'önkormányzat', 8, '1 800 m²'],
+  ['Szilasmajor', 'Szabadstrand vizesblokkja és öltözője', ['kiv'], 'önkormányzat', 2, '96 m²'],
+  ['Szilasmajor', 'Kerékpárút és pihenőhely', ['me', 'pm', 'pi'], 'önkormányzat', 6, '2,4 km'],
+  ['Csárdahát', 'Vízitúra-pihenő fogadóépülete', ['terv', 'me'], 'turisztikai egyesület', 4, '180 m²'],
+  ['Csárdahát', 'Vendégház felújítása', ['kiv'], 'magánépíttető', 1, '220 m²'],
+  ['Alsóbárdos', 'Faluház bővítése és energetikai felújítása', ['me', 'pi'], 'önkormányzat', 3, '410 m²'],
+  ['Alsóbárdos', 'Járdák és csapadékvíz-elvezetés', ['me'], 'önkormányzat', 7, '1,1 km'],
+  ['Alsóbárdos', 'Családi ház bővítése', ['terv', 'kiv'], 'magánépíttető', 2, '92 m²'],
+  ['Kisgerend', 'Orvosi rendelő felújítása', ['me', 'pm'], 'önkormányzat', 4, '160 m²'],
+  ['Felsőbárdos', 'Kerékpáros szolgáltatópont', ['terv', 'pi'], 'turisztikai egyesület', 8, '64 m²'],
+  ['Ligetvölgy', 'Turisztikai fejlesztési pályázat és tanulmány', ['pi', 'pm'], 'turisztikai egyesület', 9, ''],
+  ['Ligetvölgy', 'Folyóparti sétány felújítása', ['me'], 'önkormányzat', 5, '380 m'],
+  ['Rétszentmiklós', 'Óvoda tetőcseréje és bővítése', ['kiv', 'pi'], 'önkormányzat', 2, '290 m²'],
+  ['Rétszentmiklós', 'Raktárcsarnok', ['terv', 'kiv'], 'vállalkozás', 6, '720 m²'],
+  ['Pálfölde', 'Állattartó épület és trágyatároló', ['me'], 'mezőgazdasági vállalkozás', 5, '1 150 m²'],
+  ['Pálfölde', 'Szolgáltatóház engedélyezési terve', ['terv'], 'önkormányzat', 7, '240 m²'],
+  ['Hegyesmező', 'Forgácsolóüzem csarnoka', ['terv', 'me'], 'vállalkozás', 3, '1 400 m²'],
+  ['Hegyesmező', 'Gépbeszerzési pályázat', ['pi', 'pm'], 'vállalkozás', 4, ''],
+  ['Berekalja', 'Közösségi ház akadálymentesítése', ['kiv', 'pm'], 'önkormányzat', 3, '180 m²'],
+  ['Berekalja', 'Pihenőhely és kilátó', ['kiv'], 'önkormányzat', 6, '40 m²']
+];
+const LBL = { 'Körmend': ['start', 13, 18], 'Csárdahát': ['end', -13, 5] };
+let role = 'all', town = 'Körmend';
+const REFT = Object.keys(MAP.towns);
+function refHTML() {
+  return `<div class="chips refchips">${[['all', 'Összes', '#141a17'], ...Object.entries(ROLE).map(([k, [n, c]]) => [k, n, c])].map(([k, n, c]) => `<button type="button" data-r="${k}" aria-pressed="${k === role}"><i style="background:${c}"></i>${n}</button>`).join('')}</div>
+  <div class="mapwrap"><div class="mapbox"><p class="maphint">A térkép oldalra húzható.</p><div class="mapscroll"><svg class="refmap" viewBox="0 0 700 520" role="img" aria-label="Referenciák térképe"></svg></div><div class="legend"><span><i class="lp"></i>referencia</span><span><i class="lc"></i>település</span><span><i class="lw"></i>folyó</span><span><i class="lm"></i>főút</span><span><i class="lr"></i>vasút</span></div></div><div class="side"><h3 class="tName"></h3><div class="cnt"></div><div class="plist"></div></div></div>`;
+}
+document.querySelectorAll('.refmount').forEach(m => m.innerHTML = refHTML());
+function centerMap() { document.querySelectorAll('.page.on .mapscroll').forEach(mb => { if (mb.scrollWidth > mb.clientWidth + 4) { const k = mb.querySelector('svg').getBoundingClientRect().width / 700; mb.scrollLeft = Math.max(0, MAP.towns[town][0] * k - mb.clientWidth / 2); } }); }
+const roleTags = r => r.map(k => `<i style="background:${ROLE[k][1]}">${ROLE[k][0]}</i>`).join('');
+function drawRef() {
+  const vis = PROJ.filter(p => role === 'all' || p[2].includes(role));
+  const towns = [...new Set(vis.map(p => p[0]))];
+  if (!towns.includes(town)) town = towns[0];
+  const T = MAP.towns;
+  let g = `<rect width="700" height="520" fill="#eef1ea"/>`;
+  MAP.forest.forEach(d => { g += `<path d="${d}" fill="#dde6d3"/>`; });
+  g += `<path d="${MAP.river}" fill="none" stroke="#e2ebd9" stroke-width="74" stroke-linecap="round" stroke-linejoin="round"/>`;
+  g += `<path d="${MAP.road}" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="${MAP.road}" fill="none" stroke="#c98a1b" stroke-width="3.4" stroke-linecap="round"/>`;
+  g += `<path d="${MAP.side}" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="${MAP.side}" fill="none" stroke="#a9b0ab" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`;
+  g += `<path d="${MAP.river}" fill="none" stroke="#86b3bd" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="${MAP.river}" fill="none" stroke="#bcd7dc" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`;
+  { const [bx, by] = MAP.bridge; g += `<rect x="${bx - 4}" y="${by - 9}" width="8" height="18" fill="#fff" stroke="#6f7a74" stroke-width="1.2"/>`; }
+  g += `<path d="${MAP.rail}" fill="none" stroke="#6f7a74" stroke-width="3"/><path d="${MAP.rail}" fill="none" stroke="#fff" stroke-width="1.4" stroke-dasharray="5 5"/>`;
+  Object.entries(MAP.ctx).forEach(([t, [x, y]]) => { g += `<circle cx="${x}" cy="${y}" r="3" fill="#99a39d"/><text x="${x}" y="${y - 9}" text-anchor="middle" font-family="Hanken Grotesk" font-weight="600" font-size="11.5" fill="#7a847e" paint-order="stroke" stroke="#eef1ea" stroke-width="3">${t}</text>`; });
+  REFT.forEach(t => { const [x, y] = T[t]; const n = vis.filter(p => p[0] === t).length; const all = PROJ.filter(p => p[0] === t).length; const L = LBL[t] || ['start', 12, 5];
+    g += `<g class="pin${n ? '' : ' dim'}${t === town ? ' sel' : ''}" data-t="${t}" tabindex="${n ? 0 : -1}" role="button" aria-label="${t}, ${n} munka"><circle class="o" cx="${x}" cy="${y}" r="${5 + Math.min(all, 4) * .8}"/><circle class="i" cx="${x}" cy="${y}" r="2.6"/><text x="${x + L[1]}" y="${y + L[2]}" text-anchor="${L[0]}" paint-order="stroke" stroke="#eef1ea" stroke-width="4">${t}${t === MAP.seat ? ' (iroda)' : ''}${n ? ` · ${n}` : ''}</text></g>`; });
+  g += `<g transform="translate(655 44)"><path d="M0 -18 L7 6 L0 1 L-7 6Z" fill="#141a17"/><text y="22" text-anchor="middle" font-family="Hanken Grotesk" font-weight="800" font-size="12" fill="#141a17">É</text></g>`;
+  g += `<g transform="translate(24 494)"><rect width="80" height="5" fill="#141a17"/><rect width="40" height="5" fill="#fff" stroke="#141a17"/><text x="40" y="-6" text-anchor="middle" font-family="Hanken Grotesk" font-weight="700" font-size="11" fill="#141a17">5 km</text></g>`;
+  g += `<text x="690" y="512" text-anchor="end" font-family="Hanken Grotesk" font-size="10" fill="#8a948e">Kitalált térkép a demóhoz</text>`;
+  document.querySelectorAll('.refmap').forEach(s => s.innerHTML = g);
+  const list = vis.filter(p => p[0] === town).sort((a, b) => a[4] - b[4]);
+  document.querySelectorAll('.tName').forEach(e => e.textContent = town);
+  document.querySelectorAll('.side .cnt').forEach(e => e.textContent = `${list.length} munka${role !== 'all' ? ' · ' + ROLE[role][0].toLowerCase() : ''} · összesen ${vis.length} a szűrésben`);
+  document.querySelectorAll('.plist').forEach(e => e.innerHTML = list.map(([, n, r, who, ago, size]) => `<div class="pj"><span style="background:${ROLE[r[0]][1]}"></span><div><b>${n}</b><em>${Y - ago} · ${who}${size ? ' · ' + size : ''}</em><div class="tagr">${roleTags(r)}</div></div></div>`).join(''));
+  document.querySelectorAll('.refchips button').forEach(b => b.setAttribute('aria-pressed', b.dataset.r === role));
+  $('allBody').innerHTML = [...vis].sort((a, b) => a[4] - b[4] || a[0].localeCompare(b[0], 'hu')).map(([t, n, r, who, ago]) => `<tr><td class="y">${Y - ago}</td><td><b>${n}</b></td><td>${t}</td><td>${who}</td><td><span class="tagr" style="margin:0">${roleTags(r)}</span></td></tr>`).join('');
+  centerMap();
+}
+document.addEventListener('click', e => {
+  const c = e.target.closest('.refchips button'); if (c) { role = c.dataset.r; drawRef(); return; }
+  const p = e.target.closest('.pin'); if (p && !p.classList.contains('dim')) { town = p.dataset.t; drawRef(); }
+});
+document.addEventListener('keydown', e => { const p = e.target.closest && e.target.closest('.pin'); if (p && (e.key === 'Enter' || e.key === ' ') && !p.classList.contains('dim')) { e.preventDefault(); town = p.dataset.t; drawRef(); } });
+drawRef();
+// tények és elkészült épületek
+$('fRef').textContent = PROJ.length; $('fTown').textContent = REFT.length; $('fYear').textContent = Math.max(...PROJ.map(p => p[4])) + 6;
+$('doneBody').innerHTML = PROJ.filter(p => p[2].includes('kiv')).sort((a, b) => a[4] - b[4]).slice(0, 7).map(([t, n, r, who, ago, size]) => `<tr><td class="y">${Y - ago}</td><td><b>${n}</b></td><td>${t}</td><td class="m">${size}</td><td><span class="tagr" style="margin:0">${roleTags(r)}</span></td></tr>`).join('');
+
+/* ---------- mikrocölöp: ferde fúrás vázlata ---------- */
+function drill() {
+  const a = +$('angR').value, L = +$('lenR').value;
+  $('angO').textContent = a + '°'; $('lenO').textContent = fmt(L) + ' m';
+  const th = a * Math.PI / 180, depth = L * Math.sin(th), off = L * Math.cos(th);
+  $('rDepth').textContent = fmt(Math.round(depth * 100) / 100) + ' m';
+  $('rOff').textContent = fmt(Math.round(off * 100) / 100) + ' m';
+  $('rSoil').textContent = fmt(Math.round(Math.PI * 0.01 * L * 100) / 100) + ' m³';
+  const GY = 120, k = 17, P = [150, GY]; // talajszint, lépték: 1 m = 17 px
+  const E = [P[0] + off * k, GY + depth * k];
+  const mast = 3.4 * k, M = [P[0] - Math.cos(th) * mast, GY - Math.sin(th) * mast];
+  let g = `<defs><pattern id="soil" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="12" stroke="#c7cdc9" stroke-width="1.2"/></pattern></defs>`;
+  g += `<rect x="0" y="${GY}" width="480" height="${340 - GY}" fill="url(#soil)"/><line x1="0" y1="${GY}" x2="480" y2="${GY}" stroke="#141a17" stroke-width="2"/>`;
+  // gép: alváz, kerék, vonórúd (vonalas vázlat)
+  g += `<g fill="none" stroke="#3b443f" stroke-width="2"><rect x="${P[0] - 112}" y="${GY - 34}" width="104" height="16"/><circle cx="${P[0] - 70}" cy="${GY - 13}" r="13"/><line x1="${P[0] - 112}" y1="${GY - 26}" x2="${P[0] - 146}" y2="${GY - 22}"/><rect x="${P[0] - 100}" y="${GY - 58}" width="38" height="24"/></g>`;
+  // árboc és furat
+  g += `<line x1="${P[0] - 8}" y1="${GY - 26}" x2="${M[0]}" y2="${M[1]}" stroke="#3b443f" stroke-width="6" stroke-linecap="round"/>`;
+  g += `<line x1="${P[0]}" y1="${GY}" x2="${E[0]}" y2="${E[1]}" stroke="#c98a1b" stroke-width="7" stroke-linecap="round" opacity=".9"/>`;
+  g += `<line x1="${M[0]}" y1="${M[1]}" x2="${P[0]}" y2="${GY}" stroke="#141a17" stroke-width="1" stroke-dasharray="4 4"/>`;
+  // méretvonalak
+  g += `<g stroke="#141a17" stroke-width="1"><line x1="${P[0]}" y1="${GY}" x2="${P[0]}" y2="${E[1]}" stroke-dasharray="3 4"/><line x1="${P[0]}" y1="${E[1]}" x2="${E[0]}" y2="${E[1]}" stroke-dasharray="3 4"/>`;
+  g += `<line x1="${P[0] - 20}" y1="${GY}" x2="${P[0] - 20}" y2="${E[1]}"/><line x1="${P[0] - 26}" y1="${E[1]}" x2="${P[0] - 14}" y2="${E[1]}"/><line x1="${P[0] - 26}" y1="${GY}" x2="${P[0] - 14}" y2="${GY}"/></g>`;
+  g += `<text x="${P[0] - 28}" y="${(GY + E[1]) / 2 + 5}" text-anchor="end" font-family="Barlow Semi Condensed" font-weight="700" font-size="15" fill="#141a17">${fmt(Math.round(depth * 10) / 10)} m</text>`;
+  if (off * k > 26) g += `<text x="${(P[0] + E[0]) / 2}" y="${E[1] + 20}" text-anchor="middle" font-family="Barlow Semi Condensed" font-weight="700" font-size="15" fill="#141a17">${fmt(Math.round(off * 10) / 10)} m</text>`;
+  const r = 38, A2 = [P[0] + r * Math.cos(th), GY + r * Math.sin(th)];
+  g += `<path d="M${P[0] + r} ${GY} A${r} ${r} 0 0 1 ${A2[0].toFixed(1)} ${A2[1].toFixed(1)}" fill="none" stroke="#c06a12" stroke-width="2.5"/><text x="${P[0] + r + 8}" y="${GY + 22}" font-family="Barlow Semi Condensed" font-weight="700" font-size="17" fill="#c06a12">${a}°</text>`;
+  g += `<text x="${(P[0] + E[0]) / 2 + 12}" y="${(GY + E[1]) / 2 - 4}" font-family="Barlow Semi Condensed" font-weight="700" font-size="15" fill="#a86f0e">L = ${fmt(L)} m</text>`;
+  g += `<text x="470" y="${GY - 8}" text-anchor="end" font-family="Barlow Semi Condensed" font-weight="600" font-size="13" fill="#626b66">talajszint</text>`;
+  g += `<g transform="translate(330 326)"><rect width="${k * 2}" height="4" fill="#141a17"/><rect width="${k}" height="4" fill="#fff" stroke="#141a17"/><text x="${k * 2 + 8}" y="5" font-family="Barlow Semi Condensed" font-size="12" fill="#626b66">2 m</text></g>`;
+  $('drill').innerHTML = g;
+}
+$('angR').addEventListener('input', drill); $('lenR').addEventListener('input', drill); drill();
+$('drillSend').addEventListener('click', () => {
+  setTopic('Mikrocölöpözés');
+  $('fMsg').value = `Mikrocölöpözés: ${$('angR').value}°-os fúrás, ${fmt(+$('lenR').value)} m hosszban. Darabszám és helyszín: `;
+  location.hash = '#/?s=kapcsolat';
+});
+
+/* ---------- mobilkerítés ---------- */
+function fence() {
+  const per = Math.max(0, +$('kPer').value || 0), gate = Math.max(0, Math.min(10, Math.round(+$('kGate').value || 0))), wk = Math.max(1, Math.round(+$('kWeek').value || 1));
+  const el = Math.ceil(per / 3.5);
+  $('kEl').textContent = fmt(el) + ' db'; $('kFoot').textContent = fmt(el + gate * 2) + ' db'; $('kClamp').textContent = fmt(el + gate) + ' db';
+  const from = new Date(NOW); from.setDate(from.getDate() + 7); const to = new Date(from); to.setDate(to.getDate() + wk * 7);
+  $('kDates').textContent = `Legkorábbi felállítás: ${dstr(from)}. ${wk} hét bérlésnél a bontás: ${dstr(to)}.`;
+  // vázlat: téglalap alakú terület kerülete elemekre bontva
+  const side = per / 4, W = 380, k = Math.min(W / Math.max(side, 1), 200 / Math.max(side, 1)), sw = side * k, x0 = (480 - sw) / 2, y0 = (300 - sw) / 2;
+  let g = `<rect x="${x0}" y="${y0}" width="${sw}" height="${sw}" fill="#f7f3e8" stroke="none"/>`;
+  const n = Math.max(1, Math.ceil(side / 3.5)), seg = sw / n;
+  for (const [sx, sy, dx, dy] of [[x0, y0, 1, 0], [x0 + sw, y0, 0, 1], [x0 + sw, y0 + sw, -1, 0], [x0, y0 + sw, 0, -1]]) for (let i = 0; i < n; i++) {
+    const ax = sx + dx * seg * i, ay = sy + dy * seg * i;
+    g += `<line x1="${ax}" y1="${ay}" x2="${ax + dx * seg}" y2="${ay + dy * seg}" stroke="#1e4635" stroke-width="3"/>`;
+    if (n <= 40) g += `<circle cx="${ax}" cy="${ay}" r="2.6" fill="#c98a1b"/>`;
+  }
+  for (let i = 0; i < gate; i++) { const gx = x0 + sw * (i + 1) / (gate + 1); g += `<rect x="${gx - 9}" y="${y0 + sw - 3}" width="18" height="6" fill="#fff" stroke="#c06a12" stroke-width="2"/>`; }
+  g += `<text x="240" y="${y0 + sw / 2 + 5}" text-anchor="middle" font-family="Barlow Semi Condensed" font-weight="700" font-size="17" fill="#3b443f">építési terület</text>`;
+  g += `<text x="240" y="${y0 - 10}" text-anchor="middle" font-family="Barlow Semi Condensed" font-weight="600" font-size="15" fill="#626b66">${fmt(Math.round(side * 10) / 10)} m oldalhosszú négyzet, ${fmt(per)} m kerület</text>`;
+  $('fenceSvg').innerHTML = g;
+}
+['kPer', 'kGate', 'kWeek'].forEach(id => $(id).addEventListener('input', fence)); fence();
+$('fenceSend').addEventListener('click', () => {
+  setTopic('Mobilkerítés');
+  $('fMsg').value = `Mobilkerítés: ${$('kPer').value} m kerület, ${$('kGate').value} kapu, ${$('kWeek').value} hét. ${$('kDates').textContent}`;
+  location.hash = '#/?s=kapcsolat';
+});
+
+/* ---------- űrlap ---------- */
+function setTopic(t) { document.querySelectorAll('#topic button').forEach(x => x.setAttribute('aria-pressed', x.textContent === t)); }
+$('topic').addEventListener('click', e => { const b = e.target.closest('button'); if (b) b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); });
+$('fm').addEventListener('submit', e => {
+  e.preventDefault();
+  const ok = $('fName').value.trim() && $('fTel').value.replace(/\D/g, '').length >= 6;
+  $('fmErr').style.display = ok ? 'none' : 'block'; if (!ok) return;
+  let d = new Date(NOW), n = 2; while (n > 0) { d.setDate(d.getDate() + 1); if (d.getDay() % 6) n--; }
+  const topics = [...document.querySelectorAll('#topic button[aria-pressed=true]')].map(b => b.textContent.toLowerCase());
+  $('fmFields').style.display = 'none'; $('fmOk').style.display = 'block';
+  $('fmOkTxt').textContent = `Téma: ${topics.join(', ') || 'általános'}. ${dstr(d)}-ig visszahívjuk a megadott számon. (Ez egy demóoldal, az űrlap nem küld adatot.)`;
+});
+$('copyY').textContent = `© ${Y} Gálfi Építő Kft.`;
+
+/* ---------- menü, útvonalak ---------- */
+const top = $('top');
+$('burger').addEventListener('click', () => { const o = top.classList.toggle('open'); $('burger').setAttribute('aria-expanded', o); });
+function route() {
+  const raw = location.hash.replace(/^#/, '') || '/';
+  const [path, q] = raw.split('?');
+  const p = document.querySelector(`.page[data-p="${path}"]`) ? path : '/';
+  document.querySelectorAll('.page').forEach(x => x.classList.toggle('on', x.dataset.p === p));
+  document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + p));
+  top.classList.remove('open'); $('burger').setAttribute('aria-expanded', false);
+  const s = q && new URLSearchParams(q).get('s'); const el = s && document.getElementById(s);
+  if (el) setTimeout(() => el.scrollIntoView({ behavior: 'smooth' }), 30); else window.scrollTo(0, 0);
+  setTimeout(centerMap, 60);
+}
+document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a && a.getAttribute('href') === location.hash) { e.preventDefault(); route(); } });
+addEventListener('hashchange', route); route();
+})();
+</script>
+</body>
+</html>
