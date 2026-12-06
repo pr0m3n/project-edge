@@ -79,7 +79,7 @@ export const OFFER_TIERS: OfferTier[] = [
       "Kétnyelvű változat, ha szükséges"
     ],
     time: "egyedi ütemterv szerint",
-    example: "borsos-keramia"
+    example: "opal-palack"
   }
 ];
 
