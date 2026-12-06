@@ -21,15 +21,15 @@ import {
 } from "@/components/icons";
 
 export const metadata: Metadata = {
-  title: "Szolgáltatások és árak: céges weboldal, katalógus, egyedi rendszer | ProjectEdge",
-  description: "Bemutatkozó oldal, céges weboldal, termékkatalógus és egyedi rendszer egyszeri áron, két részletben fizetve. A forráskód és a hozzáférések az Önéi.",
+  title: "Szolgáltatások és árak: céges weboldal, webáruház, webalkalmazás | ProjectEdge",
+  description: "Bemutatkozó oldal, céges weboldal, webáruház és webalkalmazás egyszeri áron. A forráskód és a hozzáférések az Önéi.",
   alternates: { canonical: "/szolgaltatasok" }
 };
 
 const services = [
   ["Új céges weboldal", "Egyedi, mobilra tervezett oldal a cége ajánlatára építve, nem sablonból. Szövegírással, ajánlatkérő űrlappal és keresőbarát alapokkal."],
   ["Meglévő oldal újratervezése", "A régi oldal nem akadály, hanem kiindulás: a tartalmat és a régi címeket áthozom, hogy a Google-helyezés se vesszen el. A domain marad."],
-  ["Katalógus és termékoldalak", "Termékkörök, típustáblák, szűrhető katalógus és kereső, a meglévő webshophoz vagy rendszerhez kötve, ha van ilyen."],
+  ["Webáruház és katalógus", "Termékoldalak változatokkal, szűrhető kategóriák, cikkszám-kereső, kosár és rendelés, vagy ajánlatkérő lista. 800 000 Ft-tól."],
   ["Webalkalmazás, SaaS", "Belépés, felhasználói fiókok, adatbázis, előfizetéses fizetés, admin felület. 1 500 000 Ft-tól, mérföldkövenként fizetve; az első lépés egy rövid műszaki terv."],
   ["Gondozás az átadás után", "Az első 30 napban díjmentesen javítok minden technikai hibát. Utána, ha kéri, külön díjért figyelem, frissítem és mentem az oldalt."]
 ];

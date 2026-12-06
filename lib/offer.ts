@@ -68,18 +68,18 @@ export const OFFER_TIERS: OfferTier[] = [
   },
   {
     key: "katalogus",
-    name: "Katalógus és egyedi funkciók",
+    name: "Webáruház, katalógus",
     from: 800000,
-    scope: "sok termék- vagy katalógusoldal",
-    fits: "Gyártónak, kereskedőnek, akinek termékkörök, típustáblák, kereső vagy kalkulátor kell.",
+    scope: "sok termékoldal, kosár",
+    fits: "Kereskedőnek és gyártónak, akinek sok termék, változatok és kosár vagy ajánlatkérő lista kell.",
     includes: [
-      "Termékkör- és termékoldalak, szűrhető katalógus",
-      "Kereső, kalkulátor, ajánlatkérő lista",
-      "Kapcsolat a webshoppal vagy más rendszerrel",
-      "Kétnyelvű változat, ha szükséges"
+      "Termékoldalak változatokkal, szűrhető kategóriák",
+      "Kereső név és cikkszám szerint",
+      "Kosár, szállítási mód, rendelés vagy ajánlatkérő lista",
+      "Kapcsolat számlázóval vagy raktárkészlettel"
     ],
     time: "egyedi ütemterv szerint",
-    example: "opal-palack"
+    example: "laczko-ontozestechnika"
   }
 ];
 
@@ -139,7 +139,7 @@ export const REQUEST_SIZE_OPTIONS = [
   { value: "", label: "még nem tudom pontosan" },
   { value: "bemutatkozo", label: "egy bemutatkozó oldal (1–3 aloldal)" },
   { value: "ceges", label: "egy céges oldal több aloldallal" },
-  { value: "katalogus", label: "egy katalógus, sok termékoldallal" },
+  { value: "katalogus", label: "egy webáruház vagy katalógus" },
   { value: "alkalmazas", label: "egy webalkalmazás vagy egyedi szoftver" }
 ] as const;
 

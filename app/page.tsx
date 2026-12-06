@@ -24,7 +24,7 @@ const paths = [
     href: "/szolgaltatasok",
     eyebrow: "01",
     title: "Szolgáltatások és árak",
-    copy: "Új oldal, újratervezés, katalógus, egyedi rendszer. Árak és fizetés."
+    copy: "Új oldal, újratervezés, webáruház, webalkalmazás. Árak és fizetés."
   },
   {
     href: "/folyamat",

@@ -157,6 +157,18 @@ export const WORKS: Work[] = [
     height: 900
   },
   {
+    id: "laczko-ontozestechnika",
+    name: "Laczkó Öntözéstechnika",
+    goal: "Webáruház kosárral és pénztárral",
+    industry: "Kereskedelem · öntözéstechnika",
+    copy: "31 termék változatokkal, szűrhető kategóriák, cikkszám-kereső, kosár, szállításiköltség-számítás és rendelés-visszaigazolás, valódi fizetés nélkül.",
+    href: "/demo/laczko-ontozestechnika",
+    external: false,
+    src: "/work/demos/laczko-ontozestechnika.webp",
+    width: 1440,
+    height: 900
+  },
+  {
     id: "szekeres-borhotel",
     name: "Szekeres Borhotel",
     goal: "Szállásfoglalás csomagokkal és programnaptárral",

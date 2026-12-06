@@ -93,7 +93,7 @@ const csp = [
  * Új demó = egy név ebben a listában: ebből lesz a tiszta URL-hez kellő
  * rewrite és a noindex fejléc.
  */
-const STATIC_DEMOS = ["opal-palack", "halmos-ugyved", "negyszem", "vandorkor", "kohegy", "bambusz", "erdokapu", "szekeres-borhotel", "borsos-keramia", "szendrei-forgacsolo", "ludanyi-acelszerkezet", "vamos-hajtastechnika", "martonfi-meheszet", "bodnar-arnyekolastechnika", "galfi-epito", "gombos-mernokiroda", "petho-es-tarsa"];
+const STATIC_DEMOS = ["opal-palack", "halmos-ugyved", "negyszem", "vandorkor", "kohegy", "bambusz", "erdokapu", "szekeres-borhotel", "borsos-keramia", "szendrei-forgacsolo", "ludanyi-acelszerkezet", "vamos-hajtastechnika", "martonfi-meheszet", "bodnar-arnyekolastechnika", "galfi-epito", "gombos-mernokiroda", "petho-es-tarsa", "laczko-ontozestechnika"];
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {

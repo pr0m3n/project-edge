@@ -16,7 +16,7 @@ const [presence, business, catalog] = OFFER_TIERS;
 export const HOME_FAQS: Array<[question: string, answer: string]> = [
   [
     "Mennyibe kerül a weboldal?",
-    `Egyszeri díjért, a terjedelemtől függően. Bemutatkozó oldal ${offerFromLabel(presence)}, több aloldalas céges weboldal ${offerFromLabel(business)}, katalógus vagy egyedi funkciók ${offerFromLabel(catalog)}. A pontos árat a látványterv mellé küldött ajánlatban kapja meg, 24 órán belül. A feltüntetett összeg a végösszeg, áfa nem kerül rá.`
+    `Egyszeri díjért, a terjedelemtől függően. Bemutatkozó oldal ${offerFromLabel(presence)}, több aloldalas céges weboldal ${offerFromLabel(business)}, webáruház vagy katalógus ${offerFromLabel(catalog)}. A pontos árat a látványterv mellé küldött ajánlatban kapja meg, 24 órán belül. A feltüntetett összeg a végösszeg, áfa nem kerül rá.`
   ],
   [
     "Webalkalmazást, SaaS-t is vállal?",
@@ -28,7 +28,7 @@ export const HOME_FAQS: Array<[question: string, answer: string]> = [
   ],
   [
     "Mennyi idő alatt készül el?",
-    "A szerződéstől és a szükséges anyagok beérkezésétől számítva egy bemutatkozó oldal jellemzően 2–4 munkanap, egy céges weboldal 1–3 hét. Katalógusnál és egyedi funkcióknál az ajánlatban pontos ütemtervet adok."
+    "A szerződéstől és a szükséges anyagok beérkezésétől számítva egy bemutatkozó oldal jellemzően 2–4 munkanap, egy céges weboldal 1–3 hét. Webáruháznál és katalógusnál az ajánlatban pontos ütemtervet adok."
   ],
   [
     "Mi van, ha nem tetszik az irány?",
@@ -40,7 +40,7 @@ export const HOME_FAQS: Array<[question: string, answer: string]> = [
   ],
   [
     "Szerkeszthetem majd magam?",
-    "Igen, ha szeretné. Céges oldalnál és katalógusnál szerkesztőfelületet kap (például WordPress), így az árakat, a híreket és a szövegeket maga frissítheti, és nem kell minden apró módosításért fizetnie."
+    "Igen, ha szeretné. Céges oldalnál és webáruháznál szerkesztőfelületet kap (például WordPress), így az árakat, a híreket és a szövegeket maga frissítheti, és nem kell minden apró módosításért fizetnie."
   ],
   [
     "Kell hozzá saját domain és tárhely?",
